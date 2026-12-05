@@ -1,4 +1,9 @@
 {
  "lis": "https://huggingface.co/datasets/aldopieraccini/lis-vrma-1/resolve/main",
- "bsl": "https://huggingface.co/datasets/aldopieraccini/lis-vrma-1/resolve/main"
+ "bsl": "https://huggingface.co/datasets/aldopieraccini/lis-vrma-1/resolve/main",
+ "lsf": "https://huggingface.co/datasets/aldopieraccini/lis-vrma-1/resolve/main",
+ "dgs": "https://huggingface.co/datasets/aldopieraccini/lis-vrma-1/resolve/main",
+ "lse": "https://huggingface.co/datasets/aldopieraccini/lis-vrma-1/resolve/main",
+ "lgp": "https://huggingface.co/datasets/aldopieraccini/lis-vrma-1/resolve/main",
+ "rsl": "https://huggingface.co/datasets/aldopieraccini/lis-vrma-1/resolve/main"
 }
