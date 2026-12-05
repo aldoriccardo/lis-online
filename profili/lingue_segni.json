@@ -1,0 +1,323 @@
+{
+ "_descrizione": "Lingue DEI SEGNI di arrivo. 'lingua_scritta' = lingua in cui e' scritto il dizionario dei segni (le parole dei lemmi). I parametri grammaticali sono usati dallo strutturatore; quelli con da_verificare=true sono indicazioni dalla letteratura, da confermare con segnanti sordi di quella lingua. 'database' = nome del database MySQL di quella lingua (un database per lingua). | \"nomi_file\" (facoltativo): come sono scritti i nomi dei video di quella libreria: \"separatore\" = \" \", \"-\", \"_\" oppure \"auto\"; \"ripara\" = true/false (ripara le lettere accentate perse). | \"paese\" = codice del paese (it, us, gb, br ...): sceglie la bandiera static/bandiere/<paese>.svg. | \"traslitterazione\": {\"sistema\": \"caratteri\"} = nomi dei video in caratteri cinesi (HKSL, TSL), vedi caratteri_cinesi.py.",
+ "lis": {
+  "nome": "LIS – Lingua dei Segni Italiana",
+  "paese": "it",
+  "lingua_scritta": "it",
+  "database": "lis",
+  "grammatica": {
+   "ordine": "SOV",
+   "negazione": "fine",
+   "domanda": "fine",
+   "possessivo": "dopo_nome",
+   "genitivo": "possessore_prima",
+   "modali": "dopo_verbo",
+   "aggettivi": "dopo_nome",
+   "alfabeto_manuale": "una_mano",
+   "da_verificare": false,
+   "fonte": "regole del progetto (documento Riassunto) + letteratura sulla LIS"
+  }
+ },
+ "lsf": {
+  "nome": "LSF – Langue des Signes Française",
+  "paese": "fr",
+  "lingua_scritta": "fr",
+  "database": "lsf",
+  "grammatica": {
+   "ordine": "SOV",
+   "negazione": "fine",
+   "domanda": "fine",
+   "possessivo": "dopo_nome",
+   "genitivo": "possessore_prima",
+   "modali": "dopo_verbo",
+   "aggettivi": "dopo_nome",
+   "alfabeto_manuale": "una_mano",
+   "da_verificare": true
+  },
+  "nomi_file": {
+   "separatore": "_",
+   "ripara": true
+  }
+ },
+ "lse": {
+  "nome": "LSE – Lengua de Signos Española",
+  "paese": "es",
+  "lingua_scritta": "es",
+  "database": "lse",
+  "grammatica": {
+   "ordine": "SOV",
+   "negazione": "fine",
+   "domanda": "fine",
+   "possessivo": "dopo_nome",
+   "genitivo": "possessore_prima",
+   "modali": "dopo_verbo",
+   "aggettivi": "dopo_nome",
+   "alfabeto_manuale": "una_mano",
+   "da_verificare": true
+  },
+  "nomi_file": {
+   "separatore": "_",
+   "senso": "-",
+   "ripara": false
+  }
+ },
+ "asl": {
+  "nome": "ASL – American Sign Language",
+  "paese": "us",
+  "lingua_scritta": "en",
+  "database": "asl",
+  "grammatica": {
+   "ordine": "SVO",
+   "negazione": "prima_verbo",
+   "domanda": "fine",
+   "possessivo": "prima_nome",
+   "genitivo": "possessore_prima",
+   "modali": "prima_verbo",
+   "aggettivi": "dopo_nome",
+   "alfabeto_manuale": "una_mano",
+   "da_verificare": true
+  },
+  "nomi_file": {
+   "separatore": "_",
+   "senso": "",
+   "ripara": false
+  }
+ },
+ "bsl": {
+  "nome": "BSL – British Sign Language",
+  "paese": "gb",
+  "lingua_scritta": "en",
+  "database": "bsl",
+  "grammatica": {
+   "ordine": "SVO",
+   "negazione": "fine",
+   "domanda": "fine",
+   "possessivo": "prima_nome",
+   "genitivo": "possessore_prima",
+   "modali": "dopo_verbo",
+   "aggettivi": "dopo_nome",
+   "alfabeto_manuale": "due_mani",
+   "da_verificare": true
+  }
+ },
+ "rsl": {
+  "nome": "РЖЯ – Русский жестовый язык",
+  "paese": "ru",
+  "lingua_scritta": "ru",
+  "database": "rsl",
+  "grammatica": {
+   "ordine": "SVO",
+   "negazione": "prima_verbo",
+   "domanda": "fine",
+   "possessivo": "dopo_nome",
+   "genitivo": "possessore_prima",
+   "modali": "dopo_verbo",
+   "aggettivi": "dopo_nome",
+   "alfabeto_manuale": "una_mano",
+   "da_verificare": true,
+   "fonte": "ordine SVO con i verbi comuni, SOV con i classificatori (Kimmelman 2011)"
+  },
+  "nomi_file": {
+   "separatore": " ",
+   "ripara": false
+  }
+ },
+ "lgp": {
+  "nome": "LGP – Língua Gestual Portuguesa",
+  "paese": "pt",
+  "lingua_scritta": "pt",
+  "database": "lgp",
+  "grammatica": {
+   "ordine": "SVO",
+   "negazione": "fine",
+   "domanda": "fine",
+   "possessivo": "dopo_nome",
+   "genitivo": "possessore_prima",
+   "modali": "dopo_verbo",
+   "aggettivi": "dopo_nome",
+   "alfabeto_manuale": "una_mano",
+   "da_verificare": true
+  },
+  "nomi_file": {
+   "separatore": "_",
+   "senso": "",
+   "ripara": false
+  }
+ },
+ "libras": {
+  "nome": "Libras – Língua Brasileira de Sinais",
+  "paese": "br",
+  "lingua_scritta": "pt",
+  "database": "libras",
+  "grammatica": {
+   "ordine": "SVO",
+   "negazione": "fine",
+   "domanda": "fine",
+   "possessivo": "dopo_nome",
+   "genitivo": "possessore_prima",
+   "modali": "dopo_verbo",
+   "aggettivi": "dopo_nome",
+   "alfabeto_manuale": "una_mano",
+   "da_verificare": true
+  }
+ },
+ "dgs": {
+  "nome": "DGS – Deutsche Gebärdensprache",
+  "paese": "de",
+  "lingua_scritta": "de",
+  "database": "dgs",
+  "nomi_file": {
+   "separatore": "_",
+   "senso": "",
+   "ripara": false,
+   "maiuscole": true
+  },
+  "grammatica": {
+   "ordine": "SOV",
+   "negazione": "fine",
+   "domanda": "fine",
+   "possessivo": "prima_nome",
+   "genitivo": "possessore_prima",
+   "modali": "dopo_verbo",
+   "aggettivi": "dopo_nome",
+   "alfabeto_manuale": "una_mano",
+   "da_verificare": true
+  }
+ },
+ "arsl": {
+  "nome": "ArSL – لغة الإشارة العربية",
+  "paese": "sy",
+  "lingua_scritta": "ar",
+  "database": "arsl",
+  "traslitterazione": {
+   "ricerca": "arabo",
+   "nota": "spaCy non ha un modello arabo: la frase viene normalizzata e ogni parola cercata togliendo prefissi e suffissi (الجبل -> جبل, سأذهب -> ذهب). Vedi arabo.py. L'importazione del dizionario resta quella normale."
+  },
+  "grammatica": {
+   "ordine": "SVO",
+   "negazione": "fine",
+   "domanda": "fine",
+   "possessivo": "dopo_nome",
+   "genitivo": "possessore_prima",
+   "modali": "dopo_verbo",
+   "aggettivi": "dopo_nome",
+   "alfabeto_manuale": "una_mano",
+   "da_verificare": true
+  },
+  "nomi_file": {
+   "separatore": "auto",
+   "ripara": false
+  }
+ },
+ "psl": {
+   "nome": "PSL – پاکستانی اشاروں کی زبان",
+   "paese": "pk",
+   "lingua_scritta": "ur",
+   "database": "psl",
+   "grammatica": {
+   "ordine": "SOV",
+   "negazione": "fine",
+   "domanda": "fine",
+   "possessivo": "dopo_nome",
+   "genitivo": "possessore_prima",
+   "modali": "dopo_verbo",
+   "aggettivi": "dopo_nome",
+   "alfabeto_manuale": "una_mano",
+   "da_verificare": true
+  },
+  "nomi_file": {
+   "separatore": "auto",
+   "ripara": false
+  }
+ },
+ "csl": {
+  "nome": "CSL – Lingua dei segni cinese",
+  "paese": "cn",
+  "lingua_scritta": "zh",
+  "nome_lingua_scritta": "Cinese",
+  "database": "csl",
+  "traslitterazione": {
+   "sistema": "caratteri",
+   "nota": "nomi dei video in caratteri cinesi semplificati con pinyin, inglese e codici: '流血_liu-xie_bleed_CHN_386254'. Con OpenCC semplificati e tradizionali si equivalgono."
+  },
+  "grammatica": {
+   "da_verificare": true
+  },
+  "nomi_file": {
+   "separatore": "auto",
+   "ripara": false
+  }
+ },
+ "jsl": {
+  "nome": "JSL – Lingua dei segni giapponese",
+  "paese": "jp",
+  "lingua_scritta": "ja",
+  "nome_lingua_scritta": "Giapponese",
+  "database": "jsl",
+  "abilitata": true,
+  "motivo_non_disponibile": "JSL in preparazione: dizionario da caricare.",
+  "traslitterazione": {
+   "sistema": "unidecode",
+   "ricerca": "giapponese",
+   "modello": "ja_core_news_sm",
+   "nota": "nomi dei video creati dal giapponese con Unidecode: kanji in pinyin, kana in romaji Kunrei"
+  },
+  "grammatica": {
+   "da_verificare": true
+  },
+  "nomi_file": {
+   "separatore": "auto",
+   "ripara": false
+  }
+ },
+ "hksl": {
+  "nome": "HKSL – Lingua dei segni di Hong Kong",
+  "paese": "hk",
+  "lingua_scritta": "zh-HK",
+  "nome_lingua_scritta": "Cinese tradizionale (Hong Kong)",
+  "database": "hksl",
+  "traslitterazione": {
+   "sistema": "caratteri",
+   "nota": "nomi dei video in caratteri cinesi tradizionali, di solito con la traduzione inglese e dei codici: '(價格)上升_Price_increase_raise_price_HKG_024_a_1081'. La frase viene tradotta in cinese tradizionale e letta per caratteri cercando ogni volta il pezzo piu' lungo che e' nel dizionario: vedi caratteri_cinesi.py"
+  },
+  "grammatica": {
+   "da_verificare": true,
+   "fonte": "l'ordine dei segni resta quello della frase cinese: da verificare con segnanti sordi di Hong Kong"
+  },
+  "fonte_video": "CSLDS - Centre for Sign Linguistics and Deaf Studies, Chinese University of Hong Kong"
+ },
+ "tsl": {
+  "nome": "TSL – Lingua dei segni taiwanese",
+  "paese": "tw",
+  "lingua_scritta": "zh-TW",
+  "nome_lingua_scritta": "Cinese tradizionale (Taiwan)",
+  "database": "tsl",
+  "traslitterazione": {
+   "sistema": "caratteri",
+   "nota": "nomi dei video in caratteri cinesi tradizionali, di solito con la traduzione inglese e dei codici: '(價格)上升_Price_increase_raise_price_HKG_024_a_1081'. La frase viene tradotta in cinese tradizionale e letta per caratteri cercando ogni volta il pezzo piu' lungo che e' nel dizionario: vedi caratteri_cinesi.py"
+  },
+  "grammatica": {
+   "da_verificare": true,
+   "fonte": "l'ordine dei segni resta quello della frase cinese: da verificare con segnanti sordi di Taiwan"
+  },
+  "fonte_video": "Taiwan Sign Language Online Dictionary - National Chung Cheng University (CCU)"
+ },
+ "ksl": {
+  "nome": "KSL – Lingua dei segni coreana",
+  "paese": "kr",
+  "lingua_scritta": "ko",
+  "nome_lingua_scritta": "Coreano",
+  "database": "ksl",
+  "traslitterazione": {
+   "sistema": "hangul",
+   "nota": "nomi dei video in hangul, con sinonimi separati da virgola e il senso tra parentesi: '바다,해양_bada-haeyang', '(과일)배_bae'. Ogni sinonimo diventa una voce di ricerca; la frase coreana viene ridotta alla forma base delle parole con Kiwi (kiwipiepy): vedi coreano.py"
+  },
+  "grammatica": {
+   "ordine": "SOV",
+   "negazione": "fine",
+   "domanda": "fine",
+   "da_verificare": true,
+   "fonte": "letteratura generale sulla KSL (한국수어): ordine SOV come il coreano; da confermare con segnanti sordi coreani"
+  }
+ }
+}

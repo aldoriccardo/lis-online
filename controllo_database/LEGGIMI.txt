@@ -1,0 +1,26 @@
+CARTELLO DI STOP QUANDO IL DATABASE NON E' DISPONIBILE
+=======================================================
+
+1) Copia la cartella "controllo_database" dentro flask_app
+   (accanto a app.py, mobile.py, comune, portale ...)
+
+2) In app.py, subito DOPO le righe
+
+       import mobile
+       mobile.installa(app)
+
+   aggiungi:
+
+       import controllo_database
+       controllo_database.installa(app)
+
+3) Riavvia l'app (sul server: sudo systemctl restart lis)
+
+Non serve toccare i template: lo script del cartello viene aggiunto da solo a tutte le pagine
+(/lis, /traduttore, /mobile, /stato ...).
+
+Per provarlo: spegni MySQL in XAMPP e ricarica la pagina, oppure premi "Traduci".
+Riaccendi MySQL: entro 15 secondi il cartello sparisce da solo (o premi "Riprova ora").
+
+Facoltativo, in config.py, le richieste da bloccare senza database:
+    ROTTE_CON_DATABASE = ["/api/traduci", "/api/chunk_traduci", "/api/ricarica"]

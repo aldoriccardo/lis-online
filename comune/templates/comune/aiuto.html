@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aiuto · {{ suite_nome }}</title>
+<link rel="stylesheet" href="{{ url_for('comune.static', filename='comune.css') }}">
+<link rel="stylesheet" href="{{ url_for('comune.static', filename='aiuto.css') }}">
+</head>
+<body>
+{% include "comune/barra.html" %}
+
+<header class="aiuto-testata">
+  <h1>Come si usa</h1>
+  <p>Una guida breve per ogni parte del programma. Scegli da dove cominciare.</p>
+</header>
+
+<main class="aiuto">
+  <nav class="aiuto-indice" aria-label="Indice">
+    <a href="#prima" style="--c-dir: var(--c-pietra)">
+      <b>Prima di iniziare</b><span>Browser, microfono, webcam</span>
+    </a>
+    {% for s in sezioni %}
+    <a href="#{{ s.chiave }}" style="--c-dir: {{ s.colore }}">
+      <b>{{ s.titolo }}</b><span>{{ s.descrizione }}</span>
+    </a>
+    {% endfor %}
+    <a href="#problemi" style="--c-dir: var(--c-pietra)">
+      <b>Se qualcosa non va</b><span>I problemi più comuni</span>
+    </a>
+    <a href="#licenza" style="--c-dir: var(--c-pietra)">
+      <b>Licenza e crediti</b><span>Gratuito e libero, per tutti</span>
+    </a>
+  </nav>
+
+  <section id="prima" class="aiuto-sezione" style="--c-dir: var(--c-pietra)">
+    <h2>Prima di iniziare</h2>
+    <dl class="passi">
+      <dt>Browser</dt>
+      <dd>Usa <b>Chrome</b> o <b>Edge</b> aggiornati: il riconoscimento della voce funziona solo lì.
+        Gli altri browser mostrano l'avatar ma non hanno il pulsante del microfono.</dd>
+      <dt>Permessi</dt>
+      <dd>La prima volta che premi <i>Parla</i> o <i>Avvia la webcam</i> il browser chiede il permesso.
+        Rispondi <b>Consenti</b>. Se per sbaglio hai negato, clicca sul lucchetto a sinistra
+        dell'indirizzo e riattiva microfono o fotocamera.</dd>
+      <dt>Connessione</dt>
+      <dd>Serve internet: alcune parti (il motore 3D, i modelli che leggono le mani, la traduzione)
+        vengono scaricate al momento.</dd>
+      <dt>Riservatezza</dt>
+      <dd>Le immagini della webcam vengono elaborate nel browser e non vengono registrate né inviate.</dd>
+    </dl>
+  </section>
+
+  {% for s in sezioni %}
+  <section id="{{ s.chiave }}" class="aiuto-sezione" style="--c-dir: {{ s.colore }}">
+    <div class="aiuto-sezione-testa">
+      <h2>{{ s.titolo }}</h2>
+      <a class="aiuto-apri" href="{{ s.url }}">{{ s.azione or 'Apri' }} →</a>
+    </div>
+    {% include s.template %}
+  </section>
+  {% else %}
+  <p>Nessun modulo installato.</p>
+  {% endfor %}
+
+  <section id="problemi" class="aiuto-sezione" style="--c-dir: var(--c-pietra)">
+    <h2>Se qualcosa non va</h2>
+    <dl class="domande">
+      <dt>La pagina è bianca o l'avatar non compare</dt>
+      <dd>Ricarica con <kbd>Ctrl</kbd> + <kbd>F5</kbd>. Se non basta, controlla la connessione:
+        il motore 3D si scarica da internet.</dd>
+      <dt>Il pulsante del microfono è grigio</dt>
+      <dd>Il browser non ha il riconoscimento vocale: apri la pagina con Chrome o Edge.</dd>
+      <dt>Il microfono o la webcam non partono</dt>
+      <dd>Controlla il permesso dal lucchetto accanto all'indirizzo, e che nessun altro programma
+        (videochiamate, registratori) li stia già usando.</dd>
+      {% if 'lis' in sezioni|map(attribute='chiave')|list %}
+      <dt>Una lingua dei segni è grigia e non si può scegliere</dt>
+      <dd>Per quella lingua mancano il dizionario o le animazioni. Passa il mouse sopra per leggere
+        il motivo; la pagina <a href="/stato">Stato</a> mostra, lingua per lingua, quanti segni e quante
+        animazioni ci sono.</dd>
+      <dt>Le glosse compaiono ma l'avatar resta fermo</dt>
+      <dd>I segni non hanno ancora l'animazione: sono i riquadri tratteggiati sotto le glosse.</dd>
+      {% endif %}
+      {% if 'unlis' in sezioni|map(attribute='chiave')|list %}
+      <dt>Il riconoscimento non scrive niente</dt>
+      <dd>Controlla che spalle e mani siano dentro l'inquadratura e ben illuminate, poi prova ad
+        alzare un poco la <i>Soglia</i>.</dd>
+      {% endif %}
+    </dl>
+  </section>
+  <section id="licenza" class="aiuto-sezione" style="--c-dir: var(--c-pietra)">
+    <h2>Licenza e crediti</h2>
+    <p class="aiuto-sintesi">Questo programma è <b>gratuito e libero</b> e non è in vendita. È pensato per le
+      persone sorde e udenti, per le famiglie, le scuole e le associazioni che offrono servizi alle persone sorde.</p>
+    <dl class="passi">
+      <dt>Il programma</dt>
+      <dd>Software libero con licenza <b>GNU GPL v3 o successiva</b>: puoi usarlo, studiarlo, modificarlo e
+        ridistribuirlo, a condizione che resti libero con la stessa licenza.</dd>
+      <dt>I dati del progetto</dt>
+      <dd>Regole di traduzione, equivalenze e catalogo delle configurazioni della mano:
+        <b>Creative Commons Attribuzione 4.0</b>. Riusali liberamente citando la fonte.</dd>
+      <dt>I video dei segni</dt>
+      <dd>I dizionari sono realizzati da persone che si sono rese disponibili a recitare i segni nelle varie lingue che sono supportate</dd>
+      <!--dd>Dai dizionari di <a href="https://www.spreadthesign.com" target="_blank" rel="noopener">Spread The Sign</a>
+        (European Sign Language Centre), che ne conserva tutti i diritti. Le animazioni dell'avatar sono
+        ricavate da quei video.</dd-->
+      <dt>Librerie</dt>
+      <dd>three.js, three-vrm, MediaPipe, Flask, spaCy e le altre restano con le loro licenze
+        (elenco completo nel file <code>LICENZA.md</code>).</dd>
+      <dt>Avvertenza</dt>
+      <dd>Le traduzioni sono automatiche e possono contenere errori: il programma non sostituisce un
+        interprete professionista.</dd>
+    </dl>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,1249 @@
+{
+  "_descrizione": "Lingue PARLATE/SCRITTE: in ingresso (frase dell'utente) e come lingua scritta di riferimento di una lingua dei segni. Aggiungere una lingua = aggiungere un blocco qui e installare il suo modello spaCy. | \"sintassi\": \"tiger\" per i modelli spaCy che usano le etichette TIGER (tedesco): vengono convertite in UD (tiger_ud.py). | \"spacy\": null = lingua solo di INGRESSO (si scrive/parla e si traduce automaticamente nella lingua scritta della lingua dei segni scelta; non c'e' analisi grammaticale). \"nome_traduzione\" = come chiamare la lingua nella richiesta al traduttore automatico. \"voce\" = lingua del riconoscimento vocale (es. ar-SY Siria, ar-SA Arabia Saudita, ar-EG Egitto). | \"bandiera\" = file static/bandiere/<codice>.svg mostrato accanto alla lingua (es. en: gb oppure us).",
+  "it": {
+    "nome": "Italiano",
+    "spacy": "it_core_news_md",
+    "voce": "it-IT",
+    "infinito_regex": "(are|ere|ire|arre|orre|urre)$",
+    "ausiliari": [
+      "essere",
+      "avere"
+    ],
+    "modali": [
+      "dovere",
+      "potere",
+      "volere",
+      "sapere"
+    ],
+    "causativi": [
+      "fare",
+      "lasciare"
+    ],
+    "progressivo": {
+      "ausiliare": "stare",
+      "forma": "Ger"
+    },
+    "perifrasi_modali": {},
+    "futuro_perifrastico": {},
+    "ausiliari_futuro": [],
+    "negazioni": [
+      "non",
+      "mica",
+      "neanche",
+      "nemmeno",
+      "mai"
+    ],
+    "subordinanti_prima": [
+      "perché",
+      "perche",
+      "quando",
+      "se",
+      "mentre",
+      "poiché",
+      "siccome",
+      "benché",
+      "sebbene",
+      "affinché",
+      "finché",
+      "dopo",
+      "prima",
+      "come",
+      "dove",
+      "che"
+    ],
+    "elisioni": [
+      "d",
+      "l",
+      "all",
+      "dell",
+      "nell",
+      "sull",
+      "dall",
+      "coll",
+      "quest",
+      "quell",
+      "c",
+      "s",
+      "m",
+      "t",
+      "v",
+      "n",
+      "senz",
+      "tutt"
+    ],
+    "pronomi": {
+      "1s": "io",
+      "2s": "tu",
+      "3s": "lui/lei",
+      "1p": "noi",
+      "2p": "voi",
+      "3p": "loro"
+    },
+    "verbi_con_essere": [],
+    "bandiera": "it",
+    "strutturatore": {
+      "tempo": [
+        "oggi",
+        "ieri",
+        "domani",
+        "dopodomani",
+        "poi",
+        "prima",
+        "dopo",
+        "futuro",
+        "passato",
+        "adesso",
+        "ora",
+        "stasera",
+        "stamattina",
+        "stanotte",
+        "mattina",
+        "pomeriggio",
+        "sera",
+        "notte",
+        "anno",
+        "mese",
+        "settimana",
+        "scorso",
+        "prossimo",
+        "allora",
+        "già",
+        "sempre",
+        "mai",
+        "presto",
+        "tardi",
+        "lunedì",
+        "martedì",
+        "mercoledì",
+        "giovedì",
+        "venerdì",
+        "sabato",
+        "domenica"
+      ],
+      "domande": [
+        "chi",
+        "cosa",
+        "dove",
+        "quando",
+        "perché",
+        "come",
+        "quanto",
+        "quanta",
+        "quanti",
+        "quante",
+        "quale",
+        "quali"
+      ],
+      "preposizioni_genitivo": [
+        "di"
+      ],
+      "marcatore_passato": "prima",
+      "marcatore_futuro": "futuro",
+      "subordinate_prima": [
+        "se",
+        "quando",
+        "mentre",
+        "appena",
+        "dopo",
+        "prima",
+        "finché",
+        "siccome"
+      ]
+    }
+  },
+  "fr": {
+    "nome": "Français",
+    "spacy": "fr_core_news_md",
+    "voce": "fr-FR",
+    "infinito_regex": "(er|ir|re|oir)$",
+    "ausiliari": [
+      "être",
+      "avoir"
+    ],
+    "modali": [
+      "devoir",
+      "pouvoir",
+      "vouloir",
+      "savoir"
+    ],
+    "causativi": [
+      "faire",
+      "laisser"
+    ],
+    "progressivo": null,
+    "perifrasi_modali": {},
+    "futuro_perifrastico": {
+      "aller": ""
+    },
+    "ausiliari_futuro": [],
+    "negazioni": [
+      "ne",
+      "pas",
+      "jamais",
+      "plus",
+      "rien",
+      "personne",
+      "aucun"
+    ],
+    "subordinanti_prima": [
+      "parce",
+      "quand",
+      "si",
+      "lorsque",
+      "pendant",
+      "comme",
+      "puisque",
+      "bien",
+      "pour",
+      "avant",
+      "après",
+      "que"
+    ],
+    "elisioni": [
+      "aujourd",
+      "c",
+      "d",
+      "entr",
+      "j",
+      "jusqu",
+      "l",
+      "lorsqu",
+      "m",
+      "n",
+      "presqu",
+      "puisqu",
+      "qu",
+      "quelqu",
+      "s",
+      "t",
+      "prud"
+    ],
+    "pronomi": {
+      "1s": "je",
+      "2s": "tu",
+      "3s": "il/elle",
+      "1p": "nous",
+      "2p": "vous",
+      "3p": "ils/elles"
+    },
+    "verbi_con_essere": [
+      "aller",
+      "venir",
+      "revenir",
+      "devenir",
+      "parvenir",
+      "arriver",
+      "partir",
+      "repartir",
+      "entrer",
+      "rentrer",
+      "sortir",
+      "ressortir",
+      "monter",
+      "remonter",
+      "descendre",
+      "redescendre",
+      "naître",
+      "renaître",
+      "mourir",
+      "rester",
+      "tomber",
+      "retomber",
+      "retourner",
+      "passer",
+      "apparaître",
+      "décéder",
+      "survenir"
+    ],
+    "bandiera": "fr",
+    "strutturatore": {
+      "tempo": [
+        "aujourd’hui",
+        "aujourd'hui",
+        "hier",
+        "demain",
+        "maintenant",
+        "ensuite",
+        "avant",
+        "après",
+        "futur",
+        "passé",
+        "soir",
+        "matin",
+        "nuit",
+        "année",
+        "an",
+        "mois",
+        "semaine",
+        "prochain",
+        "dernier",
+        "déjà",
+        "toujours",
+        "jamais",
+        "bientôt",
+        "tard",
+        "lundi",
+        "mardi",
+        "mercredi",
+        "jeudi",
+        "vendredi",
+        "samedi",
+        "dimanche"
+      ],
+      "domande": [
+        "qui",
+        "que",
+        "quoi",
+        "où",
+        "quand",
+        "pourquoi",
+        "comment",
+        "combien",
+        "quel",
+        "quelle",
+        "quels",
+        "quelles"
+      ],
+      "preposizioni_genitivo": [
+        "de"
+      ],
+      "marcatore_passato": "avant",
+      "marcatore_futuro": "futur",
+      "subordinate_prima": [
+        "si",
+        "quand",
+        "lorsque",
+        "pendant",
+        "avant",
+        "après",
+        "puisque"
+      ]
+    }
+  },
+  "es": {
+    "nome": "Español",
+    "spacy": "es_core_news_md",
+    "voce": "es-ES",
+    "infinito_regex": "(ar|er|ir)(se)?$",
+    "ausiliari": [
+      "haber",
+      "ser"
+    ],
+    "modali": [
+      "deber",
+      "poder",
+      "querer",
+      "saber"
+    ],
+    "causativi": [
+      "hacer",
+      "dejar"
+    ],
+    "progressivo": {
+      "ausiliare": "estar",
+      "forma": "Ger"
+    },
+    "perifrasi_modali": {
+      "tener": "que",
+      "haber": "de"
+    },
+    "futuro_perifrastico": {
+      "ir": "a"
+    },
+    "ausiliari_futuro": [],
+    "negazioni": [
+      "no",
+      "nunca",
+      "jamás",
+      "tampoco",
+      "nada",
+      "nadie"
+    ],
+    "subordinanti_prima": [
+      "porque",
+      "cuando",
+      "si",
+      "mientras",
+      "aunque",
+      "como",
+      "donde",
+      "que",
+      "antes",
+      "después"
+    ],
+    "elisioni": [],
+    "pronomi": {
+      "1s": "yo",
+      "2s": "tú",
+      "3s": "él/ella",
+      "1p": "nosotros",
+      "2p": "vosotros",
+      "3p": "ellos"
+    },
+    "verbi_con_essere": [],
+    "bandiera": "es",
+    "strutturatore": {
+      "tempo": [
+        "hoy",
+        "ayer",
+        "mañana",
+        "ahora",
+        "luego",
+        "antes",
+        "después",
+        "futuro",
+        "pasado",
+        "noche",
+        "tarde",
+        "año",
+        "mes",
+        "semana",
+        "próximo",
+        "último",
+        "ya",
+        "siempre",
+        "nunca",
+        "pronto",
+        "lunes",
+        "martes",
+        "miércoles",
+        "jueves",
+        "viernes",
+        "sábado",
+        "domingo"
+      ],
+      "domande": [
+        "quién",
+        "quiénes",
+        "qué",
+        "dónde",
+        "cuándo",
+        "porqué",
+        "cómo",
+        "cuánto",
+        "cuánta",
+        "cuántos",
+        "cuántas",
+        "cuál",
+        "cuáles"
+      ],
+      "preposizioni_genitivo": [
+        "de"
+      ],
+      "marcatore_passato": "antes",
+      "marcatore_futuro": "futuro",
+      "subordinate_prima": [
+        "si",
+        "cuando",
+        "mientras",
+        "antes",
+        "después",
+        "hasta"
+      ]
+    }
+  },
+  "en": {
+    "nome": "English",
+    "spacy": "en_core_web_md",
+    "voce": "en-US",
+    "infinito_regex": null,
+    "ausiliari": [
+      "be",
+      "have",
+      "do"
+    ],
+    "modali": [
+      "can",
+      "could",
+      "may",
+      "might",
+      "must",
+      "shall",
+      "should",
+      "would",
+      "will",
+      "need",
+      "want"
+    ],
+    "causativi": [
+      "make",
+      "let"
+    ],
+    "progressivo": {
+      "ausiliare": "be",
+      "forma": "Ger"
+    },
+    "perifrasi_modali": {
+      "have": "to",
+      "ought": "to"
+    },
+    "futuro_perifrastico": {
+      "go": "to"
+    },
+    "ausiliari_futuro": [
+      "will",
+      "shall"
+    ],
+    "negazioni": [
+      "not",
+      "n't",
+      "never",
+      "no"
+    ],
+    "subordinanti_prima": [
+      "because",
+      "when",
+      "if",
+      "while",
+      "although",
+      "since",
+      "as",
+      "where",
+      "that",
+      "before",
+      "after",
+      "until"
+    ],
+    "elisioni": [],
+    "pronomi": {
+      "1s": "I",
+      "2s": "you",
+      "3s": "he/she",
+      "1p": "we",
+      "2p": "you",
+      "3p": "they"
+    },
+    "verbi_con_essere": [],
+    "bandiera": "gb",
+    "strutturatore": {
+      "tempo": [
+        "today",
+        "yesterday",
+        "tomorrow",
+        "now",
+        "later",
+        "before",
+        "after",
+        "future",
+        "past",
+        "tonight",
+        "morning",
+        "afternoon",
+        "evening",
+        "night",
+        "year",
+        "month",
+        "week",
+        "last",
+        "next",
+        "already",
+        "always",
+        "never",
+        "soon",
+        "late",
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday",
+        "sunday"
+      ],
+      "domande": [
+        "who",
+        "what",
+        "where",
+        "when",
+        "why",
+        "how",
+        "which",
+        "whose"
+      ],
+      "preposizioni_genitivo": [
+        "of"
+      ],
+      "marcatore_passato": "before",
+      "marcatore_futuro": "future",
+      "subordinate_prima": [
+        "if",
+        "when",
+        "while",
+        "before",
+        "after",
+        "until"
+      ]
+    }
+  },
+  "ru": {
+    "nome": "Русский",
+    "spacy": "ru_core_news_md",
+    "voce": "ru-RU",
+    "infinito_regex": "(ть|ти|чь)(ся|сь)?$",
+    "ausiliari": [
+      "быть"
+    ],
+    "modali": [
+      "мочь",
+      "хотеть",
+      "должный",
+      "уметь",
+      "нужно",
+      "надо",
+      "можно",
+      "нельзя"
+    ],
+    "causativi": [
+      "заставить",
+      "заставлять",
+      "позволить",
+      "позволять"
+    ],
+    "progressivo": null,
+    "perifrasi_modali": {},
+    "futuro_perifrastico": {},
+    "ausiliari_futuro": [
+      "быть"
+    ],
+    "negazioni": [
+      "не",
+      "нет",
+      "никогда",
+      "ни"
+    ],
+    "subordinanti_prima": [
+      "потому",
+      "когда",
+      "если",
+      "пока",
+      "хотя",
+      "так",
+      "где",
+      "что",
+      "чтобы"
+    ],
+    "elisioni": [],
+    "pronomi": {
+      "1s": "я",
+      "2s": "ты",
+      "3s": "он/она",
+      "1p": "мы",
+      "2p": "вы",
+      "3p": "они"
+    },
+    "verbi_con_essere": [],
+    "bandiera": "ru",
+    "strutturatore": {
+      "tempo": [
+        "сегодня",
+        "вчера",
+        "завтра",
+        "послезавтра",
+        "сейчас",
+        "потом",
+        "раньше",
+        "позже",
+        "будущее",
+        "прошлое",
+        "утром",
+        "утро",
+        "днём",
+        "день",
+        "вечером",
+        "вечер",
+        "ночью",
+        "ночь",
+        "год",
+        "месяц",
+        "неделя",
+        "прошлый",
+        "следующий",
+        "уже",
+        "всегда",
+        "никогда",
+        "скоро",
+        "поздно",
+        "понедельник",
+        "вторник",
+        "среда",
+        "четверг",
+        "пятница",
+        "суббота",
+        "воскресенье"
+      ],
+      "domande": [
+        "кто",
+        "что",
+        "где",
+        "когда",
+        "почему",
+        "зачем",
+        "как",
+        "сколько",
+        "какой",
+        "какая",
+        "какое",
+        "какие"
+      ],
+      "preposizioni_genitivo": [],
+      "marcatore_passato": "раньше",
+      "marcatore_futuro": "будущее",
+      "subordinate_prima": [
+        "если",
+        "когда",
+        "пока",
+        "прежде",
+        "после"
+      ]
+    }
+  },
+  "pt": {
+    "nome": "Português",
+    "spacy": "pt_core_news_md",
+    "voce": "pt-PT",
+    "infinito_regex": "(ar|er|ir|or)(-se)?$",
+    "ausiliari": [
+      "ter",
+      "haver",
+      "ser"
+    ],
+    "modali": [
+      "dever",
+      "poder",
+      "querer",
+      "saber"
+    ],
+    "causativi": [
+      "fazer",
+      "deixar"
+    ],
+    "progressivo": {
+      "ausiliare": "estar",
+      "forma": "Ger"
+    },
+    "perifrasi_modali": {
+      "ter": "que",
+      "haver": "de"
+    },
+    "futuro_perifrastico": {
+      "ir": ""
+    },
+    "ausiliari_futuro": [],
+    "negazioni": [
+      "não",
+      "nunca",
+      "jamais",
+      "nada",
+      "ninguém"
+    ],
+    "subordinanti_prima": [
+      "porque",
+      "quando",
+      "se",
+      "enquanto",
+      "embora",
+      "como",
+      "onde",
+      "que",
+      "antes",
+      "depois"
+    ],
+    "elisioni": [],
+    "pronomi": {
+      "1s": "eu",
+      "2s": "tu",
+      "3s": "ele/ela",
+      "1p": "nós",
+      "2p": "vós",
+      "3p": "eles"
+    },
+    "verbi_con_essere": [],
+    "bandiera": "pt",
+    "strutturatore": {
+      "tempo": [
+        "hoje",
+        "ontem",
+        "amanhã",
+        "agora",
+        "depois",
+        "antes",
+        "futuro",
+        "passado",
+        "manhã",
+        "tarde",
+        "noite",
+        "ano",
+        "mês",
+        "semana",
+        "próximo",
+        "último",
+        "já",
+        "sempre",
+        "nunca",
+        "cedo",
+        "tarde",
+        "segunda-feira",
+        "terça-feira",
+        "quarta-feira",
+        "quinta-feira",
+        "sexta-feira",
+        "sábado",
+        "domingo"
+      ],
+      "domande": [
+        "quem",
+        "que",
+        "quê",
+        "onde",
+        "quando",
+        "porquê",
+        "como",
+        "quanto",
+        "quanta",
+        "quantos",
+        "quantas",
+        "qual",
+        "quais"
+      ],
+      "preposizioni_genitivo": [
+        "de"
+      ],
+      "marcatore_passato": "antes",
+      "marcatore_futuro": "futuro",
+      "subordinate_prima": [
+        "se",
+        "quando",
+        "enquanto",
+        "antes",
+        "depois"
+      ]
+    }
+  },
+  "de": {
+    "nome": "Deutsch",
+    "spacy": "de_core_news_md",
+    "voce": "de-DE",
+    "sintassi": "tiger",
+    "infinito_regex": "(en|ern|eln|n)$",
+    "ausiliari": [
+      "haben",
+      "sein",
+      "werden"
+    ],
+    "modali": [
+      "müssen",
+      "können",
+      "wollen",
+      "sollen",
+      "dürfen",
+      "mögen",
+      "möchten"
+    ],
+    "causativi": [
+      "lassen"
+    ],
+    "progressivo": {},
+    "perifrasi_modali": {},
+    "futuro_perifrastico": {},
+    "ausiliari_futuro": [
+      "werden"
+    ],
+    "negazioni": [
+      "nicht",
+      "kein",
+      "nie",
+      "niemals",
+      "nichts"
+    ],
+    "subordinanti_prima": [
+      "weil",
+      "wenn",
+      "als",
+      "obwohl",
+      "dass",
+      "ob",
+      "während",
+      "bevor",
+      "nachdem",
+      "bis",
+      "da"
+    ],
+    "elisioni": [],
+    "pronomi": {
+      "1s": "ich",
+      "2s": "du",
+      "3s": "er/sie",
+      "1p": "wir",
+      "2p": "ihr",
+      "3p": "sie"
+    },
+    "verbi_con_essere": [],
+    "bandiera": "de",
+    "strutturatore": {
+      "tempo": [
+        "heute",
+        "gestern",
+        "morgen",
+        "jetzt",
+        "danach",
+        "vorher",
+        "nachher",
+        "zukunft",
+        "vergangenheit",
+        "abend",
+        "nacht",
+        "vormittag",
+        "nachmittag",
+        "jahr",
+        "monat",
+        "woche",
+        "nächste",
+        "nächster",
+        "letzten",
+        "letzter",
+        "schon",
+        "immer",
+        "nie",
+        "bald",
+        "spät",
+        "montag",
+        "dienstag",
+        "mittwoch",
+        "donnerstag",
+        "freitag",
+        "samstag",
+        "sonntag"
+      ],
+      "domande": [
+        "wer",
+        "was",
+        "wo",
+        "wann",
+        "warum",
+        "wie",
+        "wieviel",
+        "welcher",
+        "welche",
+        "welches"
+      ],
+      "preposizioni_genitivo": [
+        "von"
+      ],
+      "marcatore_passato": "vorher",
+      "marcatore_futuro": "zukunft",
+      "subordinate_prima": [
+        "wenn",
+        "als",
+        "während",
+        "bevor",
+        "nachdem",
+        "bis",
+        "da"
+      ]
+    }
+  },
+  "ar": {
+    "nome": "العربية",
+    "spacy": null,
+    "voce": "ar-SY",
+    "rtl": true,
+    "nome_traduzione": "Modern Standard Arabic",
+    "bandiera": "sy"
+  },
+  "ur": {
+    "nome": "اردو",
+    "spacy": null,
+    "voce": "ur-PK",
+    "rtl": true,
+    "nome_traduzione": "Urdu",
+    "bandiera": "pk"
+  },
+  "en-US": {
+    "nome": "English (US)",
+    "spacy": "en_core_web_md",
+    "voce": "en-US",
+    "infinito_regex": null,
+    "ausiliari": [
+      "be",
+      "have",
+      "do"
+    ],
+    "modali": [
+      "can",
+      "could",
+      "may",
+      "might",
+      "must",
+      "shall",
+      "should",
+      "would",
+      "will",
+      "need",
+      "want"
+    ],
+    "causativi": [
+      "make",
+      "let"
+    ],
+    "progressivo": {
+      "ausiliare": "be",
+      "forma": "Ger"
+    },
+    "perifrasi_modali": {
+      "have": "to",
+      "ought": "to"
+    },
+    "futuro_perifrastico": {
+      "go": "to"
+    },
+    "ausiliari_futuro": [
+      "will",
+      "shall"
+    ],
+    "negazioni": [
+      "not",
+      "n't",
+      "never",
+      "no"
+    ],
+    "subordinanti_prima": [
+      "because",
+      "when",
+      "if",
+      "while",
+      "although",
+      "since",
+      "as",
+      "where",
+      "that",
+      "before",
+      "after",
+      "until"
+    ],
+    "elisioni": [],
+    "pronomi": {
+      "1s": "I",
+      "2s": "you",
+      "3s": "he/she",
+      "1p": "we",
+      "2p": "you",
+      "3p": "they"
+    },
+    "verbi_con_essere": [],
+    "bandiera": "us",
+    "strutturatore": {
+      "tempo": [
+        "today",
+        "yesterday",
+        "tomorrow",
+        "now",
+        "later",
+        "before",
+        "after",
+        "future",
+        "past",
+        "tonight",
+        "morning",
+        "afternoon",
+        "evening",
+        "night",
+        "year",
+        "month",
+        "week",
+        "last",
+        "next",
+        "already",
+        "always",
+        "never",
+        "soon",
+        "late",
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday",
+        "sunday"
+      ],
+      "domande": [
+        "who",
+        "what",
+        "where",
+        "when",
+        "why",
+        "how",
+        "which",
+        "whose"
+      ],
+      "preposizioni_genitivo": [
+        "of"
+      ],
+      "marcatore_passato": "before",
+      "marcatore_futuro": "future",
+      "subordinate_prima": [
+        "if",
+        "when",
+        "while",
+        "before",
+        "after",
+        "until"
+      ]
+    }
+  },
+  "pt-BR": {
+    "nome": "Português (Brasil)",
+    "spacy": "pt_core_news_md",
+    "voce": "pt-BR",
+    "infinito_regex": "(ar|er|ir|or)(-se)?$",
+    "ausiliari": [
+      "ter",
+      "haver",
+      "ser"
+    ],
+    "modali": [
+      "dever",
+      "poder",
+      "querer",
+      "saber"
+    ],
+    "causativi": [
+      "fazer",
+      "deixar"
+    ],
+    "progressivo": {
+      "ausiliare": "estar",
+      "forma": "Ger"
+    },
+    "perifrasi_modali": {
+      "ter": "que",
+      "haver": "de"
+    },
+    "futuro_perifrastico": {
+      "ir": ""
+    },
+    "ausiliari_futuro": [],
+    "negazioni": [
+      "não",
+      "nunca",
+      "jamais",
+      "nada",
+      "ninguém"
+    ],
+    "subordinanti_prima": [
+      "porque",
+      "quando",
+      "se",
+      "enquanto",
+      "embora",
+      "como",
+      "onde",
+      "que",
+      "antes",
+      "depois"
+    ],
+    "elisioni": [],
+    "pronomi": {
+      "1s": "eu",
+      "2s": "tu",
+      "3s": "ele/ela",
+      "1p": "nós",
+      "2p": "vós",
+      "3p": "eles"
+    },
+    "verbi_con_essere": [],
+    "bandiera": "br",
+    "strutturatore": {
+      "tempo": [
+        "hoje",
+        "ontem",
+        "amanhã",
+        "agora",
+        "depois",
+        "antes",
+        "futuro",
+        "passado",
+        "manhã",
+        "tarde",
+        "noite",
+        "ano",
+        "mês",
+        "semana",
+        "próximo",
+        "último",
+        "já",
+        "sempre",
+        "nunca",
+        "cedo",
+        "tarde",
+        "segunda-feira",
+        "terça-feira",
+        "quarta-feira",
+        "quinta-feira",
+        "sexta-feira",
+        "sábado",
+        "domingo"
+      ],
+      "domande": [
+        "quem",
+        "que",
+        "quê",
+        "onde",
+        "quando",
+        "porquê",
+        "como",
+        "quanto",
+        "quanta",
+        "quantos",
+        "quantas",
+        "qual",
+        "quais"
+      ],
+      "preposizioni_genitivo": [
+        "de"
+      ],
+      "marcatore_passato": "antes",
+      "marcatore_futuro": "futuro",
+      "subordinate_prima": [
+        "se",
+        "quando",
+        "enquanto",
+        "antes",
+        "depois"
+      ]
+    }
+  },
+  "ja": {
+    "nome": "日本語",
+    "spacy": null,
+    "voce": "ja-JP",
+    "nome_traduzione": "Japanese",
+    "bandiera": "jp"
+  },
+  "zh": {
+    "nome": "中文（简体）",
+    "spacy": null,
+    "voce": "zh-CN",
+    "nome_traduzione": "Chinese (Simplified)",
+    "bandiera": "cn"
+  },
+  "zh-TW": {
+    "nome": "中文（台灣）",
+    "spacy": null,
+    "voce": "zh-TW",
+    "nome_traduzione": "Chinese (Traditional)",
+    "bandiera": "tw"
+  },
+  "zh-HK": {
+    "nome": "中文（香港）",
+    "spacy": null,
+    "voce": "zh-HK",
+    "nome_traduzione": "Chinese (Traditional)",
+    "bandiera": "hk"
+  },
+  "ko": {
+    "nome": "한국어",
+    "spacy": null,
+    "voce": "ko-KR",
+    "nome_traduzione": "Korean",
+    "bandiera": "kr"
+  }
+}

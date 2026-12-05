@@ -1,0 +1,5 @@
+Qui vanno gli elenchi delle animazioni caricate su Hugging Face:
+  <lingua>.txt      un nome di animazione per riga (senza .vrma)
+  indirizzi.json    in quale dataset di Hugging Face sta ogni lingua
+Li scrive da solo, sul PC, lo script  strumenti_pc\carica_vrma_huggingface.py
+Una lingua senza il suo elenco online risulta "animazioni non ancora create".

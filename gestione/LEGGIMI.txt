@@ -1,0 +1,30 @@
+PAGINA "GESTIONE TECNICA"  (al posto dei .bat)
+================================================
+
+1) Copia la cartella "gestione" dentro flask_app (accanto a comune, portale, controllo_database ...)
+
+2) In app.py, dopo le righe di controllo_database:
+
+       import gestione
+       gestione.installa(app)
+
+3) Riavvia l'app e apri, SUL PC DELL'APP:  http://localhost:5001/gestione
+   oppure Aiuto -> sezione "Gestione tecnica" -> "Apri la gestione".
+
+Da internet (tunnel Cloudflare) e dagli altri PC la pagina risponde "accesso negato"
+e nella pagina Aiuto la sezione non compare.
+
+Le cartelle (video di ogni lingua, JSON, scheletro dell'avatar, mysql\bin ...) la prima volta
+vengono lette dai tuoi .bat; poi si cambiano in "Impostazioni" e restano in
+gestione\impostazioni.json.  I registri di ogni lavoro restano in gestione\registri\.
+
+METTI ONLINE (pagina /condividi, sezione separata nell'Aiuto)
+Un pulsante avvia il tunnel Cloudflare e mostra l'indirizzo https://....trycloudflare.com con
+QR code e messaggio d'invito (copia, email, WhatsApp). Serve cloudflared.exe: se non viene
+trovato da solo, indica il percorso in Gestione tecnica -> Impostazioni -> "Programma cloudflared".
+Chiudendo l'app si chiude anche il tunnel. Se l'app e' spenta usa ancora avvia_lis_online.bat:
+la pagina riconosce il suo tunnel e ne mostra l'indirizzo.
+
+ATTENZIONE: i lavori girano dentro l'app. Se chiudi l'app (o la finestra di PyCharm)
+il lavoro in corso si ferma: rilanciandolo riparte da dove era arrivato.
+I .bat continuano a funzionare come prima: non serve cancellarli.

@@ -1,0 +1,24 @@
+{# Barra comune. Variabile facoltativa: modulo_attivo = "lis" | "unlis" | "aiuto" | None #}
+<nav class="suite-barra" aria-label="{{ suite_nome }}">
+  <a class="suite-marchio" href="{{ suite_portale or (suite_moduli[0].url if suite_moduli else '/') }}">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 21v-6.5L4.6 9.9a1.6 1.6 0 0 1 2.7-1.7L9 10.6V4.2a1.6 1.6 0 1 1 3.2 0V10V3.1a1.6 1.6 0 1 1 3.2 0V10V4.4a1.6 1.6 0 1 1 3.2 0v8.8c0 4.4-2.5 7.8-6.4 7.8"/></svg>
+    <span>{{ suite_nome }}</span>
+  </a>
+  {% if suite_moduli|length > 1 %}
+  <ul class="suite-moduli">
+    {% for m in suite_moduli %}
+    <li><a href="{{ m.url }}" style="--c-dir: {{ m.colore }}"{% if m.chiave == modulo_attivo %} aria-current="page"{% endif %}>{{ m.titolo }}</a></li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+  {% if suite_app_android %}
+  <a class="suite-app" href="{{ suite_app_android }}"{% if modulo_attivo == 'app_android' %} aria-current="page"{% endif %} title="Scarica l'app per Android">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.8" width="11" height="18.4" rx="2.2"/><path d="M12 7.5v6.2m-2.6-2.6L12 13.7l2.6-2.6M10.6 18.2h2.8"/></svg>
+    <span>App Android</span>
+  </a>
+  {% endif %}
+  <a class="suite-aiuto" href="/aiuto{% if modulo_attivo and modulo_attivo != 'aiuto' %}#{{ modulo_attivo }}{% endif %}"{% if modulo_attivo == 'aiuto' %} aria-current="page"{% endif %}>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M9.4 9.3a2.7 2.7 0 0 1 5.2.9c0 1.8-2.6 2.3-2.6 3.9"/><circle cx="12" cy="17.2" r=".6"/></svg>
+    <span>Aiuto</span>
+  </a>
+</nav>

@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le lingue e le loro regole · {{ suite_nome }}</title>
+<link rel="stylesheet" href="{{ url_for('comune.static', filename='comune.css') }}">
+<link rel="stylesheet" href="{{ url_for('guida_lingue.static', filename='guida.css') }}">
+</head>
+<body>
+{% include "comune/barra.html" %}
+
+{% macro chip(parola, tipo) -%}<span class="gl-chip gl-{{ tipo }}">{{ parola }}</span>{%- endmacro %}
+{% macro tipo_di(p) -%}
+  {%- if p in ("IO", "TU") -%}s{%- elif p in ("MELA", "MARCO") -%}o{%- elif p == "MANGIARE" or p == "ANDARE" -%}v
+  {%- elif p == "POTERE" -%}m{%- elif p == "NON" -%}n{%- elif p == "DOMANI" -%}t{%- elif p == "DOVE" -%}d{%- else -%}x{%- endif -%}
+{%- endmacro %}
+{% macro valore(k, v) -%}
+  {%- set vv = v if v else D.get(k) -%}
+  {{ S[k].get(vv, vv) if k in S else vv }}{% if not v and D.get(k) %} <span class="gl-pred" title="non scritto nel file: vale il valore predefinito">(predefinito)</span>{% endif %}
+{%- endmacro %}
+
+<header class="gl-testata">
+  <p class="gl-torna"><a href="/aiuto#guida_lingue">← Aiuto</a></p>
+  <h1>Le lingue e le loro regole</h1>
+  <p class="gl-lead">Il traduttore non mette i segni nello stesso ordine delle parole italiane: segue le regole
+    della lingua dei segni scelta. Queste regole sono scritte nel file <code>profili\lingue_segni.json</code>;
+    le parole speciali di ogni lingua parlata (i verbi modali, le negazioni…) in
+    <code>profili\lingue_parlate.json</code>. Questa pagina le legge e le spiega.</p>
+  <nav class="gl-indice">
+    <a href="#come">Come lavora il traduttore</a>
+    <a href="#sov">SOV e SVO</a>
+    <a href="#regole">Le altre regole</a>
+    <a href="#verbi">Modali, causativi e ausiliari</a>
+    <a href="#tabella">Tutte le lingue dei segni</a>
+    <a href="#parlate">Le lingue parlate</a>
+    <a href="#campi">Gli altri campi del file</a>
+    <a href="#modificare">Come modificare</a>
+  </nav>
+</header>
+
+<main class="gl-main">
+
+<section id="come" class="gl-carta">
+  <h2>Come lavora il traduttore</h2>
+  <ol class="gl-passi">
+    <li><b>Divide la frase</b> in proposizioni e riconosce soggetto, verbo, oggetto, tempo del verbo.
+      Per farlo usa il «modello» della lingua parlata (il campo <code>spacy</code>).</li>
+    <li><b>Sceglie i segni</b>: tiene le parole che si segnano, ridotte alla forma base
+      (<i>vado</i> → ANDARE, <i>amici</i> → AMICO) e toglie quelle che in lingua dei segni non si fanno:
+      articoli, preposizioni, ausiliari (<i>ho</i>, <i>è</i>), pronomi attaccati al verbo.
+      I nomi propri e le parole senza segno diventano dattilologia (M-A-R-C-O).</li>
+    <li><b>Riordina i segni</b> con le regole della lingua dei segni: è la parte spiegata qui sotto.</li>
+    <li><b>Aggiunge le espressioni del viso</b>: sopracciglia alzate o corrugate nelle domande, testa che
+      scuote durante NON.</li>
+  </ol>
+  <p class="gl-nota">Una regola vale sempre per tutte le lingue: <b>il tempo va all'inizio</b>
+    (DOMANI, IERI, LUNEDÌ…) e resta valido finché non cambia. Se nella frase non c'è una parola di tempo ma il
+    verbo è al passato o al futuro, si aggiunge un segno di tempo (per l'italiano PRIMA o FUTURO), se c'è nel
+    dizionario.</p>
+</section>
+
+<section id="sov" class="gl-carta">
+  <h2>SOV e SVO: l'ordine delle parole</h2>
+  <p>Le tre lettere sono le iniziali di <b class="gl-s-t">S</b>oggetto (chi fa l'azione),
+    <b class="gl-o-t">O</b>ggetto (che cosa riceve l'azione) e <b class="gl-v-t">V</b>erbo (l'azione).
+    Dicono in che ordine si mettono.</p>
+  <div class="gl-due">
+    <div class="gl-box">
+      <h3>SOV · Soggetto – Oggetto – Verbo</h3>
+      <p>Il verbo va <b>alla fine</b>. È l'ordine della LIS, della lingua dei segni tedesca, francese, spagnola…</p>
+      <p class="gl-es"><i>Io mangio la mela</i></p>
+      <p>{{ chip("IO","s") }} {{ chip("MELA","o") }} {{ chip("MANGIARE","v") }}</p>
+    </div>
+    <div class="gl-box">
+      <h3>SVO · Soggetto – Verbo – Oggetto</h3>
+      <p>Il verbo sta <b>in mezzo</b>, come nell'italiano scritto. È l'ordine dell'ASL, della BSL, della lingua dei
+        segni russa, portoghese e brasiliana.</p>
+      <p class="gl-es"><i>I eat the apple</i></p>
+      <p>{{ chip("I","s") }} {{ chip("EAT","v") }} {{ chip("APPLE","o") }}</p>
+    </div>
+  </div>
+  <p class="gl-nota">Gli articoli (<i>la</i>, <i>the</i>) non si segnano. Nella realtà le lingue dei segni sono
+    più flessibili: il traduttore usa l'ordine più comune di ogni lingua.</p>
+</section>
+
+<section id="regole" class="gl-carta">
+  <h2>Le altre regole (sezione «grammatica»)</h2>
+  <table class="gl-tab gl-regole">
+    <thead><tr><th>Nome nel file</th><th>Che cosa decide</th><th>Valori possibili ed esempio</th></tr></thead>
+    <tbody>
+      <tr><td><code>ordine</code></td><td>l'ordine di soggetto, oggetto e verbo</td>
+        <td><code>"SOV"</code> {{ chip("IO","s") }}{{ chip("MELA","o") }}{{ chip("MANGIARE","v") }}<br>
+            <code>"SVO"</code> {{ chip("IO","s") }}{{ chip("MANGIARE","v") }}{{ chip("MELA","o") }}</td></tr>
+      <tr><td><code>negazione</code></td><td>dove va NON (mentre si segna NON la testa scuote)</td>
+        <td><code>"fine"</code> {{ chip("IO","s") }}{{ chip("MANGIARE","v") }}{{ chip("NON","n") }}<br>
+            <code>"prima_verbo"</code> {{ chip("IO","s") }}{{ chip("NON","n") }}{{ chip("MANGIARE","v") }}<br>
+            <code>"dopo_verbo"</code> subito dopo il verbo, prima di quello che segue</td></tr>
+      <tr><td><code>domanda</code></td><td>dove va la parola della domanda (CHI, COSA, DOVE, QUANDO…)</td>
+        <td><code>"fine"</code> {{ chip("TU","s") }}{{ chip("ANDARE","v") }}{{ chip("DOVE","d") }}<br>
+            <code>"inizio"</code> {{ chip("DOVE","d") }}{{ chip("TU","s") }}{{ chip("ANDARE","v") }}<br>
+            <span class="gl-nota">Domanda con DOVE/CHI…: sopracciglia corrugate. Domanda sì/no: stesso ordine della
+            frase, sopracciglia alzate.</span></td></tr>
+      <tr><td><code>possessivo</code></td><td>dove va MIO, TUO, SUO…</td>
+        <td><code>"dopo_nome"</code> <i>la mia casa</i> → {{ chip("CASA","o") }}{{ chip("MIO","x") }}<br>
+            <code>"prima_nome"</code> <i>my house</i> → {{ chip("MY","x") }}{{ chip("HOUSE","o") }}</td></tr>
+      <tr><td><code>genitivo</code></td><td>«il libro di Marco»: chi possiede viene prima o dopo</td>
+        <td><code>"possessore_prima"</code> {{ chip("MARCO","o") }}{{ chip("LIBRO","o") }}<br>
+            <span class="gl-nota">la parola che indica il «di» è in <code>preposizioni_genitivo</code> della lingua
+            parlata (<i>di</i>, <i>de</i>, <i>of</i>, <i>von</i>)</span></td></tr>
+      <tr><td><code>modali</code></td><td>dove vanno POTERE, DOVERE, VOLERE (vedi sotto)</td>
+        <td><code>"dopo_verbo"</code> {{ chip("IO","s") }}{{ chip("VENIRE","v") }}{{ chip("POTERE","m") }}<br>
+            <code>"prima_verbo"</code> {{ chip("I","s") }}{{ chip("CAN","m") }}{{ chip("COME","v") }}</td></tr>
+      <tr><td><code>aggettivi</code></td><td>aggettivi e numeri dopo il nome</td>
+        <td><code>"dopo_nome"</code> <i>la casa grande, tre libri</i> → {{ chip("CASA","o") }}{{ chip("GRANDE","x") }} ·
+            {{ chip("LIBRO","o") }}{{ chip("TRE","x") }}<br>
+            <span class="gl-nota">con un altro valore restano nell'ordine della frase scritta</span></td></tr>
+      <tr><td><code>alfabeto_manuale</code></td><td>come si fa la dattilologia (lettere dei nomi propri)</td>
+        <td><code>"una_mano"</code> (LIS, ASL…) · <code>"due_mani"</code> (BSL)<br>
+            <span class="gl-nota">è un'informazione: le lettere sono comunque i video del dizionario</span></td></tr>
+      <tr><td><code>da_verificare</code></td><td>se la regola è stata controllata</td>
+        <td><code>false</code> = controllata (per la LIS: le regole del progetto)<br>
+            <code>true</code> = presa dalla letteratura: <b>da confermare con persone sorde di quel paese</b><br>
+            <code>fonte</code> = da dove viene la regola</td></tr>
+    </tbody>
+  </table>
+  <p class="gl-nota">Le frasi che iniziano con <i>se, quando, mentre, appena, dopo, prima, finché, siccome</i>
+    vanno <b>prima</b> della frase principale, con le sopracciglia alzate: <i>non esco se piove</i> →
+    {{ chip("SE","x") }}{{ chip("PIOVERE","v") }} | {{ chip("USCIRE","v") }}{{ chip("NON","n") }}.
+    Le parole che le aprono sono in <code>subordinate_prima</code> della lingua parlata.</p>
+  <p class="gl-nota">Se una regola non è scritta nel file vale il valore <b>predefinito</b>: SOV, negazione in fondo,
+    domanda in fondo, possessivo dopo il nome, prima chi possiede, modali dopo il verbo, aggettivi dopo il nome.</p>
+</section>
+
+<section id="verbi" class="gl-carta">
+  <h2>Modali, causativi e ausiliari</h2>
+  <p>Sono i verbi che «accompagnano» un altro verbo. Gli elenchi sono in <code>profili\lingue_parlate.json</code>,
+    per ogni lingua parlata, perché dipendono da come si scrive la frase.</p>
+  <dl class="gl-verbi">
+    <dt>Modali <code>"modali"</code></dt>
+    <dd>Dicono se si <b>deve</b>, si <b>può</b> o si <b>vuole</b> fare qualcosa: <i>dovere, potere, volere</i>
+      (inglese <i>can, must, want</i>…). <b>Si segnano</b>, come segno a parte, nel posto deciso dalla regola
+      <code>modali</code> della lingua dei segni:<br>
+      <i>Domani non posso venire</i> → LIS {{ chip("DOMANI","t") }}{{ chip("VENIRE","v") }}{{ chip("POTERE","m") }}{{ chip("NON","n") }}<br>
+      <span class="gl-nota"><i>sapere</i> (<i>savoir</i>, <i>saber</i>) è nell'elenco per riconoscere «so nuotare» come
+      un'unica azione, ma non viene spostato come i modali: resta un verbo normale.</span></dd>
+    <dt>Perifrasi modali <code>"perifrasi_modali"</code></dt>
+    <dd>Modali fatti di due parole: spagnolo <i>tener que</i>, inglese <i>have to</i>. Nel file si scrive il verbo e la
+      parola che lo segue: <code>{"tener": "que"}</code>. Il programma li tratta come un modale + il verbo.</dd>
+    <dt>Causativi <code>"causativi"</code></dt>
+    <dd>Verbi che fanno fare l'azione a qualcun altro: <i>fare</i> e <i>lasciare</i> + un verbo
+      (<i>faccio riparare la bici</i>, <i>lascia giocare i bambini</i>; inglese <i>make, let</i>).
+      Il programma li riconosce insieme al verbo che segue come <b>un'unica azione</b>; il segno che porta il
+      significato è quello del secondo verbo (RIPARARE, GIOCARE).
+      <span class="gl-nota">Il segno di FARE/LASCIARE può comparire o no a seconda di come il modello analizza la
+      frase: è uno dei casi da controllare con le prove.</span></dd>
+    <dt>Ausiliari <code>"ausiliari"</code></dt>
+    <dd><i>essere, avere</i> nei tempi composti (<i>ho mangiato</i>, <i>sono andato</i>): <b>non si segnano</b>.
+      Servono a capire che il verbo è al passato: <i>ho mangiato</i> → MANGIARE, e se nella frase non c'è una parola
+      di tempo si aggiunge il segno del passato ({{ chip("PRIMA","t") }}). Anche <i>essere</i> usato come «è stanco»
+      (la copula) non si segna: {{ chip("LUI","s") }}{{ chip("STANCO","x") }}.</dd>
+    <dt>Verbi con «essere» <code>"verbi_con_essere"</code></dt>
+    <dd>Solo per il francese: i verbi che fanno il passato con <i>être</i> (<i>je suis allé</i>), per riconoscerli bene.</dd>
+    <dt>Progressivo <code>"progressivo"</code></dt>
+    <dd><i>sto mangiando</i>: <i>stare</i> + gerundio. Non si segna STARE: resta l'azione {{ chip("MANGIARE","v") }}.</dd>
+    <dt>Futuro <code>"futuro_perifrastico"</code> e <code>"ausiliari_futuro"</code></dt>
+    <dd>Futuri fatti con due parole: spagnolo <i>voy a comer</i>, inglese <i>going to eat</i> / <i>will eat</i>,
+      tedesco <i>werden</i>. Il programma capisce che il verbo è al futuro: si segna l'azione, e se manca una parola di
+      tempo si aggiunge il segno del futuro ({{ chip("FUTURO","t") }}).</dd>
+    <dt>Negazioni <code>"negazioni"</code></dt>
+    <dd>Le parole che rendono negativa la frase: <i>non, mica, mai, neanche</i>… In francese <i>ne … pas</i> si segna
+      solo la seconda parte (PAS).</dd>
+  </dl>
+</section>
+
+<section id="tabella" class="gl-carta">
+  <h2>Tutte le lingue dei segni</h2>
+  <p>Le regole lette ora dal file, con la stessa frase d'esempio messa in ordine per ogni lingua.
+    <span class="gl-nota">Gli esempi usano parole italiane per farsi capire: il traduttore usa i segni della lingua scelta.</span></p>
+  <p class="gl-nota">Le lingue con una scrittura non latina (arabo, giapponese, cinese, coreano) hanno un modulo proprio e
+    per ora <b>non riordinano i segni</b>: lo trovi scritto nella loro scheda.</p>
+  <p class="gl-frase"><i>«Domani io non posso mangiare la mela di Marco»</i> ·
+    <i>«Dove vai?»</i></p>
+  <div class="gl-legenda">{{ chip("tempo","t") }} {{ chip("soggetto","s") }} {{ chip("oggetto","o") }}
+    {{ chip("verbo","v") }} {{ chip("modale","m") }} {{ chip("negazione","n") }} {{ chip("domanda","d") }}</div>
+  <div class="gl-lingue">
+  {% for l in segni %}
+    <article class="gl-lingua{% if not l.abilitata %} gl-off{% endif %}">
+      <header>
+        {% if l.paese %}<img src="/static/bandiere/{{ l.paese }}.svg" alt="">{% endif %}
+        <div><h3>{{ l.nome }}</h3>
+          <p class="gl-nota">scritta in: {{ l.nome_scritta or l.lingua_scritta }}
+          {% if not l.abilitata %} · <b>non ancora disponibile</b>: {{ l.motivo }}{% endif %}</p></div>
+        <span class="gl-verifica {{ 'gl-ok' if not l.da_verificare else '' }}">{{ "controllata" if not l.da_verificare else "da verificare" }}</span>
+      </header>
+      {% if l.speciale %}
+      <p class="gl-avviso">I segni restano <b>nell'ordine della frase scritta in {{ l.nome_scritta or l.lingua_scritta }}</b>:
+        per questa scrittura il traduttore usa un modulo proprio (<code>{{ l.speciale }}</code>) che cerca i segni
+        parola per parola e non applica le regole qui sotto{% if l.ha_regole %}, anche se sono scritte nel file{% endif %}.
+        {% if l.speciale in ("giapponese.py", "traslitterazione.py", "coreano.py") %}Il giapponese e il coreano sono già SOV come le loro lingue dei segni.{% endif %}
+        {% if l.speciale in ("giapponese.py", "traslitterazione.py") %} La negazione va in fondo.{% endif %}</p>
+      {% endif %}
+      {% if not l.speciale or l.ha_regole %}
+      <dl class="gl-val{% if l.speciale %} gl-ignorate{% endif %}">
+        <dt>Ordine</dt><dd>{{ valore("ordine", l.g.ordine) }}</dd>
+        <dt>Negazione</dt><dd>{{ valore("negazione", l.g.negazione) }}</dd>
+        <dt>Domanda</dt><dd>{{ valore("domanda", l.g.domanda) }}</dd>
+        <dt>Modali</dt><dd>{{ valore("modali", l.g.modali) }}</dd>
+        <dt>Possessivo</dt><dd>{{ valore("possessivo", l.g.possessivo) }}</dd>
+        <dt>Genitivo</dt><dd>{{ valore("genitivo", l.g.genitivo) }}</dd>
+        <dt>Aggettivi</dt><dd>{{ valore("aggettivi", l.g.aggettivi) }}</dd>
+        {% if l.alfabeto %}<dt>Dattilologia</dt><dd>{{ S.alfabeto_manuale.get(l.alfabeto, l.alfabeto) }}</dd>{% endif %}
+      </dl>
+      {% endif %}
+      {% if not l.speciale %}
+      <p class="gl-ordine">{% for p in l.esempio.frase %}{{ chip(p, tipo_di(p)|trim) }}{% endfor %}</p>
+      <p class="gl-ordine">{% for p in l.esempio.domanda %}{{ chip(p, tipo_di(p)|trim) }}{% endfor %}</p>
+      {% endif %}
+      {% if l.fonte %}<p class="gl-nota">Fonte: {{ l.fonte }}</p>{% endif %}
+      {% if l.traslitterazione and (l.traslitterazione.nota or l.traslitterazione.sistema) %}
+        <p class="gl-nota">Scrittura: {{ l.traslitterazione.nota or ("sistema " ~ l.traslitterazione.sistema) }}</p>{% endif %}
+      {% if l.fonte_video %}<p class="gl-nota">Video: {{ l.fonte_video }}</p>{% endif %}
+    </article>
+  {% endfor %}
+  </div>
+</section>
+
+<section id="parlate" class="gl-carta">
+  <h2>Le lingue parlate (in cui si scrive o si parla la frase)</h2>
+  <p>Per le lingue con <b>analisi grammaticale</b> il traduttore riconosce verbi, soggetti, tempi; le lingue
+    <b>solo di ingresso</b> (arabo, urdu, giapponese, cinese, coreano) vengono prima tradotte in automatico nella lingua
+    scritta della lingua dei segni scelta.</p>
+  <div class="gl-box-scroll"><table class="gl-tab">
+    <thead><tr><th>Lingua</th><th>Analisi</th><th>Voce</th><th>Modali</th><th>Causativi</th><th>Ausiliari</th>
+      <th>Negazioni</th><th>Segni del tempo</th></tr></thead>
+    <tbody>
+    {% for p in parlate %}
+      <tr>
+        <td class="gl-nome">{% if p.bandiera %}<img src="/static/bandiere/{{ p.bandiera }}.svg" alt="">{% endif %}
+          <b>{{ p.nome }}</b> <code>{{ p.codice }}</code></td>
+        <td>{% if p.spacy %}sì <span class="gl-nota">({{ p.spacy }})</span>{% else %}<span class="gl-nota">solo ingresso: tradotta in automatico</span>{% endif %}</td>
+        <td><code>{{ p.voce }}</code>{% if p.rtl %} <span class="gl-nota">da destra a sinistra</span>{% endif %}</td>
+        <td>{{ p.modali|join(", ") }}{% if p.perifrasi %}<br><span class="gl-nota">{% for k, v in p.perifrasi.items() %}{{ k }} {{ v }}{% if not loop.last %}, {% endif %}{% endfor %}</span>{% endif %}</td>
+        <td>{{ p.causativi|join(", ") }}</td>
+        <td>{{ p.ausiliari|join(", ") }}{% if p.aus_futuro %}<br><span class="gl-nota">futuro: {{ p.aus_futuro|join(", ") }}</span>{% endif %}</td>
+        <td>{{ p.negazioni|join(", ") }}</td>
+        <td>{% if p.marcatori[0] %}passato {{ p.marcatori[0]|upper }} · futuro {{ p.marcatori[1]|upper }}{% endif %}</td>
+      </tr>
+    {% endfor %}
+    </tbody></table></div>
+  <dl class="gl-verbi">
+    <dt><code>spacy</code></dt><dd>il modello che analizza la frase; <code>null</code> = lingua solo di ingresso.</dd>
+    <dt><code>voce</code></dt><dd>la lingua del microfono (🎤 Parla): <code>it-IT</code>, <code>ar-SY</code> (arabo di Siria)…</dd>
+    <dt><code>bandiera</code></dt><dd>la bandiera mostrata accanto alla lingua (<code>static\bandiere\&lt;codice&gt;.svg</code>).</dd>
+    <dt><code>strutturatore</code></dt><dd><code>tempo</code>: le parole di tempo che vanno all'inizio ·
+      <code>domande</code>: le parole della domanda · <code>marcatore_passato</code> / <code>marcatore_futuro</code>:
+      il segno aggiunto quando manca una parola di tempo · <code>subordinate_prima</code>: le frasi che vanno prima
+      della principale · <code>preposizioni_genitivo</code>: il «di».</dd>
+    <dt><code>elisioni</code>, <code>pronomi</code>, <code>infinito_regex</code></dt><dd>servono al programma per leggere
+      bene le parole: <i>l'</i>, <i>dell'</i>, i pronomi della lingua, come finiscono gli infiniti (<i>-are, -ere, -ire</i>).</dd>
+  </dl>
+</section>
+
+<section id="campi" class="gl-carta">
+  <h2>Gli altri campi di lingue_segni.json</h2>
+  <dl class="gl-verbi">
+    <dt><code>nome</code>, <code>paese</code></dt><dd>il nome mostrato e la bandiera (<code>it</code>, <code>us</code>, <code>br</code>…).</dd>
+    <dt><code>lingua_scritta</code></dt><dd>la lingua in cui sono scritte le parole del dizionario dei segni (LIS: italiano,
+      ASL: inglese). La frase viene tradotta in questa lingua prima di cercare i segni.</dd>
+    <dt><code>database</code></dt><dd>il nome del database MySQL della lingua (uno per lingua).</dd>
+    <dt><code>abilitata</code>, <code>motivo_non_disponibile</code></dt><dd><code>false</code> = la lingua si vede ma
+      non traduce ancora (bordo tratteggiato e «non disp.»); il motivo compare passando sopra la bandiera.</dd>
+    <dt><code>nomi_file</code></dt><dd>come sono scritti i nomi dei video della libreria: <code>separatore</code>
+      (spazio, <code>_</code>, <code>-</code> o <code>auto</code>), <code>senso</code> (il segno che separa il significato:
+      <i>maggiore-aggettivo</i>), <code>ripara</code> (rimette gli accenti persi), <code>maiuscole</code>.</dd>
+    <dt><code>traslitterazione</code></dt><dd>per le lingue con un'altra scrittura: caratteri cinesi, hangul coreano,
+      giapponese, arabo: come vengono cercate le parole.</dd>
+    <dt><code>fonte_video</code></dt><dd>da dove vengono i video della libreria.</dd>
+  </dl>
+</section>
+
+<section id="modificare" class="gl-carta">
+  <h2>Come modificare una regola</h2>
+  <ol class="gl-passi">
+    <li>Apri <code>flask_app\profili\lingue_segni.json</code> con PyCharm o con il Blocco note.</li>
+    <li>Trova la lingua (per esempio <code>"asl"</code>) e nella sua sezione <code>"grammatica"</code> cambia il valore,
+      per esempio <code>"negazione": "fine"</code>. Usa solo i valori scritti in questa pagina, tra virgolette.</li>
+    <li>Quando una regola è stata confermata da persone sorde di quel paese, metti <code>"da_verificare": false</code> e
+      scrivi da chi in <code>"fonte"</code>.</li>
+    <li>Salva e <b>riavvia l'app</b>: il traduttore legge i profili all'avvio. Questa pagina invece si aggiorna subito.</li>
+  </ol>
+  <p class="gl-nota">Attenzione alle virgole e alle virgolette: un errore nel file impedisce all'app di partire. Prima di
+    cambiare, fai una copia del file.</p>
+</section>
+</main>
+</body>
+</html>

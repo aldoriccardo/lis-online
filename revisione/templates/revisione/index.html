@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revisione mani · {{ suite_nome }}</title>
+<link rel="stylesheet" href="{{ url_for('comune.static', filename='comune.css') }}">
+<link rel="stylesheet" href="{{ url_for('revisione.static', filename='revisione.css') }}">
+</head>
+<body>
+{% include "comune/barra.html" %}
+
+<header class="testata">
+  <div>
+    <h1>Revisione delle mani</h1>
+    <p>La forma della mano proposta per ogni segno: confermala o correggila.</p>
+  </div>
+  <div class="impostazioni">
+    <label class="ctl">Lingua
+      <select id="lingua">{% for l in lingue %}<option value="{{ l }}">{{ l|upper }}</option>{% endfor %}</select>
+    </label>
+    <label class="ctl">Ordine
+      <select id="ordine">
+        <option value="casuale">a caso (per misurare lo script)</option>
+        <option value="dubbi">prima i più dubbi</option>
+      </select>
+    </label>
+    <span class="contatore" id="contatore"></span>
+  </div>
+</header>
+
+<main class="revisione">
+  <section class="colonna-segno">
+    <div class="video-box">
+      <video id="video" muted playsinline loop></video>
+      <div class="etichetta-video" id="glossa">—</div>
+    </div>
+    <div class="comandi">
+      <button id="btnTenuta" title="Rivedi solo i fotogrammi della forma (T)">▶ Tenuta</button>
+      <button id="btnTutto" title="Tutto il video (V)">▶ Tutto</button>
+      <label class="ctl">Velocità
+        <select id="vel"><option value="0.5">0,5×</option><option value="0.75" selected>0,75×</option><option value="1">1×</option></select>
+      </label>
+    </div>
+    <p class="nota" id="stato" role="status"></p>
+  </section>
+
+  <section class="colonna-mano">
+    <div class="pannello" id="pannelloMano">
+      <div class="mano-testa">
+        <h2 id="titoloMano">Mano</h2>
+        <span class="sicurezza" id="sicurezza"></span>
+      </div>
+      <p class="domanda">La forma della mano è questa?</p>
+      <div class="scelte">
+        <button class="scelta" id="sceltaProposta" data-tasto="1">
+          <video muted playsinline loop></video>
+          <span class="codice"></span><span class="nome"></span>
+          <span class="tasto">1 · Invio</span>
+        </button>
+        <button class="scelta seconda" id="sceltaSeconda" data-tasto="2">
+          <video muted playsinline loop></video>
+          <span class="codice"></span><span class="nome"></span>
+          <span class="tasto">2</span>
+        </button>
+      </div>
+      <div class="comandi">
+        <button id="btnAltra">Un'altra… <span class="tasto">A</span></button>
+        <button id="btnNonUsata">Mano non usata <span class="tasto">N</span></button>
+        <button id="btnSalta">Salta <span class="tasto">→</span></button>
+      </div>
+    </div>
+
+    <div class="pannello catalogo" id="catalogo" hidden>
+      <div class="mano-testa"><h2>Scegli la configurazione</h2><button id="chiudiCatalogo">Chiudi</button></div>
+      <div class="griglia" id="griglia"></div>
+    </div>
+
+    <details class="pannello">
+      <summary>Quanto indovina lo script</summary>
+      <div id="misura"><p class="nota">Rispondi a qualche segno: qui compare la precisione per fascia di sicurezza.</p></div>
+    </details>
+  </section>
+</main>
+
+<script src="{{ url_for('revisione.static', filename='revisione.js') }}"></script>
+</body>
+</html>

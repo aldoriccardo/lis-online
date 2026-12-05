@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ suite_nome }} – dalla voce ai segni, dai segni alle parole</title>
+<link rel="stylesheet" href="{{ url_for('comune.static', filename='comune.css') }}">
+<link rel="stylesheet" href="{{ url_for('portale.static', filename='portale.css') }}">
+</head>
+<body>
+{% include "comune/barra.html" %}
+
+<main class="portale">
+  <section class="apertura">
+    <div class="apertura-testo">
+      <h1>
+        <span class="riga riga-arno">Dalla voce alle mani.</span>
+        <span class="riga riga-giglio">Dalle mani alle parole.</span>
+      </h1>
+      <p class="intro">Un traduttore tra lingua parlata e lingua dei segni, nelle due direzioni.
+        Un avatar segna le frasi che scrivi o detti; la webcam legge i segni e li trascrive.
+        Tutto nel browser.</p>
+    </div>
+
+    <figure class="mano" id="mano">
+      <div class="mano-scena">
+        <svg id="mano-svg" viewBox="-1.5 -1.72 2.3 2.42" role="img" aria-label="Mano che forma la lettera A"></svg>
+        <span class="mano-lettera" id="mano-lettera" aria-hidden="true">A</span>
+      </div>
+      <figcaption>
+        <span>Alfabeto manuale, come lo vede il riconoscimento: 21 punti per mano.</span>
+        <span class="mano-lettere" role="group" aria-label="Scegli una lettera">
+          <button type="button" data-l="A" aria-pressed="true">A</button>
+          <button type="button" data-l="I">I</button>
+          <button type="button" data-l="L">L</button>
+          <button type="button" data-l="V">V</button>
+        </span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="porte" aria-label="Scegli cosa fare">
+    {% for m in suite_moduli if not m.interno %}
+    <a class="porta" href="{{ m.url }}" style="--c-dir: {{ m.colore }}">
+      <h2>{{ m.titolo }}</h2>
+      <p>{{ m.descrizione }}</p>
+      <span class="porta-info" data-info="{{ m.info or '' }}"></span>
+      <span class="porta-azione">{{ m.azione or 'Apri' }}</span>
+    </a>
+    {% else %}
+    <p>Nessun modulo installato.</p>
+    {% endfor %}
+  </section>
+</main>
+
+<script type="module" src="{{ url_for('portale.static', filename='portale.js') }}"
+        data-mani="{{ url_for('portale.static', filename='mani_alfabeto.json') }}"></script>
+</body>
+</html>

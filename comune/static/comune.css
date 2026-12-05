@@ -1,0 +1,58 @@
+/* comune.css - colori, carattere e barra condivisi da tutti i moduli */
+@import url("https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap");
+
+:root {
+  --c-inchiostro: #1A2633;   /* testo */
+  --c-intonaco:   #EDF0F1;   /* fondo */
+  --c-carta:      #FFFFFF;   /* superfici */
+  --c-pietra:     #71808A;   /* testo secondario, linee */
+  --c-linea:      #D3DADE;
+  --c-arno:       #1F6B73;   /* direzione Frase -> Segni */
+  --c-arno-chiaro:#E2EEEF;
+  --c-giglio:     #B1213A;   /* direzione Segni -> Frase */
+  --c-giglio-chiaro:#F7E4E7;
+  --c-font: "Atkinson Hyperlegible", system-ui, "Segoe UI", sans-serif;
+  --c-raggio: 14px;
+}
+
+.suite-barra {
+  display: flex; align-items: center; gap: 28px; flex-wrap: wrap;
+  padding: 12px 24px; background: var(--c-inchiostro); color: #fff;
+  font-family: var(--c-font); font-size: 15px; line-height: 1.4;
+}
+.suite-marchio {
+  display: inline-flex; align-items: center; gap: 9px; color: #fff; text-decoration: none;
+  font-weight: 700; font-size: 18px; letter-spacing: .01em;
+}
+.suite-marchio svg { width: 24px; height: 24px; fill: none; stroke: #fff; stroke-width: 1.7;
+  stroke-linecap: round; stroke-linejoin: round; }
+.suite-moduli { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
+.suite-moduli a {
+  display: block; padding: 6px 12px; border-radius: 999px; color: #C9D3D9; text-decoration: none;
+  border: 1px solid transparent;
+}
+.suite-moduli a:hover { color: #fff; border-color: rgba(255,255,255,.25); }
+.suite-moduli a[aria-current=page] { background: var(--c-dir); color: #fff; }
+.suite-aiuto {
+  margin-left: auto; display: inline-flex; align-items: center; gap: 7px;
+  padding: 6px 12px; border-radius: 999px; color: #C9D3D9; text-decoration: none;
+  border: 1px solid rgba(255,255,255,.18);
+}
+.suite-aiuto svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8;
+  stroke-linecap: round; stroke-linejoin: round; }
+.suite-aiuto:hover { color: #fff; border-color: rgba(255,255,255,.4); }
+.suite-aiuto[aria-current=page] { background: #fff; color: var(--c-inchiostro); }
+.suite-barra a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+@media (max-width: 640px) { .suite-barra { padding: 10px 14px; gap: 12px; } }
+
+/* voce «App Android» (modulo app_android): a destra, prima di Aiuto */
+.suite-app {
+  margin-left: auto; display: inline-flex; align-items: center; gap: 7px;
+  padding: 6px 12px; border-radius: 999px; color: #C9D3D9; text-decoration: none;
+  border: 1px solid rgba(255,255,255,.18);
+}
+.suite-app svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8;
+  stroke-linecap: round; stroke-linejoin: round; }
+.suite-app:hover { color: #fff; border-color: rgba(255,255,255,.4); }
+.suite-app[aria-current=page] { background: #3DA35D; color: #fff; border-color: #3DA35D; }
+.suite-app + .suite-aiuto { margin-left: -16px; }

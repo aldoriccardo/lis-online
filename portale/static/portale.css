@@ -1,0 +1,51 @@
+body { margin: 0; background: var(--c-intonaco); color: var(--c-inchiostro); font-family: var(--c-font); }
+.portale { max-width: 1180px; margin: 0 auto; padding: 56px 32px 64px; }
+
+/* apertura: titolo a sinistra, mano a destra */
+.apertura { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(280px, 1fr); gap: 48px; align-items: center; }
+h1 { margin: 0; font-weight: 700; font-size: clamp(2.1rem, 4.3vw, 3.75rem); line-height: 1.08; letter-spacing: -0.02em; }
+.riga { display: block; }
+.riga-arno { color: var(--c-arno); }
+.riga-giglio { color: var(--c-giglio); }
+.intro { max-width: 34em; margin: 28px 0 0; font-size: 1.15rem; line-height: 1.6; color: #3B4652; }
+
+.mano { margin: 0; }
+.mano-scena { position: relative; aspect-ratio: 1; max-width: 420px; margin-left: auto;
+  background: var(--c-carta); border-radius: 50%; box-shadow: inset 0 0 0 1px var(--c-linea); }
+#mano-svg { position: absolute; inset: 8%; width: 84%; height: 84%; overflow: visible; }
+#mano-svg .osso { stroke: var(--c-inchiostro); stroke-width: .045; stroke-linecap: round; }
+#mano-svg .giunto { fill: var(--c-carta); stroke: var(--c-inchiostro); stroke-width: .03; }
+#mano-svg .punta { fill: var(--c-giglio); stroke: none; }
+#mano-svg .polso { fill: var(--c-arno); stroke: none; }
+.mano-lettera { position: absolute; right: -4%; bottom: -6%; font-size: clamp(5rem, 11vw, 8.5rem);
+  font-weight: 700; line-height: 1; color: var(--c-inchiostro); transition: opacity .35s; }
+.mano-lettera.cambia { opacity: 0; }
+.mano figcaption { display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  max-width: 420px; margin: 26px 0 0 auto; font-size: .92rem; color: var(--c-pietra); }
+.mano-lettere { display: flex; gap: 4px; }
+.mano-lettere button { font: 700 .95rem var(--c-font); width: 34px; height: 34px; border-radius: 50%;
+  border: 1px solid var(--c-linea); background: var(--c-carta); color: var(--c-inchiostro); cursor: pointer; }
+.mano-lettere button[aria-pressed=true] { background: var(--c-inchiostro); border-color: var(--c-inchiostro); color: #fff; }
+.mano-lettere button:focus-visible, .porta:focus-visible { outline: 3px solid var(--c-inchiostro); outline-offset: 3px; }
+
+/* le due porte */
+.porte { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-top: 72px; }
+.porta { position: relative; display: flex; flex-direction: column; gap: 12px; padding: 34px 34px 30px 42px;
+  background: var(--c-carta); border-radius: var(--c-raggio); color: inherit; text-decoration: none;
+  box-shadow: inset 0 0 0 1px var(--c-linea); overflow: hidden; }
+.porta::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 10px; background: var(--c-dir); }
+.porta h2 { margin: 0; font-size: 1.9rem; line-height: 1.15; color: var(--c-dir); }
+.porta p { margin: 0; max-width: 30em; font-size: 1.05rem; line-height: 1.55; color: #3B4652; }
+.porta-info { font-size: .92rem; color: var(--c-pietra); min-height: 1.3em; }
+.porta-azione { align-self: flex-start; margin-top: 8px; padding: 11px 20px; border-radius: 999px;
+  background: var(--c-dir); color: #fff; font-weight: 700; }
+.porta:hover { box-shadow: inset 0 0 0 2px var(--c-dir); }
+
+@media (max-width: 860px) {
+  .portale { padding: 32px 18px 40px; }
+  .apertura { grid-template-columns: 1fr; gap: 32px; }
+  .mano-scena, .mano figcaption { margin-left: 0; max-width: 320px; }
+  .mano figcaption { max-width: 100%; }
+  .porte { margin-top: 40px; }
+  .porta { padding: 26px 22px 24px 30px; }
+}

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metti online · {{ suite_nome }}</title>
+<link rel="stylesheet" href="{{ url_for('comune.static', filename='comune.css') }}">
+<link rel="stylesheet" href="{{ url_for('gestione.static', filename='gestione.css') }}">
+<link rel="stylesheet" href="{{ url_for('gestione.static', filename='condividi.css') }}">
+</head>
+<body>
+{% include "comune/barra.html" %}
+<header class="g-testata">
+  <div>
+    <h1>Metti online</h1>
+    <p>Un indirizzo provvisorio per invitare altre persone a provare il sito.</p>
+  </div>
+  <span><a class="g-link" href="/aiuto#condividi">← torna all'Aiuto</a> ·
+    <a class="g-link" href="/dizionario/esci">Esci</a></span>
+</header>
+
+<main class="g-main c-main">
+  <section class="g-carta c-stato" id="box" data-stato="spento">
+    <div class="c-luce" aria-hidden="true"></div>
+    <div class="c-testo">
+      <h2 id="titolo">Il sito non è online</h2>
+      <p id="sotto">Solo tu lo vedi, su questo PC.</p>
+    </div>
+    <div class="c-pulsanti">
+      <button type="button" class="g-btn c-grande" id="avvia">▶ Metti online</button>
+      <button type="button" class="g-btn g-btn-pericolo c-grande" id="ferma" hidden>■ Spegni</button>
+    </div>
+  </section>
+
+  <section class="g-carta c-avviso" id="esterno" hidden>
+    <p>🔎 C'è già un tunnel acceso fuori dall'app (per esempio con <code>avvia_lis_online.bat</code>):
+      <a id="esterno-url" target="_blank" rel="noopener"></a></p>
+    <p class="g-nota">Puoi usare quell'indirizzo così com'è, oppure premere <b>Metti online</b>:
+      quel tunnel viene chiuso e ne parte uno nuovo da qui.</p>
+  </section>
+
+  <section class="g-carta c-errore" id="errore" hidden></section>
+
+  <section id="online" class="c-online" hidden>
+    <div class="g-carta c-indirizzo">
+      <h2>Indirizzo da mandare</h2>
+      <div class="c-url-riga">
+        <input id="url" readonly aria-label="Indirizzo del sito online">
+        <button type="button" class="g-btn" id="copia-url">Copia</button>
+        <a class="g-btn g-btn-chiaro" id="apri" target="_blank" rel="noopener">Apri ↗</a>
+      </div>
+      <p class="g-nota">Si apre con qualsiasi browser; per il microfono serve Chrome o Edge.</p>
+      <div class="c-qr-box">
+        <div id="qr" class="c-qr" aria-label="QR code dell'indirizzo"></div>
+        <div>
+          <b>QR code</b>
+          <p class="g-nota">Da inquadrare con la fotocamera del telefono, oppure da mostrare
+            sullo schermo durante un incontro.</p>
+          <button type="button" class="g-link" id="scarica-qr">Scarica il QR code (immagine)</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="g-carta c-attori" id="box-attori" hidden>
+      <h2>Per gli attori che registrano da casa</h2>
+      <div class="c-url-riga">
+        <input id="url-attori" readonly aria-label="Indirizzo del dizionario per gli attori">
+        <button type="button" class="g-btn" id="copia-attori">Copia</button>
+      </div>
+      <p class="g-nota" id="nota-attori"></p>
+    </div>
+
+    <div class="g-carta c-invito">
+      <h2>Messaggio d'invito</h2>
+      <p class="g-nota">Puoi cambiarlo: <code>{indirizzo}</code> viene sostituito dall'indirizzo di oggi.
+        Il testo resta salvato in questo browser.</p>
+      <textarea id="invito" rows="7"></textarea>
+      <div class="c-invio">
+        <button type="button" class="g-btn" id="copia-invito">Copia il messaggio</button>
+        <a class="g-btn g-btn-chiaro" id="email">✉ Email</a>
+        <a class="g-btn g-btn-chiaro" id="whatsapp" target="_blank" rel="noopener">WhatsApp</a>
+        <button type="button" class="g-link" id="ripristina">testo originale</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="g-carta c-note">
+    <h2>Da sapere</h2>
+    <ul>
+      <li>L'indirizzo funziona <b>finché questo PC e l'app restano accesi</b>. Se chiudi l'app, si spegne anche il tunnel.</li>
+      <li>Ogni volta che rimetti online il sito l'indirizzo <b>cambia</b>: quello vecchio non funziona più.</li>
+      <li>Chi riceve l'indirizzo vede il traduttore e l'Aiuto. <b>Gestione tecnica</b> e questa pagina restano visibili solo su questo PC.</li>
+      <li>È un servizio gratuito di prova di Cloudflare: va bene per far vedere il sito a poche persone
+        alla volta, non per un servizio pubblico. Per un indirizzo fisso c'è la guida del server Oracle.</li>
+      <li>Serve il database acceso (XAMPP → MySQL): altrimenti chi visita vede il cartello di STOP.</li>
+    </ul>
+  </section>
+</main>
+<script src="{{ url_for('gestione.static', filename='condividi.js') }}"></script>
+</body>
+</html>

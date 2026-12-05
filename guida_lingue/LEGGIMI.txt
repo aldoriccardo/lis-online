@@ -1,0 +1,13 @@
+GUIDA DELLE LINGUE  (pagina /guida-lingue + sezione nell'Aiuto)
+
+1) Copia la cartella guida_lingue dentro flask_app (accanto a gestione, unlis, dizionario_lis).
+2) In app.py, DOPO le righe che installano comune / gestione / dizionario_lis, aggiungi:
+
+       import guida_lingue
+       guida_lingue.installa(app)
+
+3) Riavvia l'app. Nell'Aiuto compare «Le lingue e le loro regole» -> «Apri la guida delle lingue».
+
+La pagina legge profili\lingue_segni.json e profili\lingue_parlate.json ogni volta che la apri:
+se cambi una regola, la guida è già aggiornata (il traduttore invece va riavviato).
+Pagina pubblica, senza password: non contiene dati personali.

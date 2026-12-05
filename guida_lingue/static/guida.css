@@ -1,0 +1,64 @@
+/* guida.css - pagina /guida-lingue */
+body { margin: 0; background: var(--c-intonaco); color: var(--c-inchiostro); font-family: var(--c-font); line-height: 1.5; }
+code { font-size: .88em; background: #EEF2F3; padding: 1px 5px; border-radius: 4px; }
+.gl-testata { max-width: 1100px; margin: 0 auto; padding: 22px 22px 6px; }
+.gl-testata h1 { margin: 4px 0 6px; font-size: 1.8rem; }
+.gl-torna { margin: 0; font-size: .92rem; }
+.gl-torna a, .gl-indice a { color: #2E7D6B; }
+.gl-lead { max-width: 820px; margin: 0 0 12px; }
+.gl-indice { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .92rem; }
+.gl-main { max-width: 1100px; margin: 0 auto; padding: 10px 22px 60px; display: grid; gap: 18px; }
+.gl-carta { background: var(--c-carta); border-radius: var(--c-raggio); padding: 20px 22px; border-left: 6px solid #2E7D6B; }
+.gl-carta h2 { margin: 0 0 10px; font-size: 1.25rem; }
+.gl-carta h3 { margin: 0 0 6px; font-size: 1.02rem; }
+.gl-nota { color: var(--c-pietra); font-size: .88rem; }
+.gl-passi { margin: 0; padding-left: 22px; display: grid; gap: 6px; }
+.gl-due { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 12px 0; }
+@media (max-width: 760px) { .gl-due { grid-template-columns: 1fr; } }
+.gl-box { background: #F6F8F9; border-radius: 12px; padding: 14px 16px; }
+.gl-box p { margin: 6px 0; }
+.gl-es { color: var(--c-pietra); }
+
+.gl-chip { display: inline-block; padding: 2px 9px; margin: 2px 3px 2px 0; border-radius: 7px; font-weight: 700;
+  font-size: .86rem; letter-spacing: .02em; border: 1px solid transparent; white-space: nowrap; }
+.gl-s, .gl-s-t { background: #DCEBFA; color: #144B7D; }
+.gl-o, .gl-o-t { background: #FCE4D6; color: #8A3B0A; }
+.gl-v, .gl-v-t { background: #DDF3E4; color: #145C33; }
+.gl-m { background: #EDE3F7; color: #4E2A84; }
+.gl-n { background: #FBE0E4; color: #9A1B30; }
+.gl-t { background: #FFF2C9; color: #7A5600; }
+.gl-d { background: #E3F3F5; color: #11616B; }
+.gl-x { background: #EEF0F2; color: #3B4652; }
+.gl-s-t, .gl-o-t, .gl-v-t { padding: 0 6px; border-radius: 5px; }
+.gl-legenda { margin: 8px 0 14px; }
+.gl-frase { margin: 6px 0 0; }
+
+.gl-tab { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.gl-tab th { text-align: left; font-size: .74rem; text-transform: uppercase; letter-spacing: .04em; color: var(--c-pietra);
+  padding: 7px 8px; border-bottom: 2px solid var(--c-linea); }
+.gl-tab td { padding: 8px; border-bottom: 1px solid var(--c-linea); vertical-align: top; }
+.gl-regole td:first-child { white-space: nowrap; }
+.gl-box-scroll { overflow-x: auto; }
+.gl-nome img, .gl-lingua header img { width: 28px; height: 20px; object-fit: cover; border-radius: 3px; vertical-align: middle;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.08); margin-right: 6px; }
+
+.gl-verbi { margin: 10px 0 0; display: grid; grid-template-columns: max-content 1fr; gap: 8px 18px; }
+.gl-verbi dt { font-weight: 700; }
+.gl-verbi dd { margin: 0; }
+@media (max-width: 760px) { .gl-verbi { grid-template-columns: 1fr; } .gl-verbi dd { margin-bottom: 8px; } }
+
+.gl-lingue { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+.gl-lingua { border: 1px solid var(--c-linea); border-radius: 12px; padding: 12px 14px; background: #fff; }
+.gl-lingua header { display: flex; gap: 8px; align-items: flex-start; }
+.gl-lingua header div { flex: 1; }
+.gl-lingua header p { margin: 0; }
+.gl-off { opacity: .7; border-style: dashed; }
+.gl-verifica { font-size: .74rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #FFF2C9; color: #7A5600; white-space: nowrap; }
+.gl-verifica.gl-ok { background: #DDF3E4; color: #145C33; }
+.gl-val { display: grid; grid-template-columns: max-content 1fr; gap: 2px 12px; margin: 10px 0 8px; font-size: .88rem; }
+.gl-val dt { color: var(--c-pietra); }
+.gl-val dd { margin: 0; }
+.gl-pred { color: var(--c-pietra); font-size: .8rem; }
+.gl-ordine { margin: 4px 0; }
+.gl-avviso { background: #FFF6E0; border-left: 4px solid #E0A100; border-radius: 6px; padding: 8px 10px; font-size: .88rem; margin: 10px 0 6px; }
+.gl-ignorate { opacity: .55; text-decoration: line-through; text-decoration-color: rgba(0,0,0,.25); }

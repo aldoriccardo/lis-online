@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gestione tecnica · {{ suite_nome }}</title>
+<link rel="stylesheet" href="{{ url_for('comune.static', filename='comune.css') }}">
+<link rel="stylesheet" href="{{ url_for('gestione.static', filename='gestione.css') }}">
+</head>
+<body>
+{% include "comune/barra.html" %}
+
+<header class="g-testata">
+  <div>
+    <h1>Gestione tecnica</h1>
+    <p>Database, video e animazioni di ogni lingua dei segni. Scegli le lingue, poi l'operazione.</p>
+  </div>
+  <span><span id="stato-db" class="g-pillola">Controllo del database…</span>
+    <a class="g-link" href="/dizionario/esci" style="margin-left:10px">Esci</a></span>
+</header>
+
+<main class="g-main">
+
+  <!-- lavoro in corso -->
+  <section id="lavoro" class="g-lavoro" hidden>
+    <div class="g-lavoro-testa">
+      <span id="lav-icona" class="g-giro" aria-hidden="true"></span>
+      <div class="g-lavoro-testo">
+        <b id="lav-titolo"></b>
+        <span id="lav-passo"></span>
+      </div>
+      <span id="lav-tempo" class="g-tempo"></span>
+      <button id="lav-ferma" class="g-btn g-btn-pericolo" type="button">■ Ferma</button>
+    </div>
+    <div class="g-barra-av"><div id="lav-barra"></div></div>
+  </section>
+
+  <!-- lingue -->
+  <section class="g-carta">
+    <div class="g-carta-testa">
+      <h2>1. Lingue</h2>
+      <div class="g-azioni-piccole">
+        <button type="button" class="g-link" data-scegli="tutte">tutte</button> ·
+        <button type="button" class="g-link" data-scegli="nessuna">nessuna</button> ·
+        <button type="button" class="g-link" data-scegli="con-db">solo con database</button> ·
+        <button type="button" class="g-link" id="aggiorna">↻ aggiorna</button>
+      </div>
+    </div>
+    <div class="g-tabella-box">
+      <table class="g-tabella">
+        <thead><tr>
+          <th class="g-col-sel"><input type="checkbox" id="sel-tutte" aria-label="Scegli tutte"></th>
+          <th>Lingua dei segni</th><th>Database</th>
+          <th class="num">Video</th><th class="num">JSON</th><th class="num">.vrma</th>
+          <th>Backup</th><th></th>
+        </tr></thead>
+        <tbody id="righe"><tr><td colspan="8" class="g-nota">Caricamento…</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- dove cerco i video -->
+  <section class="g-carta" id="dove">
+    <div class="g-carta-testa">
+      <h2>Dove cerco i video degli attori</h2>
+      <a class="g-link" href="#impostazioni" onclick="document.getElementById('impostazioni').open=true">cambia le cartelle</a>
+    </div>
+    <div id="dove-corpo" class="g-nota">Caricamento…</div>
+  </section>
+
+  <!-- operazioni -->
+  <section class="g-carta">
+    <div class="g-carta-testa">
+      <h2>2. Operazioni</h2>
+      <span class="g-scelte">Lingue scelte: <b id="scelte">nessuna</b></span>
+    </div>
+    {% set gruppi = [("database", "Database"), ("animazioni", "Animazioni"), ("unlis", "Segni → Frase (unLIS)")] %}
+    {% for chiave, nome in gruppi %}
+    <h3 class="g-gruppo" {% if chiave == 'unlis' %}id="gruppo-unlis"{% endif %}>{{ nome }}</h3>
+    <div class="g-operazioni" {% if chiave == 'unlis' %}id="operazioni-unlis"{% endif %}>
+      {% for id, op in operazioni.items() if op.gruppo == chiave %}
+      <div class="g-op{% if op.pericolo %} g-op-pericolo{% endif %}">
+        <button type="button" class="g-op-btn" data-op="{{ id }}">
+          {% if op.pericolo %}⚠ {% endif %}{{ op.titolo }}
+        </button>
+        <p>{{ op.descrizione }}</p>
+        {% if id == 'solo_vrma' %}
+        <label class="g-opzione"><input type="checkbox" id="opz-rigenera"> <span>rigenera tutti (sposta i vecchi in <code>&lt;lingua&gt;_vecchi</code>)</span></label>
+        {% endif %}
+        <small>al posto di <code>{{ op.bat }}</code></small>
+      </div>
+      {% endfor %}
+      {% if chiave == 'unlis' %}
+      <div class="g-op g-op-link">
+        <a class="g-op-btn" href="/unlis/attori">Attori e banco di prova →</a>
+        <p>Quanti attori ha ogni parola, quali registrare nel dizionario_lis, e la prova «lascia fuori un
+          attore» che misura se i nuovi attori migliorano il riconoscimento.</p>
+        <small>pagina della unLIS</small>
+      </div>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </section>
+
+  <!-- registro -->
+  <section class="g-carta">
+    <div class="g-carta-testa">
+      <h2>3. Registro</h2>
+      <label class="g-opzione"><input type="checkbox" id="segui" checked> segui le ultime righe</label>
+    </div>
+    <pre id="registro" class="g-registro" tabindex="0" aria-live="off">Nessun lavoro avviato.</pre>
+    <p class="g-nota" id="file-registro"></p>
+  </section>
+
+  <!-- impostazioni -->
+  <details class="g-carta g-impostazioni" id="impostazioni">
+    <summary><h2>⚙ Impostazioni: cartelle e parametri</h2></summary>
+    <p class="g-nota">La prima volta sono state lette dai tuoi file .bat. I percorsi relativi
+      (che iniziano con <code>..\</code>) partono dalla cartella <code>flask_app</code>.</p>
+    <div class="g-campi">
+      <label>Cartella dei JSON <span>una sotto-cartella per lingua (JSON\lis, JSON\lsf …)</span>
+        <input name="json"></label>
+      <label>Copia dei .vrma prima della correzione <span>«ORIGINALI» dei .bat</span>
+        <input name="originali"></label>
+      <label>Scheletro dell'avatar <span>file creato con extract_rig.py</span>
+        <input name="rig"></label>
+      <label>Cartella mysql\bin di XAMPP <span>per backup e ripristino</span>
+        <input name="mysqlbin"></label>
+      <label>Cartella dei backup .sql <span>db\backup</span>
+        <input name="backup"></label>
+      <label>Python da usare <span>quello con MediaPipe (venv del progetto)</span>
+        <input name="python"></label>
+      <label>Programma cloudflared <span>per «Metti online» (cloudflared.exe)</span>
+        <input name="cloudflared"></label>
+      <label class="g-corto">Processi in parallelo <span>circa metà dei core</span>
+        <input name="processi" type="number" min="1" max="64"></label>
+      <label class="g-corto">Forme della mano (unLIS)
+        <input name="forme_unlis" type="number" min="64" step="64"></label>
+    </div>
+    <h3 class="g-gruppo">Attori e dizionario</h3>
+    <div class="g-campi">
+      <label>Cartella del dizionario_lis <span>gli argomenti e le parole (dizionario.json) e le vecchie riprese</span>
+        <input name="dizionario_lis"></label>
+      <label>Cartella degli attori <span>ogni sottocartella è un attore, con dentro i suoi .mp4 (uno per parola). Per spostare tutto su un altro disco basta cambiare questa riga.</span>
+        <input name="radice_attori" placeholder="es. H:\NuovaLIS\Vocabolari_it"></label>
+      <label>Libreria base <span>la sottocartella da cui sono nati i JSON della LIS (es. vocabolario_originario): non è un attore</span>
+        <input name="libreria_base" placeholder="es. vocabolario_originario"></label>
+      <label>Copie per la unLIS: video <span>preparate da «Aggiungi i nuovi attori» (con _indice.csv); non toccarle a mano</span>
+        <input name="attori_video"></label>
+      <label>Copie per la unLIS: JSON
+        <input name="attori_json"></label>
+    </div>
+    <h3 class="g-gruppo">Dizionario: password</h3>
+    <p class="g-nota" id="pw-stato">La password del Dizionario si scrive in <code>flask_app\config.py</code>:
+      <code>DIZIONARIO_PASSWORD = "..."</code>. Vale per tutti, anche da questo PC; per cambiarla basta salvare il file.</p>
+    <h3 class="g-gruppo">Cartella dei video .mp4 di ogni lingua</h3>
+    <div class="g-campi" id="campi-video"></div>
+    <div class="g-salva">
+      <button type="button" class="g-btn" id="salva">Salva le impostazioni</button>
+      <span id="salvato" class="g-nota" role="status"></span>
+    </div>
+  </details>
+</main>
+
+<!-- conferma per le operazioni pericolose -->
+<dialog id="conferma" class="g-dialogo">
+  <form method="dialog">
+    <h2 id="conf-titolo"></h2>
+    <p id="conf-testo"></p>
+    <label><span>Scrivi <b>SI</b> per continuare</span> <input id="conf-si" autocomplete="off"></label>
+    <div class="g-dialogo-pulsanti">
+      <button value="annulla" class="g-btn g-btn-chiaro">Annulla</button>
+      <button value="ok" class="g-btn g-btn-pericolo" id="conf-ok" disabled>Procedi</button>
+    </div>
+  </form>
+</dialog>
+
+<script>window.OPERAZIONI = {{ operazioni|tojson }};</script>
+<script src="{{ url_for('gestione.static', filename='gestione.js') }}"></script>
+</body>
+</html>
