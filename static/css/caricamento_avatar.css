@@ -1,0 +1,55 @@
+/* Schermata di caricamento dell'avatar: clessidra che si rovescia + nome dell'avatar.
+   Va insieme a static/javascript/caricamento_avatar.js */
+
+.caricamento-avatar {
+  position: absolute;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: rgba(255, 255, 255, 0.88);
+  border-radius: inherit;
+  color: #1B2430;
+  font-weight: 700;
+  font-size: 1rem;
+  text-align: center;
+  padding: 16px;
+  box-sizing: border-box;
+  transition: opacity 0.35s ease;
+}
+.caricamento-avatar[hidden] { display: none; }
+.caricamento-avatar.sparisce { opacity: 0; }
+
+.caricamento-avatar__clessidra {
+  width: 64px;
+  height: 64px;
+  color: var(--c-arno, #1F4E79);
+  animation: clessidra-gira 2.4s ease-in-out infinite;
+}
+.caricamento-avatar__sabbia-su { animation: sabbia-su 1.2s linear infinite; transform-origin: 32px 22px; }
+.caricamento-avatar__sabbia-giu { animation: sabbia-giu 1.2s linear infinite; transform-origin: 32px 50px; }
+.caricamento-avatar__filo { animation: filo 1.2s linear infinite; }
+
+.caricamento-avatar__testo { margin: 0; line-height: 1.4; }
+.caricamento-avatar__nome { color: var(--c-arno, #1F4E79); }
+.caricamento-avatar__dettaglio { margin: 0; font-weight: 400; font-size: 0.875rem; color: #445468; min-height: 1.2em; }
+
+/* la clessidra resta ferma mentre la sabbia scende, poi si rovescia */
+@keyframes clessidra-gira {
+  0%, 40%   { transform: rotate(0deg); }
+  50%, 90%  { transform: rotate(180deg); }
+  100%      { transform: rotate(360deg); }
+}
+@keyframes sabbia-su  { 0% { transform: scaleY(1); }   100% { transform: scaleY(0.1); } }
+@keyframes sabbia-giu { 0% { transform: scaleY(0.1); } 100% { transform: scaleY(1); } }
+@keyframes filo       { 0%, 90% { opacity: 1; }        100% { opacity: 0; } }
+
+/* chi ha chiesto meno animazioni al sistema: clessidra ferma */
+@media (prefers-reduced-motion: reduce) {
+  .caricamento-avatar__clessidra,
+  .caricamento-avatar__sabbia-su,
+  .caricamento-avatar__sabbia-giu,
+  .caricamento-avatar__filo { animation: none; }
+}

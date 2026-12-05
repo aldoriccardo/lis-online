@@ -1,0 +1,48 @@
+/* Secondo aspetto della pagina del traduttore (/v2): titolo al centro, avatar a sinistra,
+   frase e glosse a destra, sotto di loro "Traduci in:" con le lingue dei segni. */
+body.layout-v2 header{position:relative;display:flex;justify-content:center;align-items:center;min-height:56px}
+body.layout-v2 #titolo{text-align:center;margin:0 auto}
+body.layout-v2 header nav{position:absolute;right:24px;top:50%;transform:translateY(-50%)}
+body.layout-v2 main{grid-template-columns:minmax(300px,1fr) minmax(320px,1fr)}
+body.layout-v2 #seconda{display:none}                      /* niente colonna "Traduci anche in" */
+body.layout-v2 .colonna-destra{display:flex;flex-direction:column;gap:12px;min-width:0}
+
+/* i due titoli "Scrivo / parlo in:" e "Traduci in:" uguali: centrati, 14px */
+body.layout-v2 #parlo{justify-content:center}
+body.layout-v2 #parlo>span,
+body.layout-v2 .titolo-traduci{flex-basis:100%;text-align:center;font-size:16px;font-weight:700;
+  color:var(--txt,#1f6f78);margin:4px 0 2px;letter-spacing:0;text-transform:none}
+
+/* "Traduci in:": pulsanti uguali a quelli di "Scrivo / parlo in" */
+body.layout-v2 .colonna-destra #lingue{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:0;margin:0}
+body.layout-v2 .colonna-destra .lingua-item{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:4px 10px;
+  border-radius:999px;border:1px solid var(--line,#d6dde4);background:#fff;box-shadow:none;cursor:pointer}
+body.layout-v2 .colonna-destra .lingua-item img{height:13px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+body.layout-v2 .colonna-destra .lingua-item span{display:inline-flex;align-items:baseline;gap:5px}
+body.layout-v2 .colonna-destra .lingua-item b{display:inline;font-size:13px;font-weight:600}
+body.layout-v2 .colonna-destra .lingua-item small{display:inline;font-size:11px}
+body.layout-v2 .colonna-destra .lingua-item[aria-pressed=true]{background:var(--acc,#1f6f78);border-color:var(--acc,#1f6f78);color:#fff;box-shadow:none}
+body.layout-v2 .colonna-destra .lingua-item[aria-pressed=true] small,
+body.layout-v2 .colonna-destra .lingua-item[aria-pressed=true] b{color:#fff}
+body.layout-v2 .colonna-destra .lingua-item:hover{border-color:var(--acc,#1f6f78)}
+body.layout-v2 .colonna-destra .lingua-item.nondisp{border-style:dashed;background:#fafafa;opacity:.75}
+body.layout-v2 .colonna-destra .lingua-item[aria-disabled=true]{cursor:not-allowed}
+
+/* "Scrivo / parlo in": le lingue la cui lingua dei segni non e' disponibile */
+body.layout-v2 .pl.nondisp{border-style:dashed;color:var(--muted,#6b7785);background:#fafafa}
+body.layout-v2 .pl.nondisp::after{content:"· " attr(data-nd);font-size:10px;color:#b06a00}
+body.layout-v2 .pl[disabled]{cursor:not-allowed;opacity:.7}
+
+@media (max-width:980px){
+  body.layout-v2 main{grid-template-columns:1fr}
+  body.layout-v2 header{flex-direction:column;gap:6px}
+  body.layout-v2 header nav{position:static;transform:none}
+}
+
+/* traduzione verso una lingua diversa da quella della pagina: si vede solo il riquadro di quella lingua */
+body.layout-v2.v2-seconda #etglosse,
+body.layout-v2.v2-seconda #testo1,
+body.layout-v2.v2-seconda #glosse,
+body.layout-v2.v2-seconda #chips,
+body.layout-v2.v2-seconda #segna2{display:none}
+body.layout-v2.v2-seconda #blocco2{border-top:0;margin-top:0;padding-top:0}

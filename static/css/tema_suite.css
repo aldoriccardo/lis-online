@@ -1,0 +1,27 @@
+/* tema_suite.css - il traduttore LIS con i colori e il carattere comuni (comune.css).
+   Direzione Frase -> Segni = Arno. Si carica DOPO principale.css: basta toglierlo per tornare
+   all'aspetto di prima. */
+:root {
+  --bg: var(--c-intonaco); --card: var(--c-carta); --ink: var(--c-inchiostro); --muted: var(--c-pietra);
+  --acc: var(--c-arno); --acc2: var(--c-arno-chiaro); --line: var(--c-linea); --bad: var(--c-giglio);
+}
+body { font-family: var(--c-font); font-size: 16px; }
+header { padding: 22px 24px 10px; }
+#titolo { font-size: 1.75rem; font-weight: 700; color: var(--c-arno); line-height: 1.15; }
+header nav { font-size: 14px; }
+header nav a { color: var(--c-pietra); }
+main { padding: 0 24px 28px; gap: 20px; }
+.card { border: 0; box-shadow: inset 0 0 0 1px var(--c-linea); border-radius: var(--c-raggio); padding: 18px; }
+#stage { border-radius: 10px; }
+textarea { border-radius: 10px; }
+#testo { font-size: 1.2rem; }
+#glosse { background: var(--c-arno-chiaro); font-size: 1.25rem; }
+button { border-radius: 999px; padding: 9px 16px; font-family: var(--c-font); }
+button.primary { font-weight: 700; }
+button:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible, .lingua-item:focus-visible {
+  outline: 3px solid var(--c-inchiostro); outline-offset: 2px; }
+.lingua-item { background: var(--c-carta); box-shadow: inset 0 0 0 1px var(--c-linea); border-radius: 10px; cursor: pointer; }
+.lingua-item[aria-pressed=true] { box-shadow: inset 0 0 0 2px var(--c-arno); }
+.av[aria-pressed=true] { border-color: var(--c-arno); }
+input[type=range] { accent-color: var(--c-arno); }
+@media (max-width: 980px) { main { padding: 0 14px 20px; } header { padding: 16px 14px 8px; } }
