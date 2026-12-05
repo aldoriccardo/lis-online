@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stato del progetto</title>
+<style>
+  :root{--bg:#f3f4f6;--card:#fff;--ink:#1f2933;--muted:#6b7280;--ok:#0f7a4f;--bad:#b42318;--warn:#9a6700;--line:#d9dde3}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+  header{padding:14px 20px;font-weight:600;font-size:18px}
+  main{padding:0 20px 20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:12px;color:var(--muted);text-transform:uppercase}
+  .ok{color:var(--ok);font-weight:600}.no{color:var(--bad);font-weight:600}.w{color:var(--warn)}
+  td.num{text-align:right;font-variant-numeric:tabular-nums}
+  .nota{font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header>Stato del progetto <a href="/lis" style="font-size:13px;font-weight:400">avatar</a> · <a href="/traduttore" style="font-size:13px;font-weight:400">traduttore</a></header>
+<main><section class="card">
+<table><thead><tr><th>Lingua dei segni</th><th>Database</th><th>Segni</th><th>Lemmi</th><th>Lettere</th><th>Animazioni .vrma</th><th>Prova</th></tr></thead>
+<tbody id="righe"><tr><td colspan="7" class="nota">Caricamento…</td></tr></tbody></table>
+<p class="nota">Le animazioni di ogni lingua vanno in <code>flask_app/static/vrma/&lt;codice&gt;/</code> (per la LIS anche direttamente in <code>static/vrma/</code>).</p>
+</section></main>
+<script>
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+fetch('/api/stato').then(r => r.json()).then(L => {
+  document.getElementById('righe').innerHTML = L.map(l => {
+    const db = l.errore ? `<span class="no">${esc(l.errore)}</span>`
+             : l.database_esiste ? `<span class="ok">${esc(l.database)}</span>` : `<span class="w">${esc(l.database)}: da creare</span>`;
+    const n = v => v === undefined ? '–' : Number(v).toLocaleString('it-IT');
+    const vr = l.vrma ? `<span class="ok">${n(l.vrma)}</span>` : `<span class="w">0</span><br><span class="nota">${esc(l.cartella_vrma)}</span>`;
+    const prova = l.database_esiste && l.segni ? `<a href="/lis?lingua=${l.codice}">avatar</a>` : '';
+    return `<tr><td>${esc(l.nome)}</td><td>${db}</td><td class="num">${n(l.segni)}</td><td class="num">${n(l.lemmi)}</td>
+            <td class="num">${n(l.lettere)}</td><td class="num">${vr}</td><td>${prova}</td></tr>`;
+  }).join('');
+});
+</script>
+</body>
+</html>

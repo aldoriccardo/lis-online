@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Traduttore multilingue – lingue dei segni</title>
+<style>
+  :root{--bg:#f3f4f6;--card:#fff;--ink:#1f2933;--muted:#6b7280;--acc:#2f5fb3;--acc2:#e8eefb;--bad:#b42318;--ok:#0f7a4f;--line:#d9dde3}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+  header{padding:14px 20px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  header h1{font-size:18px;margin:0}
+  header span{color:var(--muted);font-size:13px}
+  main{padding:0 20px 20px;display:grid;gap:16px}
+  .lati{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:stretch}
+  @media (max-width:820px){main{padding:0 12px 12px}.lati{grid-template-columns:1fr}.freccia{display:none}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+  .freccia{align-self:center;font-size:26px;color:var(--muted)}
+  label{font-size:13px;color:var(--muted)}
+  select{font:inherit;font-size:16px;padding:8px;border:1px solid var(--line);border-radius:8px;background:#fff;width:100%}
+  textarea{width:100%;font:inherit;font-size:17px;padding:10px;border:1px solid var(--line);border-radius:8px;resize:vertical;min-height:110px}
+  #uscita{background:#fafbfc}
+  .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  button{font:inherit;font-size:15px;padding:9px 14px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
+  button.primary{background:var(--acc);color:#fff;border-color:var(--acc)}
+  button#mic.on{background:var(--bad);color:#fff;border-color:var(--bad)}
+  .nota{font-size:12px;color:var(--muted)}
+  .nota.warn{color:#9a6700}
+  #stato{font-size:13px;min-height:18px;color:var(--muted)}
+  #stato.err{color:var(--bad)}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+  td.n{color:var(--muted);width:28px}
+  .tag{display:inline-block;padding:2px 7px;border-radius:999px;background:var(--acc2);font-size:12px;margin:1px 2px 1px 0}
+  .tag.neg{background:#fde8e6;color:var(--bad)}
+  .verbo{font-weight:700}
+  .tabella{overflow-x:auto}
+</style>
+</head>
+<body>
+<header>
+  <h1>Traduttore multilingue</h1>
+  <span>frase → proposizioni → traduzione nella lingua scritta di arrivo → segni (glosse)</span>
+  <span><a href="/lis">avatar</a> · <a href="/stato">stato</a></span>
+</header>
+<main>
+  <div class="lati">
+    <section class="card">
+      <label for="da">Lingua di partenza</label>
+      <select id="da"></select>
+      <label for="testo">Frase (scrivi oppure premi 🎤 e parla)</label>
+      <textarea id="testo" placeholder="Es. Domani devo andare dal medico perché non sto bene."></textarea>
+      <div class="row">
+        <button id="mic">🎤 Parla</button>
+        <button id="vai" class="primary">Analizza e traduci</button>
+      </div>
+    </section>
+    <div class="freccia">→</div>
+    <section class="card">
+      <label for="a">Lingua dei segni di arrivo</label>
+      <select id="a"></select>
+      <label for="uscita">Frase tradotta in <b id="scritta">–</b> (lingua del dizionario dei segni)</label>
+      <textarea id="uscita" readonly></textarea>
+      <div id="notaA" class="nota"></div>
+      <label>Segni (glosse) dal dizionario della lingua dei segni</label>
+      <div id="glosse" style="font-weight:700;letter-spacing:.02em;min-height:22px">–</div>
+      <div id="mancanti" class="nota"></div>
+      <div class="row"><a id="avatar" href="#" style="display:none">▶ Fai segnare all'avatar</a></div>
+    </section>
+  </div>
+  <div id="stato"></div>
+  <section class="card">
+    <label>Proposizioni (chunker nella lingua di partenza) e loro traduzione</label>
+    <div class="tabella">
+      <table>
+        <thead><tr><th>#</th><th>Proposizione</th><th>Ruolo</th><th>Nucleo verbale</th><th>Tempo / soggetto</th><th>Traduzione</th></tr></thead>
+        <tbody id="righe"><tr><td colspan="6" class="nota">Nessuna frase analizzata.</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let LINGUE = null;
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function stato(t, err = false) { $('stato').textContent = t; $('stato').className = err ? 'err' : ''; }
+
+async function caricaLingue() {
+  LINGUE = await (await fetch('/api/lingue')).json();
+  $('da').innerHTML = LINGUE.parlate.map(l => `<option value="${l.codice}">${esc(l.nome)}</option>`).join('');
+  $('a').innerHTML = LINGUE.segni.map(l => `<option value="${l.codice}">${esc(l.nome)}</option>`).join('');
+  try {   // ultima scelta (comodita' del singolo utente)
+    const s = JSON.parse(localStorage.getItem('lis_lingue') || '{}');
+    if (s.da) $('da').value = s.da; if (s.a) $('a').value = s.a;
+  } catch (e) {}
+  aggiornaArrivo();
+}
+function salvaScelta() { try { localStorage.setItem('lis_lingue', JSON.stringify({ da: $('da').value, a: $('a').value })); } catch (e) {} }
+function aggiornaArrivo() {
+  const s = LINGUE.segni.find(l => l.codice === $('a').value);
+  $('scritta').textContent = s.nome_lingua_scritta;
+  const stessa = s.lingua_scritta === $('da').value;
+  $('notaA').className = 'nota' + (s.da_verificare ? ' warn' : '');
+  $('notaA').textContent = (stessa ? 'Stessa lingua di partenza: nessuna traduzione necessaria. ' : `Motore di traduzione: ${LINGUE.motore_traduzione}. `)
+    + (s.da_verificare ? 'Regole grammaticali di questa lingua dei segni da verificare con segnanti sordi.' : '');
+  salvaScelta();
+}
+$('a').onchange = aggiornaArrivo;
+$('da').onchange = () => { aggiornaArrivo(); if (rec) rec.lang = vocale(); };
+
+function nucleo(n) {
+  if (n.tipo === 'nominale') return '<span class="nota">nessun verbo</span>';
+  const aus = n.ausiliari && n.ausiliari.length ? ` <span class="nota">+ ${esc(n.ausiliari.join(', '))}</span>` : '';
+  return `${esc(n.forma)}<br><span class="tag">${esc(n.tipo)}${n.passiva ? ', passiva' : ''}</span> <span class="verbo">${esc((n.lessicale || '').toUpperCase())}</span>${aus}`;
+}
+
+async function analizza() {
+  const testo = $('testo').value.trim(); if (!testo) return;
+  stato('Analisi in corso…'); $('vai').disabled = true;
+  try {
+    const r = await (await fetch('/api/chunk_traduci', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ testo, da: $('da').value, a: $('a').value }) })).json();
+    if (r.errore) { stato(r.errore, true); return; }
+    $('uscita').value = r.traduzione.frase || '';
+    const sg = r.segni;
+    $('glosse').textContent = sg ? (sg.errore || sg.glosse || '–') : '–';
+    $('glosse').style.color = sg && sg.errore ? 'var(--bad)' : '';
+    const m = [];
+    if (sg && sg.mancanti && sg.mancanti.length) m.push('Senza segno nel dizionario: ' + sg.mancanti.join(', '));
+    if (sg && sg.senza_animazione && sg.senza_animazione.length) m.push('Senza animazione .vrma: ' + sg.senza_animazione.join(', '));
+    $('mancanti').textContent = m.join(' · ');
+    if (sg && !sg.errore && r.traduzione.frase) {
+      $('avatar').href = '/lis?lingua=' + encodeURIComponent(r.a) + '&testo=' + encodeURIComponent(r.traduzione.frase);
+      $('avatar').style.display = '';
+    } else $('avatar').style.display = 'none';
+    if (r.traduzione.errore) stato('Traduzione non riuscita: ' + r.traduzione.errore, true);
+    else stato(`${r.originale.proposizioni.length} proposizion${r.originale.proposizioni.length === 1 ? 'e' : 'i'}`
+               + (r.originale.interrogativa ? ' · frase interrogativa' : '') + ` · traduzione: ${r.traduzione.motore}`);
+    $('righe').innerHTML = r.originale.proposizioni.map((p, i) => `
+      <tr>
+        <td class="n">${p.id}</td>
+        <td>${esc(p.testo)}${p.connettivo ? `<br><span class="nota">connettivo: ${esc(p.connettivo)}</span>` : ''}</td>
+        <td>${esc(p.ruolo)}${p.dipende_da ? `<br><span class="nota">dipende da ${p.dipende_da}</span>` : ''}</td>
+        <td>${nucleo(p.nucleo)}</td>
+        <td>${esc(p.tempo || '–')}<br><span class="nota">${p.soggetto ? esc(p.soggetto.testo) + (p.soggetto.esplicito ? '' : ' (sottinteso)') : '–'}</span>
+            ${p.negativa ? '<br><span class="tag neg">negativa</span>' : ''}</td>
+        <td>${esc(r.traduzione.proposizioni[i] || '')}</td>
+      </tr>`).join('');
+  } catch (e) { stato('Errore: ' + e, true); }
+  finally { $('vai').disabled = false; }
+}
+$('vai').onclick = analizza;
+$('testo').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); analizza(); } });
+
+// microfono: riconoscimento vocale del browser (Chrome / Edge) nella lingua di partenza
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec = null, attivo = false;
+const vocale = () => (LINGUE.parlate.find(l => l.codice === $('da').value) || {}).voce || 'it-IT';
+if (!SR) { $('mic').disabled = true; $('mic').title = 'Riconoscimento vocale non disponibile: usa Chrome o Edge'; }
+else {
+  rec = new SR(); rec.interimResults = true; rec.continuous = false;
+  rec.onresult = e => {
+    let t = '', fin = false;
+    for (const x of e.results) { t += x[0].transcript; fin = x.isFinal; }
+    $('testo').value = t;
+    if (fin) analizza();
+  };
+  rec.onend = () => { attivo = false; $('mic').classList.remove('on'); $('mic').textContent = '🎤 Parla'; };
+  rec.onerror = e => stato('Microfono: ' + e.error, true);
+  $('mic').onclick = () => {
+    if (attivo) { rec.stop(); return; }
+    rec.lang = vocale(); attivo = true; $('mic').classList.add('on'); $('mic').textContent = '■ Stop'; rec.start();
+  };
+}
+caricaLingue();
+window.pronto = true;
+</script>
+</body>
+</html>

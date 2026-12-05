@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Traduttore LIS</title>
+	<link rel="stylesheet" href="{{ url_for('static', filename='css/principale.css') }}">
+	<link rel="stylesheet" href="{{ url_for('comune.static', filename='comune.css') }}">
+	<link rel="stylesheet" href="{{ url_for('static', filename='css/tema_suite.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/caricamento_avatar.css') }}">
+	<script type="importmap">
+		{ "imports": {
+		  "three": "https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js",
+		  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/",
+		  "@pixiv/three-vrm": "https://cdn.jsdelivr.net/npm/@pixiv/three-vrm@3.5.5/lib/three-vrm.module.min.js",
+		  "@pixiv/three-vrm-animation": "https://cdn.jsdelivr.net/npm/@pixiv/three-vrm-animation@3.5.5/lib/three-vrm-animation.module.min.js"
+		} }
+    </script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/layout_v2.css') }}">
+</head>
+<body class="layout-v2">
+{% include "comune/barra.html" %}
+<header><span id="titolo">Traduttore italiano → LIS</span>
+  <nav>
+  <select id="ui" aria-label="Lingua dell'interfaccia"></select>
+  <a href="#" id="link_multi"></a>
+  <a href="/stato" id="link_stato">stato</a>
+  <a href="/scarica-app" id="link_app">📱 App Android</a></nav></header>
+<div id="lingue" role="group" aria-label="Lingua dei segni"></div>
+<div id="avviso" role="status" hidden></div>
+<main>
+  <section class="card">
+    <canvas id="stage"></canvas>
+    
+    <!-- Menu a tendina per la scelta dello sfondo -->
+    <div class="row-sfondo" style="display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin: 8px 0;">
+      <label for="scelta_sfondo" style="font-size: 0.85rem; font-weight: 500;">🎨 Applica il tuo Sfondo:</label>
+      <select id="scelta_sfondo" style="padding: 4px 8px; border-radius: 6px; border: 1px solid #ccc; font-size: 0.85rem; cursor: pointer;">
+        <option value="finestra_piccola.png">Sfondo predefinito</option>
+        <option value="finestra_grande.png">Finestra Grande</option>
+        <option value="sfondo_giardino.png">Giardino</option>
+        <option value="sfondo_mare.png">Mare</option>
+        <option value="sfondo_montagna.png">Montagna</option>
+        <option value="sfondo_studio.png">Studio</option>
+        <option value="sfondo_libreria.png">Libreria</option>
+      </select>
+    </div>
+
+    <div id="avatars" role="group" aria-label="Avatar"></div>
+  </section>
+
+  	<aside id="seconda" class="card" role="group" aria-label="Seconda lingua dei segni">
+  <!-- Il contenuto dei pulsanti verrà generato da JS -->
+	</aside>
+  
+  <section class="card">
+    <div id="parlo" role="group"></div>
+    <label for="testo" id="etichetta">Frase in italiano (scrivi oppure premi 🎤 e parla)</label>
+    <textarea id="testo" rows="3" dir="auto" placeholder="Es. Domani vado in montagna."></textarea>
+    <div class="row">
+      <button id="mic" title="Detta con il microfono">🎤 Parla</button>
+      <button id="vai" class="primary">Traduci e segna</button>
+      <button id="ripeti">↻ Ripeti</button>
+      <span><span id="etvel">Velocità</span> <input id="vel" type="range" min="0.5" max="1.5" step="0.1" value="1"></span>
+    </div>
+    <label for="glosse" id="etglosse">Traduzione in LIS (glosse)</label>
+    <div id="testo1"></div>
+    <textarea id="glosse" rows="2" readonly></textarea>
+    <div id="chips"></div>
+    <div id="blocco2" hidden>
+      <div class="riga-et"><label for="glosse2" id="etglosse2">Traduzione nella seconda lingua dei segni</label>
+        <button id="segna2" type="button">▶ Segna</button></div>
+      <div id="testo2"></div>
+      <textarea id="glosse2" rows="2" readonly></textarea>
+      <div id="chips2"></div>
+    </div>
+    <div id="legenda"><span class="chip">SEGNO</span> <span>con animazione</span> ·
+      <span class="chip noanim">SEGNO</span> <span>nel dizionario, animazione da creare</span> ·
+      <span class="chip miss">SEGNO</span> <span>non c'è nel dizionario</span> ·
+      <span class="chip dl">A-B-C</span> <span>dattilologia</span></div>
+    <div id="stato"></div>
+  </section>
+</main>
+
+<!-- Configurazione dinamica da Flask (senza duplicazioni) -->
+<script>
+  window.CONFIG_APP = {
+    linguaInterfaccia: "{{ lingua_interfaccia }}",
+    urlAvatarPredefinito: "{{ url_for('static', filename=avatar) }}"
+  };
+</script>
+<script src="{{ url_for('static', filename='javascript/caricamento_avatar.js') }}"></script>
+<script type="module" src="{{ url_for('static', filename='javascript/traduzione_lis.js') }}"></script>
+
+<script type="module" src="{{ url_for('static', filename='javascript/layout_v2.js') }}"></script>
+<script src="{{ url_for('static', filename='javascript/blocca_nondisp.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App LIS per Android</title>
+<style>
+  body{font-family:system-ui,Segoe UI,Arial,sans-serif;margin:0;background:#f4f6f8;color:#1d2733}
+  main{max-width:720px;margin:0 auto;padding:20px}
+  h1{font-size:24px;margin:8px 0 16px}
+  .card{background:#fff;border:1px solid #dde3ea;border-radius:12px;padding:18px;margin-bottom:14px}
+  .scarica{display:inline-block;background:#1f6feb;color:#fff;text-decoration:none;font-size:18px;padding:12px 20px;border-radius:10px}
+  .riga{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+  #qr{background:#fff;padding:8px;border:1px solid #dde3ea;border-radius:8px}
+  .nota{color:#5b6875;font-size:14px}
+  ol li{margin:6px 0}
+  code{background:#eef1f4;padding:1px 5px;border-radius:4px;word-break:break-all}
+  a.indietro{color:#1f6feb}
+</style>
+</head>
+<body>
+<main>
+  <a class="indietro" href="/">← Torna al traduttore</a>
+  <h1>📱 App LIS per Android</h1>
+
+  {% if apk %}
+  <div class="card riga">
+    <div>
+      <p><a class="scarica" href="/static/app/{{ apk.nome }}" download>⬇ Scarica l'app ({{ apk.mb }} MB)</a></p>
+      <p class="nota">Versione del {{ apk.data }}. Dal telefono: tocca il pulsante.<br>
+        Dal computer: inquadra il codice QR con la fotocamera del telefono.</p>
+      <p class="nota">Indirizzo: <code>{{ link }}</code></p>
+    </div>
+    <div id="qr" aria-label="Codice QR per scaricare l'app"></div>
+  </div>
+
+  <div class="card">
+    <b>Come installarla</b>
+    <ol>
+      <li>Il telefono deve essere collegato alla <b>stessa rete Wi-Fi</b> di questo computer.</li>
+      <li>Scarica il file. Se Chrome avvisa che <i>il file potrebbe essere dannoso</i>, scegli
+          <b>Scarica comunque</b>: l'app non viene dal Play Store, per questo compare l'avviso.</li>
+      <li>Apri il file scaricato (notifica di download, oppure app <i>File</i> → <i>Download</i>).</li>
+      <li>Se Android chiede di <b>consentire l'installazione da questa fonte</b>, apri le impostazioni,
+          attiva l'interruttore e torna indietro.</li>
+      <li>Premi <b>Installa</b>, poi <b>Apri</b>. L'app si collega da sola a questo computer.</li>
+    </ol>
+    <p class="nota">Per aggiornare: riscarica e installa sopra, senza disinstallare. L’app è solo per Android (non per iPhone).</p>
+  </div>
+  {% else %}
+  <div class="card">
+    <b>L'app non è ancora disponibile.</b>
+    <p class="nota">Per chi gestisce il server: copia il file <code>.apk</code> creato con App Inventor in
+      <code>flask_app\static\app\LIS.apk</code> e ricarica questa pagina.</p>
+  </div>
+  {% endif %}
+</main>
+{% if apk %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+  try { new QRCode(document.getElementById("qr"), {text: {{ link|tojson }}, width: 180, height: 180}); }
+  catch (e) { document.getElementById("qr").hidden = true; }
+</script>
+{% endif %}
+</body>
+</html>

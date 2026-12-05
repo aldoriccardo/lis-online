@@ -1,0 +1,25 @@
+# ==========================================================================================
+#  requirements.txt  -  VERSIONE ONLINE (Render). Solo le librerie che servono al sito.
+#  Le librerie per creare le animazioni (mediapipe, opencv, jax, matplotlib ...) restano
+#  solo sul PC: online non servono e occuperebbero troppa memoria.
+# ==========================================================================================
+flask==3.1.3
+gunicorn==23.0.0
+pymysql==1.2.3
+spacy==3.8.16
+simplemma==2.0.0
+deep-translator
+Unidecode
+opencc-python-reimplemented
+qrcode
+pymorphy3==2.0.6
+pymorphy3-dicts-ru==2.4.417150.4580142
+
+# modelli spaCy PICCOLI (_sm): su Render gratuito c'e' poca memoria (512 MB)
+it_core_news_sm @ https://github.com/explosion/spacy-models/releases/download/it_core_news_sm-3.8.0/it_core_news_sm-3.8.0-py3-none-any.whl
+en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
+fr_core_news_sm @ https://github.com/explosion/spacy-models/releases/download/fr_core_news_sm-3.8.0/fr_core_news_sm-3.8.0-py3-none-any.whl
+es_core_news_sm @ https://github.com/explosion/spacy-models/releases/download/es_core_news_sm-3.8.0/es_core_news_sm-3.8.0-py3-none-any.whl
+de_core_news_sm @ https://github.com/explosion/spacy-models/releases/download/de_core_news_sm-3.8.0/de_core_news_sm-3.8.0-py3-none-any.whl
+pt_core_news_sm @ https://github.com/explosion/spacy-models/releases/download/pt_core_news_sm-3.8.0/pt_core_news_sm-3.8.0-py3-none-any.whl
+ru_core_news_sm @ https://github.com/explosion/spacy-models/releases/download/ru_core_news_sm-3.8.0/ru_core_news_sm-3.8.0-py3-none-any.whl
