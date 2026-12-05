@@ -34,6 +34,10 @@ AVATAR_FILE = "avatar/suzie.vrm"  # online maiuscole e minuscole contano: deve e
 AVATAR_DIRS = [os.path.join(BASE, "static", "avatar"),
                os.path.join(BASE, "..", "avatar_vrm")]
 VRMA_DIR = os.path.join(BASE, "static", "vrma")      # una .vrma per segno
+# ONLINE: gli avatar .vrm possono stare anche su Hugging Face, nella cartella "avatar" di questo dataset
+# (caricati con:  hf upload aldopieraccini/lis-vrma-1 <cartella con i .vrm> avatar --repo-type dataset)
+AVATAR_HF_REPO = os.environ.get("AVATAR_HF_REPO", "aldopieraccini/lis-vrma-1")
+AVATAR_HF_CARTELLA = os.environ.get("AVATAR_HF_CARTELLA", "avatar")
 
 # cartella degli mp4
 

@@ -143,14 +143,46 @@ def _traduci_lis(testo):
     return _traduci_segni(testo, "lis")
 
 
+REMOTO = "(hugging face)"     # "cartella" finta degli avatar che stanno su Hugging Face
+_AVATAR_REMOTI = None
+_AVATAR_REMOTI_ERRORE = 0.0          # quando l'elenco non si e' potuto leggere: si riprova dopo 5 minuti
+
+
+def avatar_remoti():
+    """Online: i .vrm caricati su Hugging Face nella cartella config.AVATAR_HF_CARTELLA del dataset
+    (si chiede l'elenco a Hugging Face una volta sola). Sul PC: nessuno."""
+    global _AVATAR_REMOTI, _AVATAR_REMOTI_ERRORE
+    import time
+    if _AVATAR_REMOTI is None and time.time() - _AVATAR_REMOTI_ERRORE > 300:
+        _AVATAR_REMOTI = []
+        repo = getattr(config, "AVATAR_HF_REPO", "")
+        if vrma_online.attivo() and repo:
+            import urllib.request
+            cart = getattr(config, "AVATAR_HF_CARTELLA", "avatar")
+            url = f"https://huggingface.co/api/datasets/{repo}/tree/main/{cart}"
+            try:
+                with urllib.request.urlopen(url, timeout=15) as r:
+                    voci = json.loads(r.read().decode("utf-8"))
+                _AVATAR_REMOTI = sorted(os.path.basename(v["path"]) for v in voci
+                                        if v.get("type") == "file" and v["path"].lower().endswith(".vrm"))
+                print(f"[avatar] su Hugging Face: {', '.join(_AVATAR_REMOTI) or 'nessuno'}")
+            except Exception as e:
+                print(f"[avatar] elenco Hugging Face non letto ({e}): riprovo fra 5 minuti")
+                _AVATAR_REMOTI, _AVATAR_REMOTI_ERRORE = None, time.time()
+    return _AVATAR_REMOTI or []
+
+
 def elenco_avatar():
-    """Tutti i .vrm delle cartelle config.AVATAR_DIRS: {nome file: cartella} (il primo trovato vince)."""
+    """Tutti i .vrm delle cartelle config.AVATAR_DIRS: {nome file: cartella} (il primo trovato vince).
+    Online si aggiungono quelli su Hugging Face (cartella REMOTO)."""
     trovati = {}
     for cart in getattr(config, "AVATAR_DIRS", [os.path.join(config.BASE, "static", "avatar")]):
         if os.path.isdir(cart):
             for f in sorted(os.listdir(cart)):
                 if f.lower().endswith(".vrm") and f not in trovati:
                     trovati[f] = cart
+    for f in avatar_remoti():
+        trovati.setdefault(f, REMOTO)
     return trovati
 
 
@@ -221,7 +253,7 @@ def api_avatar():
         img = immagine_avatar(f, cart)
         if img:
             url = f"/avatar_img/{f}?v={int(os.path.getmtime(os.path.join(*img)))}"
-        elif miniatura_vrm(os.path.join(cart, f)):
+        elif cart != REMOTO and miniatura_vrm(os.path.join(cart, f)):
             url = f"/avatar_img/{f}"
         else:
             url = None                     # la pagina la crea da sola la prima volta che usi l'avatar
@@ -258,6 +290,11 @@ def file_avatar(nome):
     cart = elenco_avatar().get(nome)
     if not cart:
         abort(404)
+    if cart == REMOTO:                  # il file e' su Hugging Face: il browser lo scarica da li'
+        from urllib.parse import quote
+        from flask import redirect
+        return redirect(f"https://huggingface.co/datasets/{config.AVATAR_HF_REPO}/resolve/main/"
+                        f"{getattr(config, 'AVATAR_HF_CARTELLA', 'avatar')}/{quote(nome)}", 302)
     return send_from_directory(cart, nome, mimetype="model/gltf-binary")
 
 
@@ -269,7 +306,7 @@ def immagine_di_avatar(nome):
     img = immagine_avatar(nome, cart)
     if img:
         return send_from_directory(*img)
-    m = miniatura_vrm(os.path.join(cart, nome))
+    m = miniatura_vrm(os.path.join(cart, nome)) if cart != REMOTO else None
     if not m:
         abort(404)
     from flask import Response
