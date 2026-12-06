@@ -5,5 +5,10 @@
  "dgs": "https://huggingface.co/datasets/aldopieraccini/lis-vrma-1/resolve/main",
  "lse": "https://huggingface.co/datasets/aldopieraccini/lis-vrma-1/resolve/main",
  "lgp": "https://huggingface.co/datasets/aldopieraccini/lis-vrma-1/resolve/main",
- "rsl": "https://huggingface.co/datasets/aldopieraccini/lis-vrma-1/resolve/main"
+ "rsl": "https://huggingface.co/datasets/aldopieraccini/lis-vrma-1/resolve/main",
+ "asl": "https://huggingface.co/datasets/asiad-lis/lis-vrma-2/resolve/main",
+ "libras": "https://huggingface.co/datasets/asiad-lis/lis-vrma-2/resolve/main",
+ "jsl": "https://huggingface.co/datasets/asiad-lis/lis-vrma-2/resolve/main",
+ "arsl": "https://huggingface.co/datasets/asiad-lis/lis-vrma-2/resolve/main",
+ "csl": "https://huggingface.co/datasets/asiad-lis/lis-vrma-2/resolve/main"
 }
