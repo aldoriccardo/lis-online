@@ -70,20 +70,23 @@ def _gemini(testo, da, a):
     istruzione = (f"Translate the following text from {NOMI.get(da, da)} to {NOMI.get(a, a)}. "
                   "Reply with the translation only, no quotes, no explanations.\n\n" + testo)
     corpo = {"contents": [{"parts": [{"text": istruzione}]}], "generationConfig": {"temperature": 0}}
-    ultimo = None
+    ultimo, tutti_429 = None, True
     for modello in MODELLI_GEMINI:
         r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{modello}:generateContent",
                           headers={"x-goog-api-key": chiave}, json=corpo, timeout=30)
-        if r.status_code == 404:          # modello non (piu') disponibile: si prova il successivo
-            ultimo = f"modello {modello} non trovato"
+        if r.status_code in (404, 429, 500, 503):
+            # modello non disponibile, quota del modello finita o server occupato:
+            # ogni modello ha la sua quota gratuita, quindi si prova il successivo
+            ultimo = f"{modello} HTTP {r.status_code}"
+            tutti_429 = tutti_429 and r.status_code == 429
             continue
-        if r.status_code == 429:
-            raise TroppeRichieste("Gemini: TooManyRequests (429)")
-        if r.status_code != 200:
-            raise RuntimeError(f"Gemini HTTP {r.status_code}: {r.text[:200]}")
+        if r.status_code != 200:          # es. 400/403: chiave sbagliata o non valida
+            raise RuntimeError(f"HTTP {r.status_code}: {r.text[:300]}")
         parti = r.json()["candidates"][0]["content"]["parts"]
         return "".join(p.get("text", "") for p in parti).strip()
-    raise RuntimeError(f"Gemini: {ultimo}")
+    if tutti_429:
+        raise TroppeRichieste(f"quota gratuita finita su tutti i modelli ({ultimo})")
+    raise RuntimeError(f"nessun modello ha risposto (ultimo: {ultimo})")
 
 
 def _google(testo, da, a):
