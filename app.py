@@ -589,6 +589,10 @@ if portale is None:
 import mobile
 mobile.installa(app)
 
+# il sito si puo' installare come app sul telefono (manifest + service worker)
+import pwa
+pwa.installa(app)
+
 if not vrma_online.attivo():
     # solo sul PC: il cartello "database spento" e la gestione tecnica (avvia i .bat, MySQL, tunnel)
     import controllo_database
