@@ -8,12 +8,16 @@ Perche' prima falliva con "TooManyRequests":
   (Il messaggio "According to google..." e' un testo fisso della libreria deep_translator,
    compare per qualsiasi servizio che risponde "troppe richieste".)
 
+Poi si e' visto che anche Google Translate gratuito rifiuta gli indirizzi IP di Render.
+
 Ora:
   1. ogni testo si traduce UNA volta sola, e il risultato resta in memoria (cache);
-  2. si prova prima Google Translate (gratuito), poi MyMemory come riserva;
-  3. se un servizio risponde "troppe richieste" si aspetta un attimo e si riprova.
+  2. si prova prima GEMINI (Google AI Studio) con la VOSTRA chiave gratuita personale:
+     su Render, variabile d'ambiente GEMINI_API_KEY (MAI scriverla nel codice);
+  3. se manca la chiave o Gemini non risponde: Google Translate gratuito, poi MyMemory;
+  4. se un servizio risponde "troppe richieste" si aspetta un attimo e si riprova.
   Facoltativo: su Render, variabile d'ambiente MYMEMORY_EMAIL = un vostro indirizzo email
-  -> MyMemory concede 10 volte piu' caratteri al giorno.
+  -> MyMemory concede piu' caratteri al giorno.
 """
 
 import os
@@ -21,6 +25,7 @@ import sys
 import time
 from functools import lru_cache
 
+import requests
 from deep_translator import GoogleTranslator, MyMemoryTranslator
 
 import config
@@ -40,7 +45,45 @@ MYMEMORY = {
     "ko": "ko-KR", "zh": "zh-CN", "zh-tw": "zh-TW", "zh-hk": "zh-TW",
 }
 
-ATTESE = (0, 1.5, 4)     # secondi di attesa prima di ogni tentativo
+ATTESE = (0, 2, 5)       # secondi di attesa prima di ogni tentativo
+
+# nomi delle lingue per Gemini
+NOMI = {
+    "it": "Italian", "en": "English", "fr": "French", "es": "Spanish", "de": "German",
+    "pt": "Portuguese", "ru": "Russian", "ar": "Arabic", "ur": "Urdu", "ja": "Japanese",
+    "ko": "Korean", "zh": "Simplified Chinese", "zh-tw": "Traditional Chinese (Taiwan)",
+    "zh-hk": "Traditional Chinese (Hong Kong)",
+}
+
+# modelli Gemini da provare in ordine (se Google cambia i nomi, si passa al successivo)
+MODELLI_GEMINI = ("gemini-flash-lite-latest", "gemini-flash-latest", "gemini-2.5-flash-lite", "gemini-2.5-flash")
+
+
+class TroppeRichieste(Exception):
+    pass
+
+
+def _gemini(testo, da, a):
+    chiave = os.environ.get("GEMINI_API_KEY") or _cfg("GEMINI_API_KEY", "")
+    if not chiave:
+        raise RuntimeError("manca GEMINI_API_KEY")
+    istruzione = (f"Translate the following text from {NOMI.get(da, da)} to {NOMI.get(a, a)}. "
+                  "Reply with the translation only, no quotes, no explanations.\n\n" + testo)
+    corpo = {"contents": [{"parts": [{"text": istruzione}]}], "generationConfig": {"temperature": 0}}
+    ultimo = None
+    for modello in MODELLI_GEMINI:
+        r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{modello}:generateContent",
+                          headers={"x-goog-api-key": chiave}, json=corpo, timeout=30)
+        if r.status_code == 404:          # modello non (piu') disponibile: si prova il successivo
+            ultimo = f"modello {modello} non trovato"
+            continue
+        if r.status_code == 429:
+            raise TroppeRichieste("Gemini: TooManyRequests (429)")
+        if r.status_code != 200:
+            raise RuntimeError(f"Gemini HTTP {r.status_code}: {r.text[:200]}")
+        parti = r.json()["candidates"][0]["content"]["parts"]
+        return "".join(p.get("text", "") for p in parti).strip()
+    raise RuntimeError(f"Gemini: {ultimo}")
 
 
 def _google(testo, da, a):
@@ -53,7 +96,7 @@ def _mymemory(testo, da, a):
                               email=email).translate(testo)
 
 
-SERVIZI = (("google", _google), ("mymemory", _mymemory))
+SERVIZI = (("gemini", _gemini), ("google", _google), ("mymemory", _mymemory))
 
 
 @lru_cache(maxsize=2048)
@@ -71,10 +114,11 @@ def _traduci_testo(testo, da, a):
                 errori.append(f"{nome}: traduzione vuota")
                 break                      # risposta vuota: inutile riprovare lo stesso servizio
             except Exception as exc:
-                errori.append(f"{nome}: {type(exc).__name__}")
+                errori.append(f"{nome}: {exc}" if nome == "gemini" else f"{nome}: {type(exc).__name__}")
                 print(f"[TRADUTTORE] {nome}: {type(exc).__name__}: {exc}", file=sys.stderr)
-                if "TooManyRequests" not in type(exc).__name__ and "429" not in str(exc):
-                    break                  # errore diverso da "troppe richieste": si passa al servizio dopo
+                troppe = isinstance(exc, TroppeRichieste) or "TooManyRequests" in type(exc).__name__
+                if not troppe or nome != "gemini":
+                    break   # si riprova solo Gemini; Google e MyMemory gratuiti da Render sono bloccati
     raise RuntimeError("nessun servizio di traduzione disponibile (" + "; ".join(errori) + ")")
 
 
