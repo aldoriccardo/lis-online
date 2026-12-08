@@ -36,12 +36,12 @@ const t = crea(UI);
 document.documentElement.lang = UI;
 document.documentElement.dir = RTL.includes(UI) ? 'rtl' : 'ltr';
 const M = {   // testi solo della versione per telefono (le altre lingue usano l'inglese)
-  it: { avatar: 'Scegli il tuo avatar', segni: 'Lingua dei segni', parlo: 'Scrivo e parlo in', vel: 'Velocità',
-        avanti: 'Avanti', indietro: 'Indietro', inizia: 'Inizia', segna: 'Segna', ripeti: '? Ripeti',
+  it: { avatar: 'Scegli il tuo avatar', segni: 'Lingua dei segni', parlo: 'Scrivo e parlo in', vel: 'VelocitÃ ',
+        avanti: 'Avanti', indietro: 'Indietro', inizia: 'Inizia', segna: 'Segna', ripeti: 'â†» Ripeti',
         scrivi: 'Scrivi una frase', nondisp: 'non disponibile', no_mic: 'Microfono non disponibile in questo browser.',
         no_mic_http: 'Il microfono nel browser funziona solo con https: usa la tastiera, oppure l\'app.' },
   en: { avatar: 'Choose your avatar', segni: 'Sign language', parlo: 'I write and speak in', vel: 'Speed',
-        avanti: 'Next', indietro: 'Back', inizia: 'Start', segna: 'Sign', ripeti: '? Repeat',
+        avanti: 'Next', indietro: 'Back', inizia: 'Start', segna: 'Sign', ripeti: 'â†» Repeat',
         scrivi: 'Type a sentence', nondisp: 'not available', no_mic: 'Microphone not available in this browser.',
         no_mic_http: 'The browser microphone needs https: use the keyboard, or the app.' }
 };
@@ -140,7 +140,7 @@ function applicaLingue() {
   LINGUA = SEGNI.find(l => l.codice === scelta.segni) || SEGNI[0];
   const p = PARLATE.find(x => x.codice === scelta.parlo) || {};
   VOCE = p.voce || 'it-IT';
-  $('sigla').textContent = LINGUA ? LINGUA.sigla : '–';
+  $('sigla').textContent = LINGUA ? LINGUA.sigla : 'â€“';
   $('parlo').textContent = (scelta.parlo || '').toUpperCase();
   $('testo').dir = p.rtl ? 'rtl' : 'auto';
   if (LINGUA && LINGUA.disponibile === false) avvisa(`${LINGUA.sigla}: ${LINGUA.motivo || m('nondisp')}`);
@@ -171,7 +171,7 @@ async function traduci() {
   const testo = $('testo').value.trim(); if (!testo || !LINGUA) return;
   $('testo').blur();                                   // chiude la tastiera: si vede l'avatar
   const mia = ++versione;
-  stato('…');
+  stato('â€¦');
   try {
     const r = await inviaRichiestaTraduci(testo, LINGUA.codice, scelta.parlo);
     if (mia !== versione) return;
@@ -202,7 +202,7 @@ $('vel').oninput = () => scrivi('m_vel', $('vel').value);
 
 // ---------------------------------------------------------------- microfono
 let micAttivo = false;
-function micStato(on) { micAttivo = on; $('mic').classList.toggle('on', on); $('mic').textContent = on ? '¦' : '??'; }
+function micStato(on) { micAttivo = on; $('mic').classList.toggle('on', on); $('mic').textContent = on ? 'â– ' : 'ðŸŽ¤'; }
 
 if (AI && AI.setWebViewString) {
   // prototipo App Inventor: il microfono lo apre lo SpeechRecognizer di App Inventor
