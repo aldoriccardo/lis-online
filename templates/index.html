@@ -34,6 +34,9 @@
     
     <!-- Menu a tendina per la scelta dello sfondo -->
     <div class="row-sfondo" style="display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin: 8px 0;">
+      <!-- Pulsante per ingrandire busto e viso dell'avatar (zoom_viso.js) -->
+      <button id="zoom_viso" type="button" aria-pressed="false" title="Ingrandisci busto e viso per vedere meglio le espressioni"
+              style="margin-right: auto; padding: 4px 10px; font-size: 0.85rem; border-radius: 6px;">🔍 Ingrandisci viso</button>
       <label for="scelta_sfondo" style="font-size: 0.85rem; font-weight: 500;">🎨 Applica il tuo Sfondo:</label>
       <select id="scelta_sfondo" style="padding: 4px 8px; border-radius: 6px; border: 1px solid #ccc; font-size: 0.85rem; cursor: pointer;">
         <option value="finestra_piccola.png">Sfondo predefinito</option>
@@ -93,6 +96,7 @@
 <script type="module" src="{{ url_for('static', filename='javascript/traduzione_lis.js') }}"></script>
 
 <script type="module" src="{{ url_for('static', filename='javascript/layout_v2.js') }}"></script>
+<script type="module" src="{{ url_for('static', filename='javascript/zoom_viso.js') }}"></script>
 <script src="{{ url_for('static', filename='javascript/blocca_nondisp.js') }}"></script>
 </body>
 </html>
