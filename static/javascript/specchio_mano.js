@@ -6,20 +6,23 @@
 // al momento, nel browser: non serve rifare ne' i JSON ne' i .vrma.
 //
 // Mano voluta (in ordine di priorita'):
-//   1) indirizzo:   ?mano=SX  oppure  ?mano=DX   (resta salvata nel browser)
-//   2) scelta salvata nel browser (localStorage "lis_mano_<lingua>")
-//   3) MANO_PREDEFINITA qui sotto
+//   1) indirizzo:   ?mano=SX  oppure  ?mano=DX   (solo per quella pagina)
+//   2) MANO_PREDEFINITA qui sotto
 import * as THREE from 'three';
 
 export const MANO_PREDEFINITA = { lis: 'DX', _altre: 'DX' };
 
-// Lingue i cui video sono TUTTI fatti con la mano sinistra (segnante mancino o video specchiato):
-// per queste ogni segno viene ribaltato, senza guardare _mano.json.
-// Per aggiungere una lingua scrivere il suo codice tra apici, per esempio: ['lsf', 'dgs']
-export const LINGUE_MANCINE = ['lsf'];
+// Quando ribaltare i segni destra<->sinistra, lingua per lingua:
+//   'sempre' = i video sono fatti con la mano sinistra (segnante mancino o video specchiato):
+//              ogni segno viene ribaltato
+//   'mai'    = i segni restano come nel video
+//   'mappa'  = decide segno per segno il file _mano.json della lingua (se c'e')
+// Per cambiare una lingua scrivere il suo codice e il modo, per esempio:  dgs: 'sempre',
+export const RIBALTA = { lsf: 'sempre', _altre: 'mai' };
 // Per provare senza cambiare questo file, aggiungere all'indirizzo della pagina:
-//   ?specchia=dgs        (ribalta solo il tedesco; piu' lingue: ?specchia=dgs,lse)
+//   ?specchia=dgs        (ribalta sempre solo il tedesco; piu' lingue: ?specchia=dgs,lse)
 //   ?specchia=nessuna    (non ribalta nessuna lingua)
+//   ?specchia=mappa      (tutte le lingue come prima: segno per segno con _mano.json)
 
 const QS = new URLSearchParams(location.search);
 
@@ -32,28 +35,34 @@ export function linguaDaCartella(cartella) {
 }
 
 export function manoVoluta(lingua) {
+  // La scelta NON viene piu' salvata nel browser: una vecchia prova con ?mano=SX restava
+  // memorizzata e faceva segnare con la sinistra anche senza volerlo.
   const q = (QS.get('mano') || '').toUpperCase();
-  if (q === 'SX' || q === 'DX') { scriviLS('lis_mano_' + lingua, q); return q; }
-  const s = leggiLS('lis_mano_' + lingua);
-  if (s === 'SX' || s === 'DX') return s;
+  if (q === 'SX' || q === 'DX') return q;
   return MANO_PREDEFINITA[lingua] || MANO_PREDEFINITA._altre;
 }
 
 export function impostaMano(lingua, mano) { scriviLS('lis_mano_' + lingua, mano); }
 
-function linguaMancina(lingua) {
+function modoRibalta(lingua) {
   const q = QS.get('specchia');
-  const elenco = q !== null ? q.toLowerCase().split(/[,\s]+/) : LINGUE_MANCINE;
-  return elenco.includes(lingua);
+  if (q !== null) {
+    const v = q.toLowerCase();
+    if (v === 'mappa') return 'mappa';
+    return v.split(/[,\s]+/).includes(lingua) ? 'sempre' : 'mai';
+  }
+  return RIBALTA[lingua] || RIBALTA._altre;
 }
 
-// Per le lingue mancine ogni segno risulta fatto con la sinistra ('SX'): se la mano voluta e' la
+// Per le lingue 'sempre' ogni segno risulta fatto con la sinistra ('SX'): se la mano voluta e' la
 // destra, retargeting_avatar.js lo ribalta.
 const TUTTI_SX = new Proxy({}, { get: (o, k) => (typeof k === 'string' ? 'SX' : undefined) });
 
 const mappe = new Map();
 export async function caricaMappaMano(cartella) {
-  if (linguaMancina(linguaDaCartella(cartella))) return TUTTI_SX;
+  const modo = modoRibalta(linguaDaCartella(cartella));
+  if (modo === 'sempre') return TUTTI_SX;
+  if (modo === 'mai') return {};
   if (!mappe.has(cartella)) {
     mappe.set(cartella, fetch(`/static/vrma/${cartella}_mano.json`, { cache: 'no-cache' })
       .then(r => (r.ok ? r.json() : {}))
