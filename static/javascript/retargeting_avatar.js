@@ -35,10 +35,45 @@ export function gestisciAvatarRetargeting(vrm, mixer, idle, loader) {
       const ex = g.parser.json.extras || {};
       let clip = createVRMAnimationClip(g.userData.vrmAnimations[0], vrm);
       if (ribalta) clip = specchiaClip(clip, vrm);
+      rinforzaBocca(clip);
       const [a0, a1] = ex.attivo || [0, clip.duration];
       cache.set(chiave, { clip, a0, a1, ribalta });
     }
     return cache.get(chiave);
+  }
+
+  // Bocca: nelle animazioni ricavate dai video l'apertura e' debole (circa 0,2 su 1).
+  // Qui si moltiplica per GUADAGNO_BOCCA (indirizzo con ?bocca=3 per provare altri valori).
+  // Funziona solo con avatar che hanno le forme della bocca (es. Stefania); sugli altri non cambia nulla.
+  const GUADAGNO_BOCCA = parseFloat(QS.get('bocca')) || 2.5;
+  const em0 = vrm.expressionManager;
+  const BOCCA = new Set(['aa', 'ih', 'ou', 'ee', 'oh'].map(n => em0 && em0.getExpressionTrackName(n)).filter(Boolean));
+  function rinforzaBocca(clip) {
+    for (const tr of clip.tracks) {
+      if (!BOCCA.has(tr.name)) continue;
+      for (let i = 0; i < tr.values.length; i++) tr.values[i] = Math.min(1, tr.values[i] * GUADAGNO_BOCCA);
+    }
+  }
+
+  // Battito di ciglia naturale: ogni 2-6 secondi gli occhi si chiudono per circa 0,2 s.
+  // Se l'animazione del segno ha gia' le palpebre chiuse, non si aggiunge altro.
+  // Indirizzo con ?nociglia = disattivato.
+  const ciglia = { prossimo: 1 + Math.random() * 3, t: -1 };
+  function battitoCiglia(dt, em) {
+    if (QS.has('nociglia') || !em || !em.getExpression('blink')) return;
+    ciglia.prossimo -= dt;
+    if (ciglia.prossimo <= 0 && ciglia.t < 0) { ciglia.t = 0; ciglia.prossimo = 2 + Math.random() * 4; }
+    let w = 0;
+    if (ciglia.t >= 0) {
+      ciglia.t += dt;
+      const t = ciglia.t;
+      if (t < 0.07) w = t / 0.07;                       // si chiudono
+      else if (t < 0.11) w = 1;                         // chiuse
+      else if (t < 0.25) w = 1 - (t - 0.11) / 0.14;     // si riaprono
+      else ciglia.t = -1;
+    }
+    const giaChiuse = Math.max(em.getValue('blinkLeft') || 0, em.getValue('blinkRight') || 0);
+    em.setValue('blink', Math.max(0, w - giaChiuse));
   }
 
   function evidenzia(i) {
@@ -110,6 +145,8 @@ export function gestisciAvatarRetargeting(vrm, mixer, idle, loader) {
         if (em.getExpression(e)) em.setValue(e, e === volto.espressione ? volto.peso : 0);
       }
     }
+
+    battitoCiglia(dt, em);
 
     volto.t += dt;
     if (volto.testa === 'no') {
