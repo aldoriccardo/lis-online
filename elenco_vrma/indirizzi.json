@@ -10,5 +10,6 @@
  "libras": "https://huggingface.co/datasets/asiad-lis/lis-vrma-2/resolve/main",
  "jsl": "https://huggingface.co/datasets/asiad-lis/lis-vrma-2/resolve/main",
  "arsl": "https://huggingface.co/datasets/asiad-lis/lis-vrma-2/resolve/main",
- "csl": "https://huggingface.co/datasets/asiad-lis/lis-vrma-2/resolve/main"
+ "csl": "https://huggingface.co/datasets/asiad-lis/lis-vrma-2/resolve/main",
+ "lis_ch": "https://huggingface.co/datasets/asiad-lis/lis-vrma-2/resolve/main"
 }

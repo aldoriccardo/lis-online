@@ -3,7 +3,7 @@
 //  - toccando una lingua in "Traduci in:" la pagina NON si ricarica: la lingua resta selezionata
 //    ed e' quella in cui si traduce, qualunque sia la lingua di "Scrivo / parlo in"
 //  - in "Scrivo / parlo in" sono segnate le lingue la cui lingua dei segni non e' disponibile
-import { MAPPATURA_SEGNI } from "./lingue_ui.js";
+import { MAPPATURA_SEGNI, LABIALE } from "./lingue_ui.js";
 
 const $ = id => document.getElementById(id);
 const main = document.querySelector("main");
@@ -92,6 +92,18 @@ if (main && lingue && destra) {
     const oss = new MutationObserver(() => { if (avvio()) oss.disconnect(); });
     oss.observe(lingue, { childList: true });
   }
+  // "(italiano labiale)" in "Scrivo / parlo in": si traduce in lis_ch (italiano labiale);
+  // tornando a un'altra lingua da lis_ch si torna alla lingua dei segni di quella lingua
+  const parloBox = $("parlo");
+  if (parloBox) parloBox.addEventListener("click", e => {
+    const b = e.target.closest(".pl[data-codice]");
+    if (!b || b.disabled || b.getAttribute("aria-pressed") === "true") return;
+    const c = b.dataset.codice;
+    const labiale = MAPPATURA_SEGNI[LABIALE];
+    if (c === LABIALE) scegli(voce(labiale));
+    else if (arrivo === labiale) scegli(voce(MAPPATURA_SEGNI[c] || MAPPATURA_SEGNI[c.split("-")[0]]) || voce(LINGUA_PAGINA));
+  }, true);
+
   const seconda = $("seconda");
   if (seconda) new MutationObserver(() => { allineaSeconda(); mostraScelta(); }).observe(seconda, { childList: true });
 

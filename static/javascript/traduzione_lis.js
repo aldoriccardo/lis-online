@@ -102,7 +102,7 @@ try {
     const tip = l.nome + (manca ? ` — ${motivo(l)}` : '');    return `<div data-codice="${esc(l.codice)}" class="lingua-item${manca ? ' nondisp' : ''}" title="${esc(tip)}" style="cursor:default">
 	
       ${l.bandiera ? `<img src="${esc(l.bandiera)}" alt="">` : ''}
-      <span><b>${esc(l.sigla)}</b><small data-nd="${esc(t('nondisp_breve'))}">${esc(PAESI[l.paese] || ({cn: 'Cina', jp: 'Giappone', hk: 'Hong Kong', tw: 'Taiwan', kr: 'Corea del Sud'})[l.paese] || l.nome_lingua_scritta)}</small></span></div>`;
+      <span><b>${esc(l.sigla)}</b><small data-nd="${esc(t('nondisp_breve'))}">${esc(l.etichetta || PAESI[l.paese] || ({cn: 'Cina', jp: 'Giappone', hk: 'Hong Kong', tw: 'Taiwan', kr: 'Corea del Sud'})[l.paese] || l.nome_lingua_scritta)}</small></span></div>`;
   }).join('');
 
   const s = L.segni.find(l => l.codice === LINGUA);
@@ -148,15 +148,18 @@ $('testo').addEventListener('input', invalidaTraduzione);
 
 // Click su "scrivo / parlo in"
 $('parlo').onclick = e => {
-  const b = e.target.closest('.pl'); if (!b || b.dataset.codice === uiLingue.getParlo()) return;
+  // getParloScelto(): il pulsante premuto ('it-labiale' per "(italiano labiale)");
+  // getParlo(): la lingua vera del testo ('it' anche per l'italiano labiale)
+  const b = e.target.closest('.pl'); if (!b || b.dataset.codice === uiLingue.getParloScelto()) return;
   invalidaTraduzione();
   uiLingue.setParlo(b.dataset.codice);
-  try { uiLingue.getParlo() === SCRITTA ? localStorage.removeItem('parlo') : localStorage.setItem('parlo', uiLingue.getParlo()); } catch (e) {}
+  try { uiLingue.getParloScelto() === SCRITTA ? localStorage.removeItem('parlo') : localStorage.setItem('parlo', uiLingue.getParloScelto()); } catch (e) {}
   
   VOCE = uiLingue.disegnaParlo(SIGLA, SCRITTA);
 
-  const codiceBase = uiLingue.getParlo().split('-')[0];
-  const segnoCorrispondente = MAPPATURA_SEGNI[uiLingue.getParlo()] || MAPPATURA_SEGNI[codiceBase] || uiLingue.getParlo();
+  const scelto = uiLingue.getParloScelto();
+  const codiceBase = scelto.split('-')[0];
+  const segnoCorrispondente = MAPPATURA_SEGNI[scelto] || MAPPATURA_SEGNI[codiceBase] || uiLingue.getParlo();
 
   uiLingue.setSeconda(LINGUE.some(l => l.codice === segnoCorrispondente) ? segnoCorrispondente : uiLingue.getParlo());
   try { localStorage.setItem('seconda', uiLingue.getSeconda()); } catch (e) {}

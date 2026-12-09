@@ -1,5 +1,5 @@
 {
- "_descrizione": "Lingue DEI SEGNI di arrivo. 'lingua_scritta' = lingua in cui e' scritto il dizionario dei segni (le parole dei lemmi). I parametri grammaticali sono usati dallo strutturatore; quelli con da_verificare=true sono indicazioni dalla letteratura, da confermare con segnanti sordi di quella lingua. 'database' = nome del database MySQL di quella lingua (un database per lingua). | \"nomi_file\" (facoltativo): come sono scritti i nomi dei video di quella libreria: \"separatore\" = \" \", \"-\", \"_\" oppure \"auto\"; \"ripara\" = true/false (ripara le lettere accentate perse). | \"paese\" = codice del paese (it, us, gb, br ...): sceglie la bandiera static/bandiere/<paese>.svg. | \"traslitterazione\": {\"sistema\": \"caratteri\"} = nomi dei video in caratteri cinesi (HKSL, TSL), vedi caratteri_cinesi.py.",
+ "_descrizione": "Lingue DEI SEGNI di arrivo. 'lingua_scritta' = lingua in cui e' scritto il dizionario dei segni (le parole dei lemmi). I parametri grammaticali sono usati dallo strutturatore; quelli con da_verificare=true sono indicazioni dalla letteratura, da confermare con segnanti sordi di quella lingua. 'database' = nome del database MySQL di quella lingua (un database per lingua). | \"nomi_file\" (facoltativo): come sono scritti i nomi dei video di quella libreria: \"separatore\" = \" \", \"-\", \"_\" oppure \"auto\"; \"ripara\" = true/false (ripara le lettere accentate perse). | \"paese\" = codice del paese (it, us, gb, br ...): sceglie la bandiera static/bandiere/<paese>.svg. | \"traslitterazione\": {\"sistema\": \"caratteri\"} = nomi dei video in caratteri cinesi (HKSL, TSL), vedi caratteri_cinesi.py. | \"dizionario_di\" = usa il dizionario (gia' in memoria) di un'altra lingua dei segni: lis_ch = LIS con animazioni diverse (static/vrma/lis_ch). \"ripiego\" = se un segno manca si usa quello di questa lingua (lis_ch -> lis). \"sigla\" e \"etichetta\" = testo sotto la bandiera.",
  "lis": {
   "nome": "LIS – Lingua dei Segni Italiana",
   "paese": "it",
@@ -16,6 +16,28 @@
    "alfabeto_manuale": "una_mano",
    "da_verificare": false,
    "fonte": "regole del progetto (documento Riassunto) + letteratura sulla LIS"
+  }
+ },
+ "lis_ch": {
+  "nome": "LIS – italiano labiale (con labiale ed espressioni del viso)",
+  "sigla": "LIS",
+  "etichetta": "(italiano labiale)",
+  "paese": "it",
+  "lingua_scritta": "it",
+  "database": "lis",
+  "dizionario_di": "lis",
+  "ripiego": "lis",
+  "grammatica": {
+   "ordine": "SOV",
+   "negazione": "fine",
+   "domanda": "fine",
+   "possessivo": "dopo_nome",
+   "genitivo": "possessore_prima",
+   "modali": "dopo_verbo",
+   "aggettivi": "dopo_nome",
+   "alfabeto_manuale": "una_mano",
+   "da_verificare": false,
+   "fonte": "come la LIS: stesse glosse e stesso dizionario; animazioni prese da static/vrma/lis_ch"
   }
  },
  "lsf": {

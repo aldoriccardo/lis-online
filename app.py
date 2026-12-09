@@ -32,6 +32,7 @@ def cambio_lingua_online():
         return None
     d = request.get_json(silent=True) or {}
     lingua = (d.get("a") if request.path == "/api/chunk_traduci" else d.get("lingua_segni")) or "lis"
+    lingua = lingua_dizionario(lingua)     # lis_ch usa il dizionario della LIS: niente riavvio
     if lingua in DIZIONARI or not DIZIONARI or vrma_online.memoria_mb() < getattr(config, "MEMORIA_CAMBIO_MB", 230):
         return None
     import signal
@@ -47,12 +48,24 @@ def cambio_lingua_online():
 def vrma_remota(percorso):
     """Online: /static/vrma/<lingua>/<segno>.vrma -> il file su Hugging Face.
     Sul PC questa funzione manda il file dalla cartella static/vrma come prima."""
-    if not vrma_online.attivo():
-        return send_from_directory(config.VRMA_DIR, percorso)
     parti = percorso.split("/", 1)
+    if not vrma_online.attivo():
+        if len(parti) == 2 and parti[1].endswith(".vrma") \
+                and not os.path.exists(os.path.join(config.VRMA_DIR, parti[0], parti[1])):
+            ripiego = lingua_ripiego(parti[0])      # es. lis_ch -> segno della LIS normale
+            if ripiego:
+                cart, _ = cartella_vrma(ripiego)
+                if os.path.exists(os.path.join(cart, parti[1])):
+                    return send_from_directory(cart, parti[1])
+        return send_from_directory(config.VRMA_DIR, percorso)
     if len(parti) != 2 or not parti[1] or "/" in parti[1]:
         abort(404)
-    url = vrma_online.indirizzo(parti[0], parti[1])
+    lingua = parti[0]
+    if parti[1].endswith(".vrma") and parti[1][:-5] not in vrma_online.elenco(lingua):
+        ripiego = lingua_ripiego(lingua)            # es. lis_ch -> segno della LIS normale
+        if ripiego and parti[1][:-5] in vrma_online.elenco(ripiego):
+            lingua = ripiego
+    url = vrma_online.indirizzo(lingua, parti[1])
     if not url:
         abort(404)
     from flask import redirect
@@ -70,6 +83,16 @@ mimetypes.add_type("application/vnd.android.package-archive", ".apk")
 
 # un dizionario per ogni lingua dei segni, caricato la prima volta che serve (ognuno dal SUO database)
 DIZIONARI = {}
+
+
+def lingua_dizionario(lingua_segni):
+    """Di quale lingua dei segni si usa il dizionario. Di solito la stessa; "dizionario_di" in
+    profili/lingue_segni.json lo cambia: lis_ch (italiano labiale) usa quello della LIS
+    (stesse glosse), ma le animazioni sono le sue (static/vrma/lis_ch)."""
+    try:
+        return profili.segni(lingua_segni).get("dizionario_di") or lingua_segni
+    except Exception:
+        return lingua_segni
 
 
 def dizionario(lingua_segni="lis"):
@@ -112,7 +135,19 @@ def cartella_vrma(lingua_segni):
     return config.VRMA_DIR, ""
 
 
+def lingua_ripiego(lingua_segni):
+    """"ripiego" in profili/lingue_segni.json: se un segno manca in questa lingua si usa quello
+    di un'altra (lis_ch, italiano labiale -> LIS normale)."""
+    try:
+        return profili.segni(lingua_segni).get("ripiego")
+    except Exception:
+        return None
+
+
 def _vrma_esiste(codice, lingua_segni="lis"):
+    ripiego = lingua_ripiego(lingua_segni)
+    if ripiego and ripiego != lingua_segni and _vrma_esiste(codice, ripiego):
+        return True
     if vrma_online.attivo():
         return bool(codice) and codice in vrma_online.elenco(lingua_segni)
     cart, _ = cartella_vrma(lingua_segni)
@@ -120,7 +155,7 @@ def _vrma_esiste(codice, lingua_segni="lis"):
 
 
 def _traduci_segni(testo, lingua_segni="lis"):
-    r = strutturatore.struttura(testo, dizionario(lingua_segni), lingua_segni=lingua_segni)
+    r = strutturatore.struttura(testo, dizionario(lingua_dizionario(lingua_segni)), lingua_segni=lingua_segni)
     _, url = cartella_vrma(lingua_segni)
     sequenza = []
     for n in r["playlist"]:
@@ -350,7 +385,7 @@ def info_portale():
     """Riga mostrata nella pagina iniziale sotto "Frase -> Segni"."""
     try:
         segni = [k for k, v in profili.LINGUE_SEGNI.items() if _disponibilita(k, v)["disponibile"]]
-        altre = len([k for k in segni if k != "lis"])
+        altre = len([k for k in segni if k != "lis" and not profili.LINGUE_SEGNI[k].get("dizionario_di")])
         riga = "Lingua dei segni italiana" + (f" e altre {altre} lingue dei segni" if altre else "")
         return jsonify({"riga": riga + "."})
     except Exception:
@@ -432,7 +467,8 @@ def api_lingue():
         "segni": [{"codice": k, "nome": v["nome"], "lingua_scritta": v["lingua_scritta"],
                    "nome_lingua_scritta": profili.nome_lingua_scritta(v),
                    "da_verificare": v["grammatica"].get("da_verificare", True),
-                   "sigla": v["nome"].split(" – ")[0], "paese": v.get("paese", ""),
+                   "sigla": v.get("sigla") or v["nome"].split(" – ")[0], "paese": v.get("paese", ""),
+                   "etichetta": v.get("etichetta", ""),
                    "bandiera": f"/static/bandiere/{v['paese']}.svg" if v.get("paese") else None,
                    **_disponibilita(k, v)}
                   for k, v in profili.LINGUE_SEGNI.items()],
