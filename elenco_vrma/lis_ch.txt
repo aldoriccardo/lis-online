@@ -1,0 +1,3210 @@
+1 anno-fa
+1 anno-tra
+1 anno
+1 mese
+1 minuto
+1 ora
+1 settimana-fa
+1 settimana-tra
+1 settimana
+a parte
+a parte_1
+aarau
+abbaiare
+abbaiare_1
+abbandonare
+abbandonare_1
+abbastanza
+abbastanza_1
+abbonamento
+abbonamento_1
+abbracciare
+abbracciare_1
+abitante
+abitante_1
+abitare
+abitare_1
+abito
+abito_1
+abituare
+abituare_1
+aborto
+aborto_1
+abruzzo
+abruzzo_1
+accarezzare
+accarezzare_1
+accendere
+accendere_1
+accendino
+accendino_1
+acceso
+acceso_1
+accessorio
+accessorio_1
+accettare
+accettare_1
+accompagnare
+accompagnare_1
+acconto
+acconto_1
+accusare
+accusare_1
+aceto
+aceto_1
+acqua frizzante
+acqua frizzante_1
+acqua naturale
+acqua naturale_1
+acqua
+acqua_1
+acquario
+acquario_1
+acquario_2
+acquazzone
+acquazzone_1
+acquistare
+acquistare_1
+acrobata
+acrobata_1
+adagio
+adagio_1
+adattare
+adattare_1
+addormentarsi
+addormentarsi_1
+adesivo
+adesivo_1
+adesso - ora
+adesso
+adolescente
+adolescente_1
+adolf hitler
+adozione
+adozione_1
+adulto
+adulto_1
+aereo
+aereo_1
+aeroporto
+aeroporto_1
+afa
+afa_1
+affare
+affare_1
+affidamento
+affidamento_1
+affitto
+affitto_1
+affrontare
+affrontare_1
+afghanistan
+afghanistan_1
+africa
+africa_1
+agenda
+agenda_1
+agenzia
+agenzia_1
+aggettivo
+aggettivo_1
+aggiungere
+aggiungere_1
+aggressivo
+aggressivo_1
+agitato
+agitato_1
+aglio
+aglio_1
+agnello
+agnello_1
+agno
+agosto
+agosto_1
+agricoltura
+agricoltura_1
+agrigento
+agrigento_1
+ah si
+ah
+ai assicurazione invalidita'
+airolo
+airolo_1
+aiutare
+aiutare_1
+al massimo
+al massimo_1
+alba
+alba_1
+albania
+albania_1
+albergo
+albergo_1
+albero
+albero_1
+albicocca
+albicocca_1
+alcol
+alcolizzato
+alcolizzato_1
+alcuni
+alcuni_1
+aldi
+alessandria
+alfa romeo
+algeria
+algeria_1
+alimentazione
+alimentazione_1
+all'anno
+allacciarsi le scarpe
+allacciarsi le scarpe_1
+allagare
+allagare_1
+allanno
+allarme
+allarme_1
+allattare
+allattare_1
+allegro
+allegro_1
+allenamento
+allenamento_1
+allenatore
+allenatore_1
+allergia
+allergia_1
+allevare
+allevare_1
+allievo
+allievo_1
+allora
+allora_1
+almeno
+almeno_1
+altalena
+altalena_1
+alto
+alto_1
+altro ieri
+altro ieri_1
+altro
+altro_1
+alzare  alzarsi
+alzare
+amante
+amante_1
+amare
+amare_1
+amaro
+amaro_1
+ambasciata
+ambasciata_1
+ambiente
+ambiente_1
+ambri
+ambulanza
+ambulanza_1
+amburgo
+amburgo_1
+america
+america_1
+amica
+amica_1
+amico
+amico_1
+ammalarsi
+ammalarsi_1
+ammazzare
+ammazzare_1
+amministrare
+amministratore
+amministratore_1
+amore
+amore_1
+amsterdam
+amsterdam_1
+analisi
+analisi_1
+ananas
+ananas_1
+anatra
+anatra_1
+ancona
+ancona_1
+ancora
+ancora_1
+ancora_2
+andare a piedi
+andare a piedi_1
+andare
+andare_1
+andata
+andata_1
+anello
+anello_1
+angolo
+angolo_1
+anguria
+anguria_1
+anima
+anima_1
+animale
+animale_1
+animatore
+animatore_1
+animazione
+animazione_1
+anni
+anni_1
+anno
+anno_1
+anno_2
+annoiarsi
+annoiarsi_1
+annullare
+annullare_1
+annusare
+annusare_1
+ansia
+ansia_1
+antenna
+antenna_1
+anti
+anti_1
+antico
+antico_1
+antipatico
+antipatico_1
+anziano
+anziano_1
+ape
+ape_1
+aperitivo
+aperitivo_1
+aperto
+aperto_1
+aperto_2
+apparecchiare
+apparecchiare_1
+apparecchio acustico
+apparecchio acustico_1
+apparecchio dentale
+apparecchio dentale_1
+appartamento
+appartamento_1
+appendere - giacca
+appendere - quadro
+appendere giacca
+appendere quadro
+appenzello
+applaudire - sordi
+applaudire - udenti
+appoggiare
+appoggiare_1
+apposta
+apposta_1
+apprendere
+apprendere_1
+apprendista
+apprendista_1
+approfittare
+approfittare_1
+appuntamento
+appuntamento_1
+appunti
+appunti_1
+appunto
+appunto_1
+aprile
+aprile_1
+aprire
+aprire_1
+aquila
+aquila_1
+aquilone
+aquilone_1
+arancia
+arancia_1
+aranciata
+aranciata_1
+arancione
+arancione_1
+arbitro
+arbitro_1
+architetto
+architetto_1
+archivio
+archivio_1
+arco
+arco_1
+arcobaleno
+arcobaleno_1
+arezzo
+arezzo_1
+argentina
+argentina_1
+argento
+argento_1
+argomento
+argomento_1
+argovia
+argovia_1
+aria
+aria_1
+ariete
+ariete_1
+ariete_2
+armadio
+armadio_1
+arosa
+arrabbiarsi
+arrabbiarsi_1
+arrampicarsi
+arrampicarsi_1
+arrangiare
+arrangiare_1
+arrestare
+arrestare_1
+arrivare
+arrivare_1
+arrivederci
+arrivederci_1
+arrosto
+arrosto_1
+arte
+arte_1
+artista
+artista_1
+ascensore
+ascensore_1
+asciugacapelli - phon
+asciugamano
+asciugamano_1
+asciugare
+asciugare_1
+ascoli piceno
+ascoli piceno_1
+ascoltare - sordi
+ascoltare - udenti
+ascoltare sordi
+ascoltare udenti
+asia
+asia_1
+asilo
+asilo_1
+asino
+asino_1
+aspettare
+aspirapolvere
+aspirapolvere_1
+assaggiare
+assaggiare_1
+assegno
+assegno_1
+assemblea
+assemblea_1
+assicurazione
+assicurazione_1
+assisi
+assisi_1
+assistente sociale
+assistente sociale_1
+assistente
+assistenza-assistente
+associazione
+assumere
+assumere_1
+assunto
+assunto_1
+asta
+asta_1
+asterix
+asterix_1
+astronomo
+astronomo_1
+astuccio
+astuccio_1
+atene
+atene_1
+atlante
+atlante_1
+atletica
+atletica_1
+attacco
+attacco_1
+attendere
+attendere_1
+attenzione
+attenzione_1
+attirare
+attirare_1
+attività
+attività_1
+attore
+attore_1
+audi
+audi_1
+audioleso
+audioleso_1
+auguri
+auguri_1
+aula
+aula_1
+aumentare - prezzo
+aumentare prezzo
+aumentare
+aumentare_1
+australia
+australia_1
+austria
+austria_1
+autismo
+autismo_1
+autista
+autista_1
+auto
+auto_1
+autogol
+autogol_1
+automatico
+automatico_1
+autonomo
+autonomo_1
+autorità
+autorità_1
+autostrada
+autostrada_1
+autunno
+autunno_1
+avanti
+avanti_1
+avanzato
+avanzato_1
+avanzo
+avanzo_1
+avaro
+avaro_1
+avellino
+avellino_1
+avere voglia
+avere voglia_1
+avere
+avere_1
+avventura
+avventura_1
+avvisare
+avvisare_1
+avvocato
+avvocato_1
+azerbaigian
+azerbaigian_1
+azienda
+azienda_1
+azione
+azione_1
+azzurro
+azzurro_1
+babbo natale
+babbo natale_1
+bacchetta magica
+bacchetta magica_1
+baciare - guance
+baciare guance
+baciare
+baden
+baffi
+baffi_1
+bagaglio
+bagaglio_1
+bagnato
+bagnino
+bagnino_1
+bagno
+bagno_1
+balcani
+balcani_1
+balcone
+balcone_1
+ballare
+bambini
+bambini_1
+bambino
+bambino_1
+bambola
+bambola_1
+banana
+banana_1
+banco
+banco_1
+banconota
+banconota_1
+bandiera
+bandiera_1
+bangkok
+bangkok_1
+bar
+bar_1
+barack obama
+barattolo
+barattolo_1
+barba
+barba_1
+barbiere
+barbiere_1
+barboncino
+barboncino_1
+barbone
+barbone_1
+barca
+barca_1
+barcellona
+barcellona_1
+bari
+bari_1
+barletta
+barletta_1
+barzelletta
+barzelletta_1
+base
+base_1
+basilea
+basilea_1
+basilicata
+basilicata_1
+basso
+basso_1
+basta
+basta_1
+battere
+battere_1
+batticuore
+batticuore_1
+baume-schneider elisabeth
+bavaglino
+bavaglino_1
+beamer
+bebè
+bebè_1
+becco
+becco_1
+befana
+befana_1
+beige
+beige_1
+belgio
+belgio_1
+belgrado
+belgrado_1
+bella
+bella_1
+bellinzona
+bellinzona_1
+bellissimo
+bellissimo_1
+bello
+bello_1
+belluno
+belluno_1
+bene
+bene_1
+beneficenza
+beneficenza_1
+benevento
+benevento_1
+benvenuto
+benvenuto_1
+benzina
+benzina_1
+bere
+bergamo
+bergamo_1
+berlino
+berlino_1
+bermuda
+bermuda_1
+berna
+berna_1
+berretto
+berretto_1
+bestemmiare
+bestemmiare_1
+bianco
+bianco_1
+bicchiere
+bicchiere_1
+bicicletta
+bicicletta_1
+bidello
+bidello_1
+biella
+biella_1
+bielorussia
+bielorussia_1
+bienne
+biforcare
+biforcare_1
+biglietteria automatica
+biglietteria automatica_1
+biglietto
+biglietto_1
+bilancia
+bilancia_1
+bilancia_2
+bilinguismo
+bilinguismo_1
+bin laden
+binocolo
+binocolo_1
+biografia
+biografia_1
+biondo
+biondo_1
+birmania
+birmania_1
+birra
+birra_1
+biscotto
+biscotto_1
+bisogno
+bisogno_1
+bistecca
+bistecca_1
+bloccare
+blu
+blu_1
+bmw
+bmw_1
+bob
+bocca
+bocca_1
+boccia - bocce
+bolivia
+bolivia_1
+bologna
+bologna_1
+bolzano
+bolzano_1
+bomba
+bomba_1
+bombardamento - aereo
+bombardamento aereo
+bordeaux
+bordeaux_1
+borsa
+borsa_1
+borsa_2
+boscaiolo
+boscaiolo_1
+bosco
+bosco_1
+bosnia-erzegovina
+bottiglia
+bottiglia_1
+bottone
+bottone_1
+bowling
+bowling_1
+braccio
+braccio_1
+brasile
+brasile_1
+bravissimo
+bravissimo_1
+bravo
+bravo_1
+bre'
+breganzona
+breganzona_1
+bresaola
+bresaola_1
+brescia
+brescia_1
+bretelle
+bretelle_1
+breve
+breve_1
+briga
+briga_1
+brindisi
+brindisi_1
+brodo
+brodo_1
+brontolare
+brutto
+brutto_1
+bruxelles
+bruxelles_1
+buca lettere
+bucalettere
+bucato
+bucato_1
+bucatrice
+bucatrice_1
+buco
+buco_1
+budapest
+budapest_1
+buddista
+buddista_1
+budino
+budino_1
+bufalo
+bufalo_1
+buffo - comico
+buffo
+bugiardo
+bugiardo_1
+buio
+buio_1
+bulgaria
+bulgaria_1
+bulle
+buon appetito
+buon appetito_1
+buon giorno
+buona continuazione
+buona continuazione_1
+buona idea
+buonaidea
+buonasera
+buonasera_1
+buongiorno
+buono
+buono_1
+buono_2
+buono_3
+burro
+burro_1
+bus
+bus_1
+bussare
+busta
+busta_1
+buttare
+buttare_1
+c'e'
+cacca
+cacciare
+cacciatore
+cacciavite
+cadere - oggetti
+cadere - persona
+cafe' des signes
+caffè
+cafone
+calabria
+calamita
+calciatore
+calcio
+calcolare
+calcolatrice
+caldaia
+caldissimo
+caldo
+caldo_1
+calendario
+california
+calmo
+calore
+caltanissetta
+calvo
+calza
+calzolaio
+cambiare
+cambio
+camera da letto
+cameriere
+camerun
+camicia
+camino
+camion
+cammello
+camminare
+camorra
+campagna
+campana
+campanaccio
+campanella
+campanello
+campania
+campeggio
+campionato
+campione italia
+campo da calcio
+campo estivo
+campo sportivo
+campo
+canada
+cancellare
+cancello
+cancro
+candela
+candidarsi
+candidatura
+cane
+canguro
+canoa
+canottiera
+cantante
+cantare
+cantina
+capace
+capanna
+capelli ricci
+capelli rossi
+capelli
+capire
+capitale
+capitano - calcio
+capitare
+capo
+capodanno
+cappello
+cappotto
+cappuccetto rosso
+cappuccino
+cappuccio
+capra
+capri
+capriccio
+capricorno
+capriola
+carabbia
+carabiniere
+caramella
+carattere
+carbone
+carcere
+carciofo
+carino
+carlo d'inghilterra
+carne secca
+carne
+carnevale
+caro
+carota
+carpi
+carrefour
+carrello
+carriera
+carriola
+carrozza
+carrozziere
+carta d'identità
+carta di credito
+carta
+cartella
+cartello
+cartina città
+cartolina
+cartuccia
+casa
+casalinga
+casco
+caserta
+casino - caos
+casino'
+caso
+cassa 1
+cassa 2
+cassa malati
+cassa-commessa
+cassaforte
+cassetto
+cassiera
+cassis ignazio
+castagna
+castagnola
+castello
+catania
+catanzaro
+cattivo
+cattolica
+catturare
+causa
+cauzione
+cavalletta
+cavallo
+cavo
+cavolfiore
+cavolo
+celeste
+celibe-nubile
+cellulare
+cena
+centesimo
+centimetro
+cento
+centomila
+centoundici
+centro pompidou
+centro
+cera
+ceramica
+cercare
+certificato
+certo
+cervello
+cervicale
+cervo
+cestino - rifiuti
+champagne
+che peccato
+chernobyl
+chi
+chiacchierare
+chiamare
+chiaro - colore
+chiaro - evidente
+chiasso
+chiave
+chiedere
+chiesa
+chieti
+chilo
+chimico
+chiodo
+chirurgo
+chitarra
+chiudere
+chiuso
+chiuso_1
+chiuso_2
+christoph blocher
+ci vediamo
+ciabatte
+ciao
+ciascuno
+cicca
+ciccione
+ciclismo
+cieco
+cielo
+cifra
+ciglia
+cile
+ciliegia
+cima
+cimitero
+cina
+cinema
+cinepresa
+cinghiale
+cinquanta
+cinquantacinque
+cinquantanove
+cinquantaquattro
+cinquantasei
+cinquantasette
+cinquantatre
+cinquantotto
+cinquantuno
+cinque sensi
+cinque
+cinquecento
+cintura
+cioccolato
+cipolla
+cipro
+circo
+circolazione - sangue
+circolazione
+circolo
+citroen
+città del capo
+città
+ciuccio
+classe
+classifica
+classificatore
+cliccare
+cliente
+clima
+cobra
+coca cola
+cocco
+coccodrillo
+cocker spaniel
+cocktail
+coda-stare
+coda
+codice civile
+cognata
+cognato
+cognome
+coira
+colazione
+colla
+collaborare
+collana
+collega
+collegio
+collina
+collo
+colombia
+colonia
+colonna vertebrale
+colore
+colpevole
+coltello
+colto
+coma
+comandare
+comano
+come al solito - come sempre
+come prima
+come va - come stai
+come
+cominciare
+comitato
+commentare
+commerciante
+commercio
+commesso - vecchio
+commissione
+como
+comodino
+comodo
+compagnia
+compagno
+compassione
+compito
+compleanno
+completo
+complicare
+complice
+comportamento
+comprare
+comprendere
+comprensivo
+compreso
+computer
+comune
+comunicare
+comunicazione 1
+comunista
+comunità
+concentrarsi
+concludere
+concorso
+condannare
+condizioni
+conferenza
+confermare
+confidare
+configurazione
+confine
+conflitto
+confronto
+confusione
+congresso
+coniglio
+connettersi
+conoscere
+conquistare
+conseguenza
+conservare
+consigliare
+consigliere
+consolato
+consulente
+consulenza
+consumare
+contabilita'
+contadino
+contanti
+contattare
+contenere
+contenta
+contento
+contenuto
+continuare
+conto corrente
+contrario
+contratto
+contributo
+contro
+controllare
+contusione
+conveniente
+conversazione
+convocare
+coop
+coperchio
+copiare
+coppa
+coppia
+coprire
+coraggio
+cormano
+cornetto
+cornice
+corpo
+correggere
+correre
+corretto
+corridoio
+corsa
+corso
+corto
+cosa c'entra
+cosa
+cosenza
+cosi'
+cossato
+costare
+costoso
+costringere
+costruire
+costume da bagno
+costume
+cotone
+cotto
+cowboy
+coyote
+cravatta
+creativo
+credere
+cremona
+crescere
+criceto
+crisi
+cristiano
+criticare
+croazia
+croce
+crollare
+cronometro
+crotone
+crudele
+cuba
+cucchiaino
+cucchiaio
+cucciolo
+cucina
+cucinare
+cucire
+cuffia
+cugina
+cugino
+cultura
+cultura_1
+cuneo
+cuocere
+cuoco
+cuore
+cuore_1
+curare
+curiosare
+curriculum vitae
+curva
+cuscino
+custode
+da solo
+dama
+danimarca
+danneggiare
+danno
+dare un calcio
+dare
+data
+dattilologia
+davanti
+davos
+debito
+debole d'udito
+debole
+decidere
+decisione
+decorare
+deficit
+delegato
+delemont
+delfino
+delicato
+delinquente
+delizioso
+deluso
+democrazia
+demolire
+denaro
+denner
+dente
+dentista
+dentro
+denunciare
+deposito
+derby
+deserto
+desiderare
+dessert
+destino
+destra
+devo
+di fronte
+di sopra
+dialetto
+dialogo
+diana spencer
+diario
+dibattito
+dicembre
+diciannove
+diciasette
+diciotto
+dieci
+diecimila
+diesel
+difetto
+differente
+differenza
+difficile
+difficoltà
+diffondere
+diga
+digerire
+digiuno
+dimagrire
+dimenticare
+dimettersi
+diminuire
+dimissione
+dio
+dipartimento
+dipendente
+dipendere
+dipingere
+diploma
+dire
+diretto
+direttore
+dirigente
+diritto
+diritto_1
+disabile
+disastro
+discoteca
+discutere
+disegnare
+disegnatore
+disoccupato
+disoccupazione
+disonesto
+disordine
+disperare
+disperdere
+dispetto
+dispiacere
+disponibile
+distribuire
+distributore automatico
+distributore di benzina
+disturbo
+ditta
+diventare
+diverso
+divertimento
+divertirsi
+divorziare
+dizionario
+doccia
+docente
+documentario
+documento
+dodici
+dogana
+doganiere
+dolce
+dolce_1
+dollaro
+dolore
+domandare
+domani
+domenica
+domicilio
+donna
+doping
+dopo
+dopodomani
+doppio
+dormire
+dottore
+dove
+dovere
+droga
+dubai
+dubbio
+due
+duecento
+duemiladiciotto
+duemiladodici
+duemilanovecentotto
+duemilasei
+duemilatre
+duomo
+durante
+durare
+duro
+dvd
+e-mail
+e-training - sito svizzero di lingua dei segni
+ebreo
+eccezione
+economia
+egitto
+egoista
+einsiedeln
+elastico
+elefante
+elegante
+elementare
+elettricista
+elettricità
+elettrico
+elezione
+elicottero
+eliminare
+elvis presley
+emozionare
+energia
+enorme
+ente
+entrare
+entrata
+epifania
+epoca
+equador
+equilibrio
+equivoco
+erba
+errore
+esagerare
+esame
+esatto
+esaurire
+escursione
+esempio
+esistere
+esperienza
+esplodere
+esposizione
+espressione
+esprimere
+espulso
+essere indifferenti
+essere meravigliati
+essere presente
+est - orientale
+estate
+esterno
+estero
+estetista
+estremo
+eta' anni
+etiopia
+età
+euro
+europa
+evitare
+ex jugoslavia
+ex
+fa niente
+fa
+fabbrica
+fabbro
+faccia a faccia
+faccia
+facile
+facilitatore
+fagiolo
+falco
+falegname
+fallimento
+falso
+fame
+famiglia
+famoso
+fantasma
+fare l'amore
+fare
+farfalla
+farina
+farmacia
+fastidio
+faticare
+fatto
+fattoria
+favola
+favore
+fax
+fazzoletto
+febbraio
+febbre
+fedele
+federale
+federazione
+feedback
+fegato
+felice
+femmina
+ferie estive
+ferie
+ferito
+fermaglio
+fermare
+ferragosto
+ferrari
+ferro
+ferroviere
+festa della mamma
+festa
+festeggiare
+festival
+fiammifero
+fiat
+fidanzato
+fiducia
+figlia
+figlio
+figura
+fila - persone
+film
+filo
+filosofia
+filtro
+finale
+finalmente
+fine - finale
+fine
+fine_1
+finestra
+finito
+finlandia
+fino
+finocchio
+finora
+finto
+fiore
+firenze
+firmare
+fisso
+fitness
+fiume
+flash
+flessibile
+foca
+foggia
+foglia
+foglio
+folla
+fondazione
+fondue
+fonologia - udenti
+fonologia lingua dei segni
+fontana
+foraggiare
+forbici
+forchetta
+forma
+forma_1
+formaggio
+formatore
+formica
+formula uno
+forno
+forse
+forte
+fortuna
+forza
+foschia
+fossetta
+fotocopia
+fotografia
+fotografo
+fra-tra poco
+fragola
+frana
+francia
+franco
+francobollo
+francoforte
+francois hollande
+francois mitterand
+frase
+fratello
+frauenfeld
+freccia
+freddo
+freddo_1
+frenare - automobile
+frenare - bicicletta
+frequentare
+fresco
+fretta
+friborgo
+friggere
+frigorifero
+friuli venezia giulia
+frizzante
+frullatore
+frumento
+frutta
+fucile
+fukushima
+fulmine
+fumare
+fumo
+funerale
+fungo
+funicolare
+funivia
+funzionare
+fuoco
+fuori moda
+fuori
+furbo
+furetto
+furgone
+furto
+fusilli
+fusione
+futsal
+futuro
+gabbia
+gabinetto
+gallaudet university
+galleggiare
+galleria
+gallina
+gallo
+gara - competizione
+garage
+garanzia
+gas
+gatto
+gel
+gelato
+geloso
+generi alimentari
+generoso
+genitori
+gennaio
+genova
+gente
+gentile
+geografia
+germania
+gesso
+ghiaccio
+giacca
+giallo
+giappone
+giardino
+ginecologia
+ginevra
+ginnastica
+giocare
+giocattolo
+gioco
+gioia
+giornale
+giornalista
+giornata
+giorno festivo
+giorno
+giostra
+giovane
+giovedì
+giraffa
+giugno
+giurare
+giustizia
+glarona
+goal
+goccia
+gol
+golf - auto
+golf
+goloso
+gomma
+gonfiare
+gonfiarsi
+gonna
+google
+gorgonzola
+gorilla
+governance
+grado
+grammatica
+granchio
+grande-orizzontale
+grande-verticale
+grandine
+grappa
+grasso
+grasso_1
+grattacielo
+grattugiare
+grave
+gravidanza
+grazie
+grecia
+grembiule
+gridare
+grigio
+grigioni
+grigliata
+grosseto
+grosso
+gruppo
+guadagnare
+guancia
+guanti
+guardare
+guarire
+guasto
+guerra
+gufo
+guida
+guidare
+hai ragione
+haiti
+halloween
+hamburger
+handicap
+hawaii
+hockey
+holaspirit
+hong kong
+hostess
+ictus
+idea
+identità
+igloo
+il cairo
+illuminare
+immaginare
+imparare
+impastare
+impegno
+imperatore
+imperia
+importante
+impossibile
+impressionare
+improvviso
+in breve
+in generale
+in mezzo - al centro
+inaugurazione
+incarico
+incendio
+incidente
+incinta
+inclusione
+incontrare
+incredibile
+indennita' di comunicazione
+indiano
+indipendente
+indirizzo
+infarto
+infermiere
+infezione
+influenza
+influenzare
+informatico
+informazione
+infradito
+ingegnere
+ingenuo
+inghilterra
+inginocchiarsi
+inglese
+ingrassare
+ingresso
+iniziare
+innocente
+inquinamento - auto
+insalata
+insegnante
+insegnare
+insetto
+insieme
+integrale
+integrazione - unico
+intelligente
+inter
+interessante
+interlaken
+internet
+interno
+interprete
+interrompere
+intervenire
+intervista - sordo
+intervista - udente
+inutile
+invalido
+invece
+inventare
+inverno
+investire con un auto
+inviare
+invidioso
+invitare
+io
+ippopotamo
+iran
+iraq
+iscrizione
+islanda
+isola
+isolato
+ispettore
+israele
+istanbul
+istituto neuropsichiatrico
+istituto
+italia
+italiano
+jans beat
+jeans
+jeep
+johannesburg
+judo
+juventus
+karate
+keller-sutter karin
+kenya
+kosovo
+kuwait
+kyoto
+l'avana
+la chaux-de-fond
+la spezia
+laboratorio
+lacrima
+ladro
+lago
+lamborghini
+lamentarsi
+lana
+largo
+las vegas
+lasciare
+latina
+latte
+laurea
+lavagna
+lavanderia
+lavandino
+lavare - denti
+lavare
+lavatrice
+lavorare a maglia
+lavoro manuale
+lavoro
+lazio
+lazzarone
+lead link
+leccare
+lecce
+lecco
+legge
+leggere
+leggero
+legno
+lente d'ingrandimento
+lento
+leone
+leopardo
+lepre
+lesbica
+lettera
+lettonia
+lettura labiale
+levare
+lezione
+libero
+libia
+libro
+licenziamento
+licenziare
+liceo
+liechtenstein
+liestal
+lievito
+limitare
+limone
+lince
+lingua dei segni
+lingua
+lingua_1
+linguistica
+lione
+liquido
+liquore
+liscio
+litigare
+lituania
+livello
+livorno
+lo sapevo
+lo so
+locale
+locarno
+lodi
+logo
+lombardia
+londra
+lontano
+loreto
+loro due
+loro
+los angeles
+losanna
+lottare
+lotteria
+lsf - lingua dei segni francese
+lucca
+luce - bicicletta
+luce - fari
+luce - lampada
+luce - soffitto
+luce - sole
+lucerna
+lucertola
+lugano
+luglio
+lui
+lumaca
+luna
+lunedi
+lungo
+lupo
+ma
+macchiare
+macchinario
+macellaio
+madonna
+madonna_1
+madrid
+maestro
+mafia
+magari
+maggio
+maggioranza
+maggiore
+magia
+maglia
+maglietta
+maglione
+magro
+mai
+maiale
+mais
+maiuscolo
+malato
+malattia
+male
+male_1
+maleducato
+malesia
+mamma
+mancare
+mancia
+mandare
+mangiare
+manifestazione
+manifesto
+mano
+manor
+mantello
+mantova
+manuale
+mappetta
+mar rosso
+maratona
+marca
+mare
+maresciallo
+margherita
+marito
+marmellata
+marocco
+marrone
+marsiglia
+martedì
+martello
+martigny
+marzo
+maschio
+massaggiatore
+massaggio
+massagno
+masticare
+matematica
+materiale
+matita
+matrimonio
+mattina
+matto
+maturità
+mc donald's
+meccanico
+medaglia
+mediatore
+medicina
+medio
+mediterraneo
+medusa
+meglio
+mela
+melbourne
+melone
+membro
+memoria
+mendrisio
+meno male
+meno
+meno_1
+mensa
+menta
+menu'
+mercato
+mercedes
+mercoledì
+merenda
+merito
+mescolare
+mese
+messa
+messaggio sms
+messico
+messina
+mestiere
+mestruazioni
+metallo
+metodo
+metro' - metropolitana
+metro
+metà
+mezz'ora
+mezzanotte
+mezzogiorno
+mi ha detto
+mi piace
+michael jackson
+miele
+migliorare
+migros
+milan
+milano
+militare
+mille
+millenovecentosettantadue
+millenovecentosettantaquattro
+millenovecentosettantasei
+milleottocento
+millimetro
+mimo
+minacciare
+minestra
+minigolf
+ministero
+minuscolo
+minusio
+minuto - tempo
+mio
+mistero
+misura
+mobile
+moda
+modena
+moderatore
+moderno
+modificare
+moglie
+moldavia
+molino nuovo
+molto
+monaco di baviera
+mondo
+monello
+moneta
+mongolia
+monopattino
+montagna
+montecarlo
+montenegro
+montreux
+monza
+morbido
+morire
+morto
+mosca
+mosca_1
+mostrare
+mostro
+motivazione
+motivo
+moto
+motore
+mouse
+movimento
+mucca
+multa
+multicolore
+mungere
+municipio
+muratore
+muro
+murten
+muscolo
+museo del louvre
+museo
+musica
+musulmano
+mutande
+nafta
+namibia
+napoleone bonaparte
+napoli
+nascere
+nascondere
+nascondino
+naso
+natale
+nato
+natura
+nausea
+nave
+nebbia
+negativo
+negozio
+nemico
+nepal
+nero
+nervo
+nervoso
+nessuno
+neuchatel
+neutrale
+neve
+new york
+nicaragua
+nicolas sarkozy
+niente
+nipote
+nizza
+no
+noi due
+noi
+noia
+noioso
+noleggio
+nome
+non ancora
+non aver fiducia
+non avere voglia
+non c'è
+non capire
+non conoscere
+non e' caro
+non e' male
+non essere presente
+non mi piace
+non sapere
+non va bene
+non
+nonna
+nonno
+nono
+nord - settentrionale
+normale
+norvegia
+nostro
+notizia
+notte
+novantacinque
+novantadue
+novantanove
+novantaquattro
+novantasei
+novantasette
+novantatre
+novantotto
+novantuno
+novara
+nove
+novecento
+novembre
+novità
+nulla
+numero
+nuotare
+nuoto
+nuova zelanda
+nuovo
+nuvola
+obbligare
+obiettivo
+oca
+occasione
+occhiali
+occhio
+occupato
+oculista
+odore
+offendere
+offerta
+offrire
+oggetto
+oggi
+ogni tanto
+ognuno
+okay
+olanda
+olfatto
+olimpiade
+olio
+oliva
+olocrazia
+olten
+oltre
+ombrello
+omosessuale - gay
+oms - organizzazione mondiale della sanita'
+onesto
+onore
+onu - organizzazione nazionale dell'umanità
+opel
+operaio
+operazione
+opportunità
+oppure
+ora - tempo
+oralismo
+oratorio
+ordinare - comandare
+ordinare - mettere in ordine
+orecchio
+organizzare
+orgoglioso
+orientamento
+origine
+ormai
+oro
+orologio
+orso
+orto
+oscuro
+ospedale
+ospite
+osso
+ottanta
+ottantacinque
+ottantadue
+ottantanove
+ottantaquattro
+ottantasei
+ottantasette
+ottantatre
+ottantotto
+ottantuno
+ottavo
+ottimo
+otto
+ottobre
+ottocento
+ovale
+overdose
+ovest - occidentale
+pacco
+pace
+padova
+paese
+paffuto
+pagare
+pagina
+pakistan
+pala - paletta
+palazzo
+palermo
+palestra
+palla
+pallacanestro
+pallavolo
+palloncino
+pallone
+pambio-noranco
+pancia
+panda
+pane
+panetteria
+panino
+panna
+pannolino - bebé
+panorama
+pantaloni
+pantheon di parigi
+papa francesco
+papa
+papillon
+pappa
+pappagallo
+papà
+paraguay
+parcheggiare
+parco giochi
+parenti
+pari
+parigi
+parlamento
+parlare
+parma
+parmelin guy
+parola
+parolacce
+parrucchiera
+partecipare
+partenza
+particolare
+partire
+partita
+partorire
+pasqua
+passaggio a livello
+passaparola
+passaporto
+passare
+passato
+passeggiare
+passeggino
+passione
+password
+pasta
+pastiglia
+patate fritte
+patate
+patrimonio
+pattinaggio
+pattini a rotelle
+patto
+paura
+pausa
+pavia
+pavimento
+pazienza
+pazzo
+pechino
+pecora
+pedalare
+pedofilo
+peggiorare
+pelle
+peluche
+penna a sfera
+pensare
+pensiero
+pensione
+pentecoste
+pentirsi
+pepe
+peperone
+per favore
+per forza
+per
+pera
+percentuale
+perché
+perdere
+perfetto
+pericoloso
+permesso
+persona
+personale
+peru'
+perugia
+pesante
+pesante_1
+pesaro
+pescara
+pescare
+pesce
+pettinarsi
+pezzo - porzione
+pfister martin
+piacenza
+piangere
+piani
+piano
+piano_1
+pianta
+pianterreno
+pianura
+piatto
+piazza san pietro
+piazza
+piccante
+picchiare
+piccolo-micro
+piccolo-orizzontale
+pidocchio
+piedi
+pieno
+pietra
+pigiama
+pigro
+pilota
+ping pong
+pinguino
+pinocchio
+pioggia
+piovere
+pipi'
+pisa
+piscina
+pistoia
+pittore artistico
+pitturare - tinteggiare
+piu' o meno - circa
+pizza
+più tardi
+più
+più_1
+playstation
+poco fa
+poco
+poesia - sordo
+poesia - udente
+poi
+polenta
+politica
+polizia
+pollo - imbranato
+pollo
+polmoni
+polonia
+poltrona
+polvere
+pomata
+pomeriggio
+pomodoro
+pompiere
+ponte
+porro
+porsche
+porta
+portafoglio
+portare via
+portiere
+portogallo
+posare un libro
+positivo
+possibile
+possibilita'
+posta
+posto di lavoro
+posto
+potenza
+potere
+poverino
+povero
+pranzo
+pratica
+prato
+predere - preso
+preferire
+preghiera
+prelevare - soldi
+prelievo di sangue
+premio
+prendere
+prenotare
+preoccuparsi
+preparare
+presidente
+pressione - sangue
+prestare
+presto
+prete
+prezzo
+prima volta
+prima
+primavera
+primo
+problema
+produrre
+professionale
+professore
+profondo
+profumo
+progetto
+programma
+proibire - vietare
+promettere
+pronto
+proporre
+proposta
+proprietà
+proprio uguale
+proprio
+prosciutto cotto
+prossimo
+proteggere
+protestante
+protestare
+protocollo
+prova
+provare
+provocare
+provvedimento
+psicologia
+psicologo
+pubblicità
+pubblico - discorso
+pulce
+pulcino
+pulire
+pulito
+pulizia
+pullover
+punire
+puntuale
+pure'
+puro
+purtroppo
+puzzare
+puzzle
+quaderno
+quadro
+qualcosa
+qualcuno
+quale
+qualifica
+qualita'
+qualsiasi - cibo
+qualsiasi
+quando
+quanto - quantita'
+quanto
+quaranta
+quarantacinque
+quarantadue
+quarantanove
+quarantaquattro
+quarantasei
+quarantasette
+quarantatre
+quarantotto
+quarantuno
+quarto
+quasi
+quattordici
+quattro
+quattrocento
+quello
+questo
+qui
+quindici
+quinto
+raccogliere - materiali
+raccogliere
+raccontare
+raclette
+radio
+raffreddore
+ragazzo
+ragionare
+ragno
+ragusa
+rana
+rapido
+raramente
+rata
+razzisimo
+re
+reclamare
+recuperare
+red bull
+redbull
+regalare
+regalo
+reggio calabria
+reggiseno
+regione
+regolamento
+regolare
+reims
+religione
+renault
+rene
+rep link
+repubblica ceca
+repubblica dominicana
+respingere
+respirare
+responsabile
+rete
+retroproiettore
+revisione contabile
+riassunto
+riccio
+ricco
+ricerca
+ricevere
+riconoscere
+ricordare
+ricordo
+ricorso
+ridere
+rifare
+rifiutare
+rifiuti
+riforma
+rifugiato
+riga
+righe
+rigovernare - lavare i piatti
+rilassare - rilassarsi
+rilegare
+rimandare
+rimanere-restare
+rimanere
+rimini
+rinoceronte
+rinunciare
+rio de janeiro
+ripetere
+riportare
+riposare
+riscaldamento
+rischio
+riservare
+riso
+risolvere
+risparmiare
+rispettare
+rispetto
+rispondere
+rispondermi
+ristorante
+ristrutturare
+risultato
+ritagliare
+ritardo
+ritirare - togliere
+ritirarsi - rinunciare
+ritornare
+ritorno - trasporto
+riunione
+riuscire
+rivoluzione
+robusto
+roma
+romandia
+romania
+rompere
+rosa
+rosa_1
+rospo
+rosso
+rotonda
+rovinare
+rubare
+rumore
+ruolo
+russare
+russia
+rösti albert
+sabato
+sabbia
+sacco
+sagittario
+sala
+salame
+salario
+sale
+salerno
+salire
+salsiccia
+saltare
+salutare
+salute
+salvador dali
+salvare
+sampdoria
+san francisco
+san gallo
+san moritz
+san silvestro
+sangue
+santo
+sapone liquido
+sapone tradizionale
+saporito
+sargans
+sarto
+sasso
+savona
+sazio
+sbagliare
+sbagliato
+sbarre
+scadere
+scaffale
+scala
+scale
+scandalo
+scandinavia
+scanner
+scappare
+scarpe con i tacchi
+scarpe sportive
+scarpe
+scatola
+scavare con la paletta
+scegliere
+scemo
+scendere
+scheletro
+scherma
+schermo
+schiaffo
+schiavo
+schiena
+schifo
+sci di fondo
+sci
+sciaffusa
+sciare
+sciarpa
+scimmia
+sciogliere
+sciopero
+scivolare
+scivolo
+scoiattolo
+scopa
+scoppiare
+scoprire
+scorpione
+scotch
+scozia
+scrittore
+scrivania
+scrivere
+scultura
+scuola media
+scuola
+scuro
+scusare
+se
+secco
+secondo - tempo
+secondo
+sedersi
+sedia
+sedici
+sega
+segnare  - lis
+segretario
+segreto
+seguire
+sei
+seicentoquarantasette
+semaforo
+sembrare
+seme
+seminare
+seminario
+semplice
+sempre
+senato
+senegal
+sensibile
+sentimento
+sentire - sensazione
+sentire - udito
+senza
+separare
+separato - stato civile
+sera
+serbia
+serio
+serpente
+servire
+servizio
+sessantotto
+sesto
+sete
+settanta
+settantacinque
+settantadue
+settantanove
+settantaquattro
+settantasei
+settantasette
+settantatre
+settantotto
+settantuno
+sette
+settecento
+settembre
+settimana prossima
+settimana
+settimo
+severo
+sfortuna
+sforzarsi
+sgb-fss
+sicilia
+sicurezza
+sicuro di sè
+sicuro
+siena
+sierre
+sigaretta
+significare
+silenzio
+simbolo
+simpatico
+sincero
+sindaco
+singapore
+single
+sinistra
+sion
+siracusa
+siria
+sistema
+sistemare
+situazione
+skateboard
+slitta
+slovenia
+smart
+smettere
+sms
+snello
+snowboard
+sociale
+società
+socio
+soddisfatto
+soffiare - candela
+soffiare - naso
+soffitto
+soffocare
+soffrire
+sognare
+soldato
+soldi
+sole
+soletta
+solito - sempre uguale
+solo - escluso
+somaro
+sondrio
+sonno
+sopra
+sordastro
+sordo
+sorella
+sorpresa
+sorridere
+sospendere
+sospettare
+sostegno
+sostituire
+sotto
+sottotetto
+sottotitoli
+spaghetti
+spagna
+spalla
+sparare
+sparire
+spaventare
+spazio
+spazzatura
+spazzolino da denti
+specchio
+speciale
+speculazione
+spedire
+spegnere
+spendere
+spento
+speranza
+sperare
+spesa
+spesso
+spettacolo
+spettegolare
+spiegare
+spilla
+spillatrice
+spingere
+spogliarellista
+spogliarsi
+sporco
+sport
+sposarsi
+spostare
+spremuta
+spugna
+spumante
+sputare
+squadra
+squalo
+sri lanka
+stage
+stagione
+stampare
+stanco
+stanza
+stare in piedi
+stati uniti d'america
+stato
+statuto
+stazione
+stella
+stimolare
+stipendio
+stirare
+stivali
+stoccarda
+stoccolma
+stomaco
+storia
+strada
+straniero
+strano
+strategia
+strega
+stress
+struzzo
+studente
+studiare
+stupito
+subito
+succedere
+sud - meridionale
+sudafrica
+sudan
+sudare
+sufficiente
+suggerire
+sugo
+suo
+suocera
+suocero
+suora
+superbo
+superiore
+supermercato
+sussidio
+svariato - di vario genere
+svegliarsi
+svenire
+svezia
+svitto
+svizzera
+sydney
+tabella
+tagliare - fiori
+taipei
+taiwan
+talvolta
+tanto
+tanzania
+tappeto
+taranto
+tardi
+tartaruga
+tassa
+tastiera
+tatto
+tatuaggio
+tavola rotonda
+tavolo
+taxi
+tazza
+teatro
+tecnico
+tecnologia
+tedesco
+telefonare
+telefono
+telegiornale
+televisione
+televisione_1
+tema
+temperamatite
+temperatura
+tempo libero
+tempo meteo
+tempo pieno
+tempo
+temporale
+tenda - campeggio
+tenda - finestra
+tendone
+tenero
+tennis
+tensione
+termine
+terni
+terrazza
+terremoto
+terribile
+terzo
+test
+testa
+testimone
+testo
+tetto
+tg flash
+thailandia
+thun
+tibet
+ticino
+tigre
+timbrare
+timido
+tiramisu'
+titolo
+toast
+toccare
+tokyo
+tolosa
+topo
+topolino
+torcia elettrica-pila
+torino
+tornare
+toro
+toronto
+torre
+torta
+toscana
+toscana_1
+totale
+tovagliolo
+tra
+tradire
+tradizione
+tradurre
+traffico
+tram
+tranquillo
+trapani
+trasferire
+trasformare
+traslocare
+trasmettere
+trasparente
+trasporto
+tre
+trecce
+trecento
+tredici
+treno
+trenta
+trentacinque
+trentadue
+trentanove
+trentaquattro
+trentasei
+trentasette
+trentatre'
+trentino alto aldige
+trento
+trentotto
+trentuno
+treviso
+tribunale
+tricheco
+trieste
+triplo
+triste
+tromba d'aria
+troppo
+trovare - fare visita
+truccarsi
+tsunami
+tucano
+tuffarsi
+tumore
+tuo
+turchia
+turgovia
+turista
+turno
+tutore
+tutti i giorni
+tè - caldo
+tè - freddo
+ubriaco
+uccello
+uccidere - uccisione
+udente
+udine
+ufficiale
+ufficio
+uganda
+uguale
+ultimo
+ululare
+umbria
+umido
+umiliare
+un milione
+un momento
+una volta
+uncinetto
+undici
+unesco
+unico
+università
+uno
+uomo
+uovo
+uovo_1
+urgente
+uri
+urlare
+uruguay
+usare
+uscire
+uscita
+utile
+uva
+va bene
+vacanza
+vagabondo
+valigia
+valle
+vallese
+valore
+vangare
+vapore
+varese
+vaso
+vaud
+vecchio
+vedere
+veleno
+vena
+vendere
+vendetta
+vendita
+venditore
+venerdì
+veneto
+venezia
+venezuela
+venti
+venticinque
+ventidue
+ventinove
+ventiquattro
+ventisei
+ventisette
+ventitre'
+vento
+ventotto
+ventuno
+verbania
+verbo
+vercelli
+verde
+verdura
+vergogna
+verità
+verme
+vero
+verona
+versamento
+vestirevestirsi
+veterinario
+vetro
+vevey
+via
+viaggiare
+viaggio
+vibrazione
+vice presidente
+vicenza
+vicino
+victor hugo
+videocamera
+videotelefono-vitab
+vienna
+vigile - poliziotto
+villa
+villaggio
+vincere
+vino bianco
+vino rosato
+vino rosso
+vino
+viola
+violentare
+virgola
+visitare
+visivo
+viso
+visto
+vita
+viterbo
+vivace
+vivere
+vivo
+vocabolario - parole
+vocabolario - segni
+voce
+vodka
+voi
+volare
+volentieri
+volere
+volgare
+volontario
+volpe
+vomitare
+vostro
+votazione - in generale
+votazione per alzata di mano
+votazione
+vulcano
+vuoto
+washington
+wc
+week-end
+winterthur
+workshop
+yogurt
+youtube
+yverdon-les-bains
+zaino
+zanzara
+zebra
+zecca
+zermatt
+zero
+zia
+zingaro
+zio
+zitto
+zoo
+zoppicare
+zucca
+zucchero
+zucchine
+zugo
+zurigo
