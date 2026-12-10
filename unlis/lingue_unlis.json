@@ -1,0 +1,72 @@
+{
+ "_descrizione": "Lingue della unLIS (Segni -> Frase): le stesse di profili/lingue_segni.json, uguali sul PC, online e sul telefono. \"visible\": true = la lingua si vede nella pagina; false = la sua cartella c'e' ma resta nascosta. \"cartella\" = dove sono i suoi dati, dentro unlis/dati (\"dati\" = unlis/dati, cioe' la LIS). In ogni cartella: dizionario_unlis.json (o templates.json), argomenti.json, esempi_utente.json. Per mostrare una lingua: metti i suoi file nella cartella e cambia visible in true.",
+ "lis": {
+  "visible": true,
+  "cartella": "dati"
+ },
+ "lis_ch": {
+  "visible": true,
+  "cartella": "dati",
+  "nota": "italiano labiale: stesse mani della LIS, quindi stesso dizionario"
+ },
+ "lsf": {
+  "visible": false,
+  "cartella": "lsf"
+ },
+ "lse": {
+  "visible": false,
+  "cartella": "lse"
+ },
+ "asl": {
+  "visible": false,
+  "cartella": "asl"
+ },
+ "bsl": {
+  "visible": false,
+  "cartella": "bsl"
+ },
+ "rsl": {
+  "visible": false,
+  "cartella": "rsl"
+ },
+ "lgp": {
+  "visible": false,
+  "cartella": "lgp"
+ },
+ "libras": {
+  "visible": false,
+  "cartella": "libras"
+ },
+ "dgs": {
+  "visible": false,
+  "cartella": "dgs"
+ },
+ "arsl": {
+  "visible": false,
+  "cartella": "arsl"
+ },
+ "psl": {
+  "visible": false,
+  "cartella": "psl"
+ },
+ "csl": {
+  "visible": false,
+  "cartella": "csl"
+ },
+ "jsl": {
+  "visible": false,
+  "cartella": "jsl"
+ },
+ "hksl": {
+  "visible": false,
+  "cartella": "hksl"
+ },
+ "tsl": {
+  "visible": false,
+  "cartella": "tsl"
+ },
+ "ksl": {
+  "visible": false,
+  "cartella": "ksl"
+ }
+}

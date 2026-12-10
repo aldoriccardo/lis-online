@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attori e banco di prova · {{ suite_nome }}</title>
+<link rel="stylesheet" href="{{ url_for('comune.static', filename='comune.css') }}">
+<link rel="stylesheet" href="{{ url_for('unlis.static', filename='unlis.css') }}">
+<link rel="stylesheet" href="{{ url_for('unlis.static', filename='attori.css') }}">
+</head>
+<body>
+{% include "comune/barra.html" %}
+
+<header class="testata">
+  <h1>Attori e banco di prova</h1>
+  <p>Quanti attori ha ogni segno, quali parole registrare, e quanto la unLIS riconosce chi non conosce.</p>
+  <p class="a-link"><a href="/unlis/">← Segni → Frase</a></p>
+</header>
+
+<main class="a-main">
+  <p class="status" id="stato" role="status">Carico il dizionario…</p>
+
+  <!-- 1. i mattoni -->
+  <section class="pannello">
+    <h2 class="titoletto">1. I mattoni già nella unLIS</h2>
+    <p class="nota">Ogni mattone è un segno fatto da un attore. Più attori per lo stesso segno = la unLIS
+      impara che lo stesso segno si può fare in modi un po' diversi.</p>
+    <div class="a-cifre" id="cifre"></div>
+    <div class="a-due">
+      <div>
+        <h3 class="a-sotto">Parole per numero di esempi</h3>
+        <div id="istogramma" class="a-isto"></div>
+      </div>
+      <div>
+        <h3 class="a-sotto">Da dove vengono</h3>
+        <table class="a-tab"><thead><tr><th>Fonte</th><th class="num">Esempi</th><th class="num">Parole</th></tr></thead>
+          <tbody id="fonti"></tbody></table>
+        <p class="nota" id="nota-indice"></p>
+      </div>
+    </div>
+    <h3 class="a-sotto">Video raccolti e video già nella unLIS</h3>
+    <p class="nota">I numeri qui sopra contano solo i segni <b>già trasformati</b> (MediaPipe) e inseriti nel dizionario
+      della unLIS. Qui sotto ci sono i video delle sorgenti: quelli non ancora copiati entrano con
+      <b>Gestione tecnica → «Aggiungi i nuovi attori»</b>.</p>
+    <div class="a-box"><table class="a-tab">
+      <thead><tr><th>Sorgente</th><th>Tipo</th><th class="num">Video</th><th class="num">Già copiati per la unLIS</th><th>Stato</th></tr></thead>
+      <tbody id="raccolta"><tr><td colspan="5" class="nota">—</td></tr></tbody></table></div>
+  </section>
+
+  <!-- dal vocabolario al riconoscimento -->
+  <section class="pannello a-voc">
+    <h2 class="titoletto">Vocabolario di riconoscimento</h2>
+    <p class="nota">Le parole con abbastanza attori diventano l'argomento <b>«riconoscimento»</b>: la pagina
+      Segni → Frase parte già con quello. Rifallo dopo ogni «Aggiungi i nuovi attori».</p>
+    <div class="comandi">
+      <label class="ctl">Parole con almeno
+        <select id="voc-min"><option>2</option><option selected>3</option><option>4</option><option>5</option></select> attori</label>
+      <b id="voc-n">–</b>
+      <button class="primario" id="voc-crea">Crea / aggiorna «riconoscimento»</button>
+    </div>
+    <p class="nota" id="voc-stato"></p>
+  </section>
+
+  <!-- 2. copertura per argomento -->
+  <section class="pannello">
+    <div class="a-testa">
+      <h2 class="titoletto">2. Copertura per argomento</h2>
+      <label class="ctl">Argomento <select id="arg-cop"></select></label>
+    </div>
+    <p class="nota">Le parole con meno attori sono in cima: sono quelle da far registrare nel
+      <a id="link-diz" target="dizionario_lis" rel="noopener">dizionario_lis</a>. Obiettivo: almeno 5 attori per segno.</p>
+    <div class="a-legenda">
+      <span class="a-stato s0">non nel dizionario</span><span class="a-stato s1">1 attore</span>
+      <span class="a-stato s2">2-4 attori</span><span class="a-stato s5">5 o più</span>
+      <button type="button" id="copia-elenco">Copia le parole da registrare</button>
+    </div>
+    <div class="a-box"><table class="a-tab">
+      <thead><tr><th>Parola</th><th>Stato</th><th class="num">Esempi</th><th>Attori</th><th></th></tr></thead>
+      <tbody id="copertura"></tbody></table></div>
+  </section>
+
+  <!-- 3. banco di prova -->
+  <section class="pannello">
+    <h2 class="titoletto">3. Banco di prova: «lascia fuori un attore»</h2>
+    <p class="nota">Per ogni esempio di una parola che ha anche esempi di <b>altri</b> attori, si tolgono dal
+      dizionario gli esempi di quell'attore e si chiede alla unLIS di riconoscerlo con quelli che restano.
+      È come se segnasse una persona nuova. Rifai la prova dopo aver aggiunto attori: lo storico dice se è servito.</p>
+    <div class="comandi">
+      <label class="ctl">Segni nel confronto <select id="arg-prova"></select></label>
+      <label class="ctl" title="Aggiunge pronomi, domande e verbi comuni"><input type="checkbox" id="base" checked> + segni di base</label>
+      <label class="ctl">Soglia <input type="number" id="soglia" min="0.2" max="2" step="0.05" value="0.6"></label>
+      <label class="ctl">Al massimo <input type="number" id="limite" min="10" max="5000" step="10" value="300"> prove</label>
+      <button class="primario" id="avvia">Avvia la prova</button>
+      <button id="ferma" disabled>Ferma</button>
+    </div>
+    <p class="nota" id="avviso-tutti" hidden>Con tutti i segni ogni prova dura qualche secondo: meglio un argomento,
+      o «tutti gli argomenti insieme».</p>
+    <div class="a-barra" hidden id="barra"><div id="barra-in"></div></div>
+    <p class="status" id="stato-prova"></p>
+
+    <div id="risultati" hidden>
+      <div class="a-cifre" id="cifre-prova"></div>
+      <p class="a-lettura" id="lettura"></p>
+      <div class="a-due">
+        <div>
+          <h3 class="a-sotto">Aiutano più attori?</h3>
+          <table class="a-tab"><thead><tr><th>Esempi rimasti di quella parola</th><th class="num">Prove</th>
+            <th class="num">Primo</th><th class="num">Nei primi 5</th></tr></thead><tbody id="per-rimasti"></tbody></table>
+        </div>
+        <div>
+          <h3 class="a-sotto">Per attore provato</h3>
+          <table class="a-tab"><thead><tr><th>Attore</th><th class="num">Prove</th><th class="num">Primo</th>
+            <th class="num">Nei primi 5</th></tr></thead><tbody id="per-attore"></tbody></table>
+        </div>
+      </div>
+      <details class="a-errori">
+        <summary>Segni non riconosciuti (<span id="n-errori">0</span>) e con cosa vengono confusi</summary>
+        <div class="a-box"><table class="a-tab"><thead><tr><th>Esempio</th><th>Attore</th><th>Riconosciuto come</th>
+          <th class="num">Posizione del giusto</th><th class="num">Punteggio giusto</th><th class="num">Punteggio dell'altro</th></tr></thead>
+          <tbody id="errori"></tbody></table></div>
+      </details>
+      <div class="comandi"><button id="csv">Scarica tutti i risultati (CSV per Excel)</button></div>
+    </div>
+
+    <h3 class="a-sotto">Storico delle prove</h3>
+    <div class="a-box"><table class="a-tab">
+      <thead><tr><th>Data</th><th>Segni nel confronto</th><th class="num">Esempi</th><th class="num">Prove</th>
+        <th class="num">Primo in lista</th><th class="num">Nei primi 5</th><th class="num">Scritto giusto</th><th class="num">Punteggio tipico</th></tr></thead>
+      <tbody id="storico"><tr><td colspan="8" class="nota">Nessuna prova ancora.</td></tr></tbody></table></div>
+  </section>
+</main>
+
+<script>window.UNLIS_CONFIG = {{ unlis_config|tojson }};</script>
+<script src="{{ url_for('unlis.static', filename='attori.js') }}"></script>
+</body>
+</html>

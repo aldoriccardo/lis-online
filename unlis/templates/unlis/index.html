@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Segni → Frase · {{ suite_nome }}</title>
+<link rel="stylesheet" href="{{ url_for('comune.static', filename='comune.css') }}">
+<link rel="stylesheet" href="{{ url_for('unlis.static', filename='unlis.css') }}">
+</head>
+<body>
+{% include "comune/barra.html" %}
+
+<header class="testata">
+  <h1>Segni → Frase</h1>
+  <p>Riprendi chi segna dal vivo, registra un video o caricane uno: le glosse riconosciute compaiono a destra.</p>
+  <p class="testata-link">
+    <label class="ctl ctl-lingua">Lingua dei segni <select id="lingua"></select></label>
+    {% if unlis_config.attori_link %}<a href="{{ unlis_config.attori_link }}">Attori e banco di prova →</a>{% endif %}
+  </p>
+</header>
+
+<main class="unlis">
+  <section class="colonna-video">
+    <div class="stage" id="stage">
+      <video id="video" playsinline muted></video>
+      <canvas id="overlay"></canvas>
+      <div class="count" id="count"></div>
+      <div class="hint" id="hint">
+        <p><b>Avvia la telecamera, registra un video o caricane uno.</b></p>
+        <p>Inquadra la persona dalla vita in su, con spalle e mani ben visibili.</p>
+      </div>
+    </div>
+    <div class="comandi">
+      <button class="primario" id="btnCam" disabled>Avvia la telecamera</button>
+      <button id="btnRegistra" class="registra" disabled title="Registra con la telecamera alcune frasi; quando fermi la registrazione il video viene analizzato">⏺ Registra un video</button>
+      <label class="bottone-file"><input type="file" id="fileVideo" accept="video/*"><span>Carica un video</span></label>
+      <button id="btnFlip" hidden title="Passa dalla telecamera davanti a quella dietro">🔄 Cambia telecamera</button>
+      <a id="scaricaVideo" class="bottone-file" hidden title="Salva sul computer il video appena registrato">💾 Salva il video registrato</a>
+      <button id="btnAgain" disabled title="Azzera le glosse e rifà il riconoscimento sul video caricato">Riconosci di nuovo</button>
+      <button id="btnPlay" disabled title="Rivedi il video caricato a velocità normale (senza riconoscimento)">Rivedi il video</button>
+      <button id="btnPause" disabled>Pausa</button>
+      <button id="btnStop" disabled>Spegni</button>
+      <label class="ctl">Velocità del video
+        <select id="rate"><option value="0.5">0,5×</option><option value="0.75">0,75×</option><option value="1" selected>1×</option></select>
+      </label>
+    </div>
+    <p class="status" id="status" role="status">Caricamento del dizionario…</p>
+  </section>
+
+  <section class="colonna-testo">
+    <div class="pannello pannello-trascrizione">
+      <label for="out" class="titoletto">Trascrizione in glosse</label>
+      <textarea id="out" spellcheck="false" placeholder="Le glosse riconosciute compaiono qui"></textarea>
+      <div class="comandi">
+        <button id="btnCopy">Copia</button>
+        <button id="btnClear">Cancella</button>
+      </div>
+    </div>
+
+    <div class="pannello">
+      <h2 class="titoletto">Segni più probabili in questo momento</h2>
+      <ul class="cands" id="cands"></ul>
+      <div class="comandi">
+        <label class="ctl">Soglia <input type="range" id="thr" min="0.2" max="1" step="0.01" value="0.6"> <b id="thrV">0,60</b></label>
+        <label class="ctl">Argomento
+          <select id="argomento"><option value="">tutti i segni</option></select>
+        </label>
+        <label class="ctl" title="Aggiunge pronomi, domande e verbi comuni (argomento 'base')"><input type="checkbox" id="conBase" checked> + segni di base</label>
+        <label class="ctl">Mano dominante
+          <select id="hand"><option value="auto">automatica</option><option value="destra">destra</option><option value="sinistra">sinistra</option></select>
+        </label>
+      </div>
+      <p class="nota">Più basso è il punteggio, più il gesto somiglia al segno. Un segno viene scritto quando scende sotto la soglia.
+        <b>Clicca un segno</b> per aggiungerlo tu alla trascrizione. Scegliendo un <b>argomento</b> si cerca solo tra i suoi segni: è molto più preciso.</p>
+    </div>
+
+    <div class="pannello">
+      <h2 class="titoletto">Segni riconosciuti</h2>
+      <ol class="log" id="log"></ol>
+    </div>
+
+    <details class="pannello">
+      <summary>Insegna un segno nuovo</summary>
+      <div class="comandi">
+        <input type="text" id="exGloss" list="glossList" placeholder="Lemma, es. LAVORARE" autocomplete="off">
+        <datalist id="glossList"></datalist>
+        <button class="primario" id="btnRec" disabled>Registra</button>
+      </div>
+      <p class="nota" id="exStatus">Avvia la telecamera, scrivi il lemma e premi Registra: dopo il conto alla rovescia fai il segno una volta e riabbassa le mani.</p>
+      <ul class="ex" id="exList"></ul>
+      <div class="comandi">
+        <button id="btnExDl">Scarica gli esempi</button>
+        <label class="bottone-file"><input type="file" id="fileEx" accept=".json"><span>Carica esempi</span></label>
+      </div>
+    </details>
+
+    <details class="pannello">
+      <summary>Strumenti di prova</summary>
+      <div class="comandi">
+        <label class="bottone-file"><input type="file" id="fileTpl" accept=".json"><span>Carica un altro dizionario</span></label>
+        <label class="bottone-file"><input type="file" id="fileLm" accept=".json" multiple><span>Prova con JSON di landmark</span></label>
+      </div>
+      <p class="nota">"Prova con JSON di landmark" riproduce senza webcam i JSON di crea_json_da_video.py (o di estrai_landmarks.py): scegline più di uno per simulare una frase.</p>
+    </details>
+  </section>
+</main>
+
+<script>window.UNLIS_CONFIG = {{ unlis_config|tojson }};</script>
+<script src="{{ url_for('unlis.static', filename='lis_core.js') }}"></script>
+<script type="module" src="{{ url_for('unlis.static', filename='unlis.js') }}"></script>
+</body>
+</html>

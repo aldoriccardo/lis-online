@@ -1,0 +1,57 @@
+{# Sezione di aiuto del modulo "Segni -> Frase": inclusa automaticamente da /aiuto #}
+<p class="aiuto-sintesi">La telecamera (dal vivo o in un video registrato) riprende chi segna; il programma riconosce i segni
+  e li scrive come glosse mentre la persona segna.</p>
+
+<ol class="passi-numerati">
+  <li>Attendi che sotto il video compaia che il dizionario è pronto.</li>
+  <li>Premi <span class="tasto tasto-pieno">Avvia la telecamera</span> per il riconoscimento dal vivo, oppure
+    <span class="tasto">⏺ Registra un video</span>: segna alcune frasi e premi <i>Ferma la registrazione</i>,
+    il video viene analizzato con calma (più preciso). Con <span class="tasto">Carica un video</span>
+    analizzi un video già fatto. Sul telefono si apre dall'app con il pulsante ✋.</li>
+  <li><b>Inquadra la persona dalla vita in su</b>, con spalle e mani sempre visibili, in una stanza
+    illuminata e possibilmente davanti a un fondo uniforme.</li>
+  <li>Segna con calma, con una breve pausa tra un segno e l'altro. Le glosse riconosciute compaiono
+    in <i>Trascrizione in glosse</i>; con <span class="tasto">Copia</span> le porti dove vuoi.</li>
+</ol>
+
+<h3>Le regolazioni</h3>
+<dl class="passi">
+  <dt>Lingua dei segni</dt><dd>per ora LIS e LIS italiano labiale (stessi segni delle mani). Le altre lingue
+    hanno già la loro cartella ma restano nascoste finché non ci sono i video dei loro attori.</dd>
+  <dt>Cambia telecamera</dt><dd>sul telefono passa dalla telecamera davanti a quella dietro, per riprendere un'altra persona.</dd>
+  <dt>Segni più probabili</dt><dd>l'elenco mostra, in ogni momento, i segni che somigliano di più al
+    gesto. Più basso è il punteggio, più il gesto somiglia al segno.</dd>
+  <dt>Soglia</dt><dd>un segno viene scritto quando il suo punteggio scende sotto la soglia.
+    Se scrive segni sbagliati, <b>abbassala</b>; se non scrive niente, <b>alzala</b>.</dd>
+  <dt>Mano dominante</dt><dd>lascia <i>automatica</i>; scegli <i>sinistra</i> se chi segna è mancino e il
+    riconoscimento sbaglia spesso.</dd>
+  <dt>Velocità del video</dt><dd>per i video caricati: a 0,5× o 0,75× il riconoscimento ha più tempo e
+    sbaglia meno.</dd>
+  <dt>Pausa · Spegni</dt><dd>fermano il video o spengono la telecamera.</dd>
+</dl>
+
+<h3>Insegnare un segno nuovo</h3>
+<p>Se un segno non viene riconosciuto, o chi segna lo fa in modo diverso, puoi insegnarlo al programma:</p>
+<ol class="passi-numerati">
+  <li>Apri <i>Insegna un segno nuovo</i> e avvia la telecamera.</li>
+  <li>Scrivi il lemma (es. LAVORARE) e premi <span class="tasto tasto-pieno">Registra</span>.</li>
+  <li>Dopo il conto alla rovescia fai il segno <b>una volta</b> e riabbassa le mani.</li>
+</ol>
+<p>Gli esempi registrati vengono usati subito e salvati sul server (sul sito online e sul telefono restano invece
+  nel browser di chi li ha registrati). Con <i>Scarica gli esempi</i> ne fai
+  una copia; con <i>Carica esempi</i> li riporti su un altro computer. Due o tre esempi per segno,
+  fatti da persone diverse, migliorano molto il riconoscimento.</p>
+
+<h3>Più attori per ogni segno: <a href="/unlis/attori">Attori e banco di prova</a></h3>
+<p>La unLIS riconosce bene chi segna come gli esempi che ha. Per riconoscere persone nuove servono
+  <b>più attori per lo stesso segno</b> (obiettivo: almeno 5). La pagina mostra:</p>
+<dl class="passi">
+  <dt>I mattoni</dt><dd>quanti esempi ci sono, da quali fonti, e quante parole hanno 1, 2 … 5+ attori.</dd>
+  <dt>Copertura per argomento</dt><dd>per ogni parola di un argomento, quanti e quali attori la segnano; in cima
+    quelle da registrare, con il collegamento al <i>dizionario_lis</i>.</dd>
+  <dt>Banco di prova</dt><dd>«lascia fuori un attore»: ogni esempio viene riconosciuto usando solo gli esempi
+    degli <b>altri</b> attori, come se segnasse una persona nuova. Dice in quante prove il segno giusto è primo,
+    tra i primi 5, o scritto da solo. Lo storico permette di vedere se i nuovi attori hanno aiutato.</dd>
+</dl>
+<p>Il giro completo: registrare nuovi attori nel <i>dizionario_lis</i> → in <i>Gestione tecnica</i>
+  «Aggiungi i nuovi attori» → rifare la prova nel banco di prova.</p>

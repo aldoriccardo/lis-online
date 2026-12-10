@@ -1,0 +1,4 @@
+Cartella della unLIS per la lingua CSL – Lingua dei segni cinese (csl).
+Per ora e' vuota e nascosta (visible=false in unlis/lingue_unlis.json).
+Quando ci saranno i video degli attori di questa lingua, qui andranno
+dizionario_unlis.json, argomenti.json ed esempi_utente.json.
