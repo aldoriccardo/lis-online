@@ -226,8 +226,17 @@ def tokenizza(frase, diz):
                         s["alternative"] = [a["glossa"] for a in alt]
                     segni.append(s)
                     continue
-                dl = dattilologia(parola, diz) if DATTILOLOGIA_PAROLE_MANCANTI else None
+                # parola con la maiuscola che non e' nel dizionario (ne' maiuscola ne' minuscola):
+                # e' un nome (Aldo, Ottavio) -> lettera per lettera
+                # (se la parola c'e' nel dizionario con un'altra categoria non e' un nome: non si fa lo spelling)
+                con_maiuscola = maiuscole and parola[:1].isupper() and not parola.isupper() \
+                    and not diz.voci.get(norma(lemma)) and not diz.voci.get(norma(parola))
+                dl = dattilologia(parola, diz) if (DATTILOLOGIA_PAROLE_MANCANTI or
+                                                   (DATTILOLOGIA_NOMI_PROPRI and con_maiuscola)) else None
                 if dl:
+                    if con_maiuscola:
+                        for s in dl:
+                            s["motivo"] = "parola con la maiuscola non nel dizionario: dattilologia"
                     segni += dl; continue
                 mancanti.append(parola)
                 segni.append({"tipo": "mancante", "parola": parola, "glossa": f"[{lemma}]",

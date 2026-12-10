@@ -83,12 +83,17 @@ class Dizionario:
         multi = []
         for r in righe:
             if r["classe"] == "lettera":
-                self.lettere[r["chiave"]] = r
+                # se per la stessa lettera ci sono piu' segni (A, "a (stato in luogo)"), si tiene
+                # quello che si chiama proprio come la lettera: e' la lettera dell'alfabeto
+                prima = self.lettere.get(r["chiave"])
+                if prima is None or (r["codice"].lower() == r["chiave"] and prima["codice"].lower() != r["chiave"]):
+                    self.lettere[r["chiave"]] = r
                 continue
             r["indizi"] = {norma(x) for x in (r["indizi"] or "").split(",") if x.strip()}
             self.voci.setdefault(r["chiave"], []).append(r)
             if r["n_parole"] > 1:
                 multi.append((r["lemma"], r["codice"], r["significato"]))
+        self._completa_alfabeto()
         # equivalenze: di piu' parole -> come multiparola (il chunker le unisce e mette il sostituto
         # come lemma); di una parola sola -> usate da scegli() se la parola non ha un suo segno
         self.equivalenze = {}
@@ -103,6 +108,31 @@ class Dizionario:
             copia = vrma_online.file_multiparola(self.db["database"]) if vrma_online.attivo() else None
             chunker.imposta_multiparola(multi, self.lingua, copia)
         print(f"Dizionario {self.lingua_segni.upper()} (database '{self.db['database']}'): {len(self.voci)} lemmi, {len(righe)} sensi, {len(multi)} multiparola, {len(equivalenze)} equivalenze")
+
+    def _completa_alfabeto(self):
+        """Lettere che mancano nel dizionario ma hanno l'animazione (es. R, S, T, U, V, Z nella LIS):
+        si aggiungono, cosi' i nomi (Ottavio, Ushuaia) si possono fare con la dattilologia."""
+        if not self.lettere:          # lingua senza alfabeto manuale nel dizionario: non si tocca
+            return
+        for c in "abcdefghijklmnopqrstuvwxyz":
+            if c not in self.lettere and self._animazione_esiste(c):
+                self.lettere[c] = {"lemma_id": None, "lemma": c, "chiave": c, "pos": "X", "n_parole": 1,
+                                   "senso_id": None, "significato": "", "indizi": set(), "priorita": 0,
+                                   "segno_id": None, "codice": c, "glossa": c.upper(), "classe": "lettera",
+                                   "file_vrma": c + ".vrma", "qualita": "da_verificare"}
+
+    def _animazione_esiste(self, nome):
+        import os
+        import vrma_online
+        if vrma_online.attivo():
+            return nome in vrma_online.elenco(self.lingua_segni)
+        base = getattr(config, "VRMA_DIR", "") if "config" in globals() else ""
+        if not base:
+            return False
+        cartelle = [os.path.join(base, self.lingua_segni)]
+        if self.lingua_segni == "lis":
+            cartelle.append(base)
+        return any(os.path.exists(os.path.join(c, nome + ".vrma")) for c in cartelle)
 
     def scegli(self, lemma, pos, contesto=(), _equivalenze=True):
         """Restituisce (senso_scelto, motivo, alternative) oppure (None, motivo, [])."""

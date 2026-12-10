@@ -29,6 +29,27 @@ def sottocartella(nome_file):
     return hashlib.md5(nome_file.encode("utf-8")).hexdigest()[:2]
 
 
+class _Elenco(set):
+    """Insieme dei nomi che NON guarda maiuscole/minuscole, come Windows sul PC.
+    Esempio: il dizionario chiede "Africa" ma il file caricato si chiama "africa.vrma":
+    sul PC funziona (Windows non distingue), online serve questo per trovarlo."""
+
+    def __init__(self, nomi):
+        super().__init__(nomi)
+        self._minuscole = {}
+        for n in nomi:
+            self._minuscole.setdefault(n.lower(), n)
+
+    def __contains__(self, nome):
+        return set.__contains__(self, nome) or (isinstance(nome, str) and nome.lower() in self._minuscole)
+
+    def vero(self, nome):
+        """Il nome scritto come nel file vero ("Africa" -> "africa"), oppure None."""
+        if set.__contains__(self, nome):
+            return nome
+        return self._minuscole.get(nome.lower()) if isinstance(nome, str) else None
+
+
 def elenco(lingua):
     """Nomi (senza .vrma) delle animazioni di una lingua, da elenco_vrma/<lingua>.txt"""
     if lingua not in _ELENCHI:
@@ -37,7 +58,7 @@ def elenco(lingua):
         if os.path.exists(f):
             with open(f, encoding="utf-8-sig") as fh:
                 nomi = {r.rstrip("\r\n") for r in fh if r.strip()}
-        _ELENCHI[lingua] = nomi
+        _ELENCHI[lingua] = _Elenco(nomi)
     return _ELENCHI[lingua]
 
 
@@ -79,6 +100,9 @@ def indirizzo(lingua, nome_file):
     if not base:
         return None
     if nome_file.endswith(".vrma"):
+        vero = elenco(lingua).vero(nome_file[:-5])     # maiuscole/minuscole come nel file caricato
+        if vero:
+            nome_file = vero + ".vrma"
         return f"{base}/{lingua}/{sottocartella(nome_file)}/{quote(nome_file)}"
     return f"{base}/{lingua}/{quote(nome_file)}"
 
