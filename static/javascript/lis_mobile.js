@@ -201,21 +201,45 @@ $('ripeti').onclick = () => {
 $('vel').oninput = () => scrivi('m_vel', $('vel').value);
 
 // ---------------------------------------------------------------- microfono
+// Ascolto continuo: un click accende, un altro click spegne.
+// Ogni frase finita va in coda e l'avatar la segna appena ha finito la precedente.
 let micAttivo = false;
 function micStato(on) { micAttivo = on; $('mic').classList.toggle('on', on); $('mic').textContent = on ? '■' : '🎤'; }
 
+const MAX_CODA = 3;              // frasi in attesa al massimo: le piu' vecchie si saltano
+const coda = [];
+let inRecita = false;
+function accoda(testo) {
+  testo = (testo || '').trim(); if (!testo) return;
+  coda.push(testo);
+  while (coda.length > MAX_CODA) coda.shift();
+  if (!inRecita) recitaCoda();
+}
+async function recitaCoda() {
+  inRecita = true;
+  try {
+    while (coda.length) {
+      $('testo').value = coda.shift();
+      await traduci();             // traduci aspetta che l'avatar abbia finito di segnare
+    }
+  } finally { inRecita = false; }
+}
+
+let riascolta = () => {};        // come riaccendere l'ascolto (dipende da browser / app)
+
 if (AI && AI.setWebViewString) {
   // prototipo App Inventor: il microfono lo apre lo SpeechRecognizer di App Inventor
+  riascolta = () => AI.setWebViewString('ASCOLTA|' + VOCE + '|' + Date.now());   // Date.now(): ogni richiesta e' diversa
   $('mic').onclick = () => {
     if (micAttivo) { micStato(false); return; }
-    micStato(true);
-    AI.setWebViewString('ASCOLTA|' + VOCE + '|' + Date.now());   // Date.now(): ogni richiesta e' diversa
+    micStato(true); riascolta();
   };
 } else if (ANDROID && ANDROID.ascolta) {
   // nell'app: riconoscimento vocale di Android
+  riascolta = () => ANDROID.ascolta(VOCE);
   $('mic').onclick = () => {
     if (micAttivo) { if (ANDROID.ferma) ANDROID.ferma(); micStato(false); return; }
-    micStato(true); ANDROID.ascolta(VOCE);
+    micStato(true); riascolta();
   };
 } else {
   // nel browser: riconoscimento vocale di Chrome (solo con https o localhost)
@@ -223,17 +247,40 @@ if (AI && AI.setWebViewString) {
   if (!SR || !window.isSecureContext) {
     $('mic').onclick = () => avvisa(!window.isSecureContext ? m('no_mic_http') : m('no_mic'));
   } else {
-    const rec = new SR(); rec.interimResults = true; rec.continuous = false;
-    rec.onresult = e => {
-      let txt = '', fin = false;
-      for (const x of e.results) { txt += x[0].transcript; fin = x.isFinal; }
-      window.lisMobile.testoDettato(txt, fin);
+    let rec = null, errori = 0, attesa = null;
+    const avvia = () => {
+      if (!micAttivo) return;
+      rec = new SR(); rec.lang = VOCE; rec.interimResults = true; rec.continuous = true;
+      rec.onresult = e => {
+        let parziale = '';
+        for (let i = e.resultIndex; i < e.results.length; i++) {
+          const x = e.results[i];
+          if (x.isFinal) { errori = 0; accoda(x[0].transcript); }
+          else parziale += x[0].transcript;
+        }
+        if (parziale && !inRecita) $('testo').value = parziale;   // mostra cosa sta sentendo
+      };
+      rec.onerror = e => {
+        if (e.error === 'not-allowed' || e.error === 'service-not-allowed' || e.error === 'audio-capture') {
+          micStato(false); stato(t('microfono', { e: e.error })); return;
+        }
+        if (e.error !== 'no-speech' && e.error !== 'aborted') errori++;   // silenzio: non e' un errore
+        if (errori >= 5) { micStato(false); stato(t('microfono', { e: e.error })); }
+      };
+      // Chrome (soprattutto Android) chiude l'ascolto da solo dopo un po': se il pulsante e' acceso, si riapre
+      rec.onend = () => {
+        rec = null;
+        if (micAttivo) { clearTimeout(attesa); attesa = setTimeout(avvia, 250); }
+      };
+      try { rec.start(); } catch (e) { clearTimeout(attesa); attesa = setTimeout(avvia, 500); }
     };
-    rec.onend = () => micStato(false);
-    rec.onerror = e => { micStato(false); stato(t('microfono', { e: e.error })); };
     $('mic').onclick = () => {
-      if (micAttivo) { rec.stop(); return; }
-      rec.lang = VOCE; micStato(true); rec.start();
+      if (micAttivo) {
+        micStato(false); clearTimeout(attesa);
+        if (rec) { try { rec.stop(); } catch (e) {} }
+        return;
+      }
+      errori = 0; micStato(true); avvia();
     };
   }
 }
@@ -242,8 +289,9 @@ if (AI && AI.setWebViewString) {
 window.lisMobile = {
   segna: testo => { $('testo').value = testo; return traduci(); },
   testoDettato: (testo, finale = true) => {
-    $('testo').value = testo;
-    if (finale) { micStato(false); traduci(); }
+    if (!finale) { if (!inRecita) $('testo').value = testo; return; }
+    accoda(testo);
+    if (micAttivo) setTimeout(() => { if (micAttivo) riascolta(); }, 300);   // resta in ascolto
   },
   micFermo: () => micStato(false),
   lingue: () => ({ segni: LINGUA && LINGUA.codice, parlo: scelta.parlo, voce: VOCE }),
@@ -251,4 +299,4 @@ window.lisMobile = {
   pronta: true
 };
 stato(t('pronto'));
-if (ANDROID && ANDROID.pronta) ANDROID.pronta();
+if (ANDROID && ANDROID.pronta) ANDROID.pronta();
