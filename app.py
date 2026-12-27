@@ -22,6 +22,27 @@ import vrma_online
 app = Flask(__name__)
 
 
+# nomi mostrati nel menu; un file non elencato qui prende il nome dal file (sfondo_mio_ufficio.png -> "Mio ufficio")
+NOMI_SFONDI = {"finestra_piccola.png": "Sfondo predefinito", "finestra_grande.png": "Finestra Grande"}
+
+
+@app.context_processor
+def elenco_sfondi():
+    """Tutte le immagini di static/sfondi/, per il menu "Applica il tuo Sfondo"."""
+    cart = os.path.join(app.static_folder, "sfondi")
+    files = [f for f in os.listdir(cart)
+             if f.lower().endswith((".png", ".jpg", ".jpeg", ".webp"))] if os.path.isdir(cart) else []
+    files.sort(key=lambda f: (f != "finestra_piccola.png", f.lower()))
+
+    def nome(f):
+        n = os.path.splitext(f)[0]
+        if n.lower().startswith("sfondo_"):
+            n = n[7:]
+        return NOMI_SFONDI.get(f) or n.replace("_", " ").capitalize()
+
+    return {"sfondi": [(f, nome(f)) for f in files]}
+
+
 @app.before_request
 def cambio_lingua_online():
     """Online (512 MB): se si chiede una lingua dei segni non ancora caricata e la memoria e' gia'
@@ -670,7 +691,7 @@ def api_salute():
 if __name__ == "__main__":
     app.run(
         host="0.0.0.0",
-        port=int(os.environ.get("PORT", 5001)),
+        port=int(os.environ.get("PORT", 5010)),
         debug=True,
         use_reloader=False
     )
