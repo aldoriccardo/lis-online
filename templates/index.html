@@ -39,13 +39,9 @@
               style="margin-right: auto; padding: 4px 10px; font-size: 0.85rem; border-radius: 6px;">🔍 Ingrandisci viso</button>
       <label for="scelta_sfondo" style="font-size: 0.85rem; font-weight: 500;">🎨 Applica il tuo Sfondo:</label>
       <select id="scelta_sfondo" style="padding: 4px 8px; border-radius: 6px; border: 1px solid #ccc; font-size: 0.85rem; cursor: pointer;">
-        <option value="finestra_piccola.png">Sfondo predefinito</option>
-        <option value="finestra_grande.png">Finestra Grande</option>
-        <option value="sfondo_giardino.png">Giardino</option>
-        <option value="sfondo_mare.png">Mare</option>
-        <option value="sfondo_montagna.png">Montagna</option>
-        <option value="sfondo_studio.png">Studio</option>
-        <option value="sfondo_libreria.png">Libreria</option>
+        {% for file, nome in sfondi %}
+        <option value="{{ file }}">{{ nome }}</option>
+        {% endfor %}
       </select>
     </div>
 
